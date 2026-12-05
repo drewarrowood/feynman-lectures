@@ -1,0 +1,3 @@
+grammar has factorial: False; distinct terms generated: 302; survivors: 0
+grammar has factorial: True; distinct terms generated: 366; survivors: 1
+    (1+n!)

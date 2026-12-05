@@ -1,0 +1,2 @@
+'bool_em' depends on axioms: [propext]
+'bool_em_plain' does not depend on any axioms

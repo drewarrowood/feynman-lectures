@@ -1,0 +1,45 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+'not_and_eq' does not depend on any axioms
+'not_and_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'or_to_not_and' does not depend on any axioms
+'Classical.em' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classical.propDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/feynman-lectures/lean/LectureChecks.lean:37:31: error: Type mismatch
+  rfl
+has type
+  ?m.9 = ?m.9
+but is expected to have type
+  0 + n = n
+/workspace/feynman-lectures/lean/LectureChecks.lean:38:41: error: Type mismatch
+  rfl
+has type
+  ?m.46 = ?m.46
+but is expected to have type
+  3 ^ 2 + 4 ^ 2 = 5 ^ 2
+/workspace/feynman-lectures/lean/LectureChecks.lean:42:0: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+/workspace/feynman-lectures/lean/LectureChecks.lean:48:34: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+(1681, 1681)
+(2000, 2004)
+/workspace/feynman-lectures/lean/LectureChecks.lean:77:17: error: unsolved goals
+case cons
+acc : List ℕ
+x : ℕ
+xs : List ℕ
+ih : revAux xs acc = xs.reverse ++ acc
+⊢ revAux xs (x :: acc) = xs.reverse ++ x :: acc
+/workspace/feynman-lectures/lean/LectureChecks.lean:77:34: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [revAux]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'no_barber' does not depend on any axioms
+'barbara_mood' does not depend on any axioms
+'euclid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m7.994s
+user	0m5.512s
+sys	0m2.800s

@@ -1,0 +1,5 @@
+/workspace/feynman-lectures/lean/Issue14576_repro.lean:57:0: error: (kernel) invalid projection
+  w.1
+/workspace/feynman-lectures/lean/Issue14576_repro.lean:58:33: error(lean.unknownIdentifier): Unknown identifier `bad`
+/workspace/feynman-lectures/lean/Issue14576_repro.lean:59:14: error(lean.unknownIdentifier): Unknown constant `bad`
+'boom' depends on axioms: [sorryAx]
