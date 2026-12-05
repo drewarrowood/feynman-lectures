@@ -1,0 +1,11 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+'SK.T_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[("I", 3, true, 3, true, "SKK"), ("B", 31, true, 4, true, "S(KS)K"), ("C", 31, true, 10, true, "S(S(KS)(S(KK)S))(KK)"),
+  ("W", 22, true, 6, true, "SS(K(SKK))"), ("T", 12, true, 7, true, "S(K(S(SKK)))K")]
+[0, 2, 4, 16, 80, 448, 2688, 16896, 109824, 732160, 4978688]
+[("I", some (3, 17, "SKS")), ("B", some (4, 76, "S(KS)K")), ("W", some (4, 56, "SS(SK)")),
+  ("T", some (7, 14922, "S(K(S(S(SK))))K"))]
+some (10, 3461069, "S(K(SS(KK)))(S(KK)S)")
+["S(KS)K", "SS(SK)", "S(K(S(S(SK))))K", "S(K(SS(KK)))(S(KK)S)"]
+'SK.B_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

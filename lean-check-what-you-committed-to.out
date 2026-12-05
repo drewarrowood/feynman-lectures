@@ -1,0 +1,12 @@
+'no_russell_class' does not depend on any axioms
+'comprehension_false' does not depend on any axioms
+@Function.cantor_surjective : ∀ {α : Type u_1} (f : α → Set α), ¬Function.Surjective f
+'diag_not_in_range' does not depend on any axioms
+'both_false' does not depend on any axioms
+'tpf_rfl' does not depend on any axioms
+'tpf_norm' depends on axioms: [propext]
+'tpf_decide' does not depend on any axioms
+'exists_forall_to_forall_exists' does not depend on any axioms
+'converse_refuted' does not depend on any axioms
+R' : Set (Set ℕ)
+'R'_empty' depends on axioms: [propext, Classical.choice, Quot.sound]

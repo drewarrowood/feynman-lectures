@@ -1,0 +1,10 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+[(2, 2), (2, 2), (3, 3), (7, 5), (5, 5), (11, 7), (7, 7), (71, 11), (61, 11), (19, 11), (11, 11), (39916801, 13)]
+'TwoWitnesses.sigs_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWitnesses.find_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(1000, 2000, 2000), (1001, 2002, 2004), (1002, 2004, 2008), (1003, 2006, 2012), (1004, 2008, 2016)]
+'TwoWitnesses.dbl_eq' depends on axioms: [propext]
+@revAux.induct : ∀ {α : Type u_1} (motive : List α → List α → Prop),
+  (∀ (acc : List α), motive [] acc) →
+    (∀ (x : α) (xs acc : List α), motive xs (x :: acc) → motive (x :: xs) acc) → ∀ (a a_1 : List α), motive a a_1
+'TwoWitnesses.dedekind' does not depend on any axioms

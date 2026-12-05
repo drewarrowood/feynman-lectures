@@ -1,0 +1,14 @@
+0
+20
+'InstanceByInstance.exists_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstanceByInstance.firstBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstanceByInstance.mersenne_squarefree_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[defeq] theorem InstanceByInstance.road_rfl : 2 + 2 = 4 :=
+rfl
+theorem InstanceByInstance.road_decide : 2 + 2 = 4 :=
+of_decide_eq_true (id (Eq.refl true))
+'InstanceByInstance.road_decide' does not depend on any axioms
+'InstanceByInstance.road_native' depends on axioms: [road_native._native.native_decide.ax_1_1]
+'collatz_from_poison' depends on axioms: [poison, propext, Quot.sound]
+'anti_collatz_from_poison' depends on axioms: [poison, propext, Quot.sound]
+'clean' does not depend on any axioms

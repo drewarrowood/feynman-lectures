@@ -1,0 +1,10 @@
+/workspace/feynman-lectures/lean-fails-shortest-combinator.lean:38:42: error: Tactic `decide` proved that the proposition
+  ∃ t ∈ gen 3, isB t = true
+is false
+/workspace/feynman-lectures/lean-fails-shortest-combinator.lean:41:52: error: failed to synthesize
+  Decidable (∀ (t : T), isC t = true → 10 ≤ t.size)
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/feynman-lectures/lean-fails-shortest-combinator.lean:45:34: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/workspace/feynman-lectures/lean-fails-shortest-combinator.lean:46:34: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit

@@ -1,0 +1,14 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/feynman-lectures/lean-fails-the-inventory.lean:11:61: error: itauto failed
+p q : Prop
+h0 : ¬(p ∧ q)
+h1 : q
+⊢ False
+/workspace/feynman-lectures/lean-fails-the-inventory.lean:13:50: error: itauto failed
+p : Prop
+h0 : ¬p
+⊢ False
+/workspace/feynman-lectures/lean-fails-the-inventory.lean:17:2: error: Expected type must not contain free variables
+  ∃ n < 10, P n
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables

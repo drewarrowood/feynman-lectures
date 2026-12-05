@@ -1,0 +1,16 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/lr-intro-work/lean/lean-fails-intro.lean:10:23: error: Type mismatch
+  rfl
+has type
+  ?m.16 = ?m.16
+but is expected to have type
+  2 + 2 = 5
+/workspace/lr-intro-work/lean/lean-fails-intro.lean:13:32: error: Tactic `decide` proved that the proposition
+  2 + 2 = 5
+is false
+/workspace/lr-intro-work/lean/lean-fails-intro.lean:16:41: error: Type mismatch
+  rfl
+has type
+  ?m.46 = ?m.46
+but is expected to have type
+  3 ^ 2 + 4 ^ 2 = 5 ^ 2

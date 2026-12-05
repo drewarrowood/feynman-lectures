@@ -1,0 +1,6 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+'lt_two_pow' depends on axioms: [propext, Quot.sound]
+'bool_de_morgan' does not depend on any axioms
+'prop_de_morgan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'em_adopted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gap_closed' does not depend on any axioms

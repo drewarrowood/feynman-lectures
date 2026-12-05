@@ -1,0 +1,4 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/wittgenstein-lean-reply/lean-check-intro.lean:22:8: warning: declaration uses `sorry`
+'two_plus_two' depends on axioms: [propext]
+'gap_in_zero_add' depends on axioms: [sorryAx]

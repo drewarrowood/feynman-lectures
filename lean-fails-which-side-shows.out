@@ -1,0 +1,40 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:15:34: error: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  addL n 0 = n
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:17:31: error: Type mismatch
+  rfl
+has type
+  ?m.9 = ?m.9
+but is expected to have type
+  0 + n = n
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:24:29: error: Tactic `decide` failed for proposition
+  fibW 10 = 55
+because its `Decidable` instance
+  instDecidableEqNat (fibW 10) 55
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  match h : (fibW 10).beq 55 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:25:26: error: Type mismatch
+  rfl
+has type
+  ?m.7 = ?m.7
+but is expected to have type
+  fibW 10 = 55
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:28:35: warning: exponent 100000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:28:35: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:31:42: error: Tactic `decide` proved that the proposition
+  0.1 + 0.2 = 0.3
+is false
+/workspace/feynman-lectures/lean-fails-which-side-shows.lean:32:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LawfulBEq Float
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

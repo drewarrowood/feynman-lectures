@@ -1,0 +1,22 @@
+∀ (P : ℕ → Prop), P 0 → P 0 : Prop
+(α : Type) → α → α : Type 1
+Set ℕ : Type
+Set (Set ℕ) : Type
+Ind : ℕ → Prop
+'ind_ind' does not depend on any axioms
+'leq_symm' does not depend on any axioms
+23
+1009
+'Nat.exists_infinite_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nextPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+11
+Prop : Type
+fun n => ∀ (α : Type 5), Nonempty α → n = n : ℕ → Prop
+Classical.propComplete : ∀ (a : Prop), a = True ∨ a = False
+'Classical.propComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Real.isLUB_sSup : ∀ {s : Set ℝ}, s.Nonempty → BddAbove s → IsLUB s (sSup s)
+@twice : ∀ {α : Prop}, (α → α) → α → α
+@twice : {α : Type} → (α → α) → α → α
+@twice : {α : Type 2} → (α → α) → α → α
+Shrink.{u_1, u_2} : (α : Type u_2) → [Small.{u_1, u_2} α] → Type u_1
+@Function.cantor_surjective : ∀ {α : Type u_1} (f : α → Set α), ¬Function.Surjective f

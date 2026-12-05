@@ -1,0 +1,5 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/lr-intro-work/lean/lean-fails-coda.lean:10:35: error: failed to synthesize
+  Decidable (∀ (n : ℕ), n < 2 ^ n)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

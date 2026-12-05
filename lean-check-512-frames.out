@@ -1,0 +1,9 @@
+(64, 171, 64, 5, 19)
+(64, 171, 64, 39, 19, 8)
+0
+0
+0
+3994
+'Frames.forces_iff' depends on axioms: [propext, Quot.sound]
+'Frames.corr_Lob' depends on axioms: [propext]
+'Frames.T_sound' does not depend on any axioms

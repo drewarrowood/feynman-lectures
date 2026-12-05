@@ -1,0 +1,29 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/feynman-lectures/lean-fails-two-witnesses.lean:18:17: error: unsolved goals
+case cons
+acc : List ℕ
+x : ℕ
+xs : List ℕ
+ih : revAux xs acc = xs.reverse ++ acc
+⊢ revAux xs (x :: acc) = xs.reverse ++ x :: acc
+/workspace/feynman-lectures/lean-fails-two-witnesses.lean:18:34: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [revAux]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/feynman-lectures/lean-fails-two-witnesses.lean:21:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.choose', which is 'noncomputable'
+/workspace/feynman-lectures/lean-fails-two-witnesses.lean:24:50: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+motive : (∃ p, 3 < p ∧ Nat.Prime p) → Sort ?u.10
+h_1 : (p : ℕ) → (h : 3 < p ∧ Nat.Prime p) → motive ⋯
+h✝ : ∃ p, 3 < p ∧ Nat.Prime p
+⊢ motive h✝ after processing
+  _
+the dependent pattern matcher can solve the following kinds of equations
+- <var> = <term> and <term> = <var>
+- <term> = <term> where the terms are definitionally equal
+- <constructor> = <constructor>, examples: List.cons x xs = List.cons y ys, and List.cons x xs = List.nil
+/workspace/feynman-lectures/lean-fails-two-witnesses.lean:28:46: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit

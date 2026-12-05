@@ -1,0 +1,5 @@
+/workspace/feynman-lectures/lean-fails-instance-by-instance.lean:15:34: error: failed to synthesize
+  Decidable (∀ (n : ℕ), GoldbachAt n)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/feynman-lectures/lean-fails-instance-by-instance.lean:18:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.decPred', which is 'noncomputable'

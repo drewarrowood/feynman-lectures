@@ -1,0 +1,10 @@
+256
+["1-AAA", "1-AII", "1-EAE", "1-EIO", "2-AEE", "2-AOO", "2-EAE", "2-EIO", "3-AII", "3-EIO", "3-IAI", "3-OAO", "4-AEE",
+  "4-EIO", "4-IAI"]
+24
+["1-AAI", "1-EAO", "2-AEO", "2-EAO", "3-AAI", "3-EAO", "4-AAI", "4-AEO", "4-EAO"]
+8
+some 0
+'Mood.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mood.fifteen' depends on axioms: [propext]
+'Mood.darapti_not_valid' depends on axioms: [propext, Classical.choice, Quot.sound]

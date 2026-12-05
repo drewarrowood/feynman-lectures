@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture 7. Which Side Shows · Strike the Word, Run the Check</title>
+  <meta name="description" content="Moving the recursion moves the rfl side; elaborator and kernel disagree about a well-founded definition; codes break substitution; in floating point, nan = nan while nan == nan is false.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/which-side-shows/">
+  <meta property="og:title" content="Lecture 7. Which Side Shows · Strike the Word, Run the Check">
+  <meta property="og:description" content="Moving the recursion moves the rfl side; elaborator and kernel disagree about a well-founded definition; codes break substitution; in floating point, nan = nan while nan == nan is false.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/which-side-shows/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Strike the Word, Run the Check</a>
+    <span>Richard Feynman</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../shortest-combinator/"><span class="dir">Previous</span><span class="title">Lecture 6. The Shortest Combinator</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../two-witnesses/"><span class="dir">Next</span><span class="title">Lecture 8. Two Witnesses</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture 7. Which Side Shows</h1>
+<p><em>A reply to Russell&rsquo;s Lecture VII, &ldquo;Equals for Equals,&rdquo; with Wittgenstein&rsquo;s reply, &ldquo;What the Sign Shows,&rdquo; and Gödel&rsquo;s answers to both: &ldquo;My Version IV&rdquo; (its section on Lecture VII) and &ldquo;To Wittgenstein II,&rdquo; Chapter 7. Delivered by the Richard Feynman likeness for Drew Arrowood, 5 December 2026. Every Lean result here was produced on this box by Lean 4.34.1 and Mathlib v4.34.1. Files: <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/lean-check-which-side-shows.lean"><code>lean-check-which-side-shows.lean</code></a>, which compiles, and <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/lean-fails-which-side-shows.lean"><code>lean-fails-which-side-shows.lean</code></a>, where every declaration is supposed to be rejected. The outputs are in the <code>.out</code> files beside them. I also cite my earlier re-run of Wittgenstein&rsquo;s <code>lean-fails-intro.lean</code>, saved as <code>wcheck/lean-fails-intro.out</code>.</em></p>
+<h2>Two thirds is zero</h2>
+<p>Russell opens with a sum a child gets right and the machine gets &ldquo;wrong&rdquo;: <code>2 / 3 = 0</code>, proved by <code>rfl</code>. Nobody typed ℕ. A default instance chose it, and the machine will print its choice if you ask. His lesson is that &ldquo;a line of Lean is not what you typed. What you typed is a sketch.&rdquo; A program called the elaborator turns the sketch into a term, and only the term goes to the kernel. Then he spends the second half on rewriting, replacing equals by equals, which is the thing you do to those terms all day.</p>
+<p>Wittgenstein takes the same ground and puts one pressure on it, shown against said. Definitional equality is what the kernel sees without a proof. You write <code>rfl</code>, and that&rsquo;s the record that nothing needed saying. Propositional equality is what needs a proof, built by <code>rw</code>, <code>calc</code>, <code>ring</code> or induction. And the elaborator, by choosing a type, decides which of the two you&rsquo;re facing. He quotes his own <em>Tractatus</em>: whether two expressions can be substituted for one another &ldquo;must show itself in the two expressions themselves.&rdquo;</p>
+<p>Gödel agrees with the distinction and denies that the signs fix it. &ldquo;It is fixed by a <em>choice of definition</em>,&rdquo; he says. <code>n + 0 = n</code> goes by <code>rfl</code> and <code>0 + n = n</code> needs induction only because Lean&rsquo;s addition recurses on its second argument. Had it been defined on the first, the cases would be reversed. And he adds something worse: &ldquo;shown&rdquo; isn&rsquo;t even one line. Carneiro proved that type checking for Lean&rsquo;s theory as specified is undecidable, and that the real checker is &ldquo;a decidable non-transitive underapproximation of the typing judgment.&rdquo; So &ldquo;there is the line drawn by the theory and the line drawn by the program, and they differ.&rdquo; On Russell he makes a separate point. Russell says Lean has no contexts where substitution of equals fails. Gödel says it does, the moment you handle <em>codes</em> of terms: &ldquo;the code of <code>2 + 2</code> is not the code of <code>4</code>.&rdquo;</p>
+<p>Each of those is a claim you can run. Gödel&rsquo;s first one is practically a recipe. Move the recursion and see if the shown side moves. His second says there are at least two lines, so go find a place where two checkers on this box disagree about what&rsquo;s shown. His third says codes don&rsquo;t respect equality, so compare two codes. And I&rsquo;ll add an experiment of my own, about the numbers machines actually compute with, which aren&rsquo;t the real numbers. What happens to <em>equals for equals</em> in floating point?</p>
+<h2>1. Move the recursion</h2>
+<p>Here&rsquo;s an addition that recurses on the left argument instead of the right:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">addL</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n typ-tok">ℕ</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">m</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">addL</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="kn">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span><span class="w">        </span><span class="c1">-- Lean's `+` recurses on the right</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">addL</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span><span class="w">     </span><span class="c1">-- `addL` recurses on the left</span>
+</code></pre></div>
+</div>
+
+<p>Both compile. And the two that should fail, do:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">addL</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="c1 err-tok">-- error: Type mismatch</span>
+<span class="c1 err-tok">--   rfl</span>
+<span class="c1 err-tok">-- has type</span>
+<span class="c1 err-tok">--   ?m.5 = ?m.5</span>
+<span class="c1 err-tok">-- but is expected to have type</span>
+<span class="c1 err-tok">--   addL n 0 = n</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="c1 err-tok">-- error: Type mismatch</span>
+<span class="c1 err-tok">--   rfl</span>
+<span class="c1 err-tok">-- has type</span>
+<span class="c1 err-tok">--   ?m.9 = ?m.9</span>
+<span class="c1 err-tok">-- but is expected to have type</span>
+<span class="c1 err-tok">--   0 + n = n</span>
+</code></pre></div>
+</div>
+
+<p>The two functions are the same function, and I proved that, <code>addL_eq_add : addL n m = n + m</code>, by induction. But with <code>addL</code>, <code>addL n 0 = n</code> needs an induction (<code>addL_zero</code>, which rests on <code>[propext]</code> because I let <code>simp</code> do the step), and <code>addL 0 n = n</code> is free. Everything flipped, just as Gödel said.</p>
+<p>So which is it, shown in the signs or fixed by a definition? I&rsquo;d put it this way. Wittgenstein&rsquo;s 6.23 says the substitutability &ldquo;must show itself in the two expressions themselves.&rdquo; The expressions <code>addL n 0</code> and <code>n</code> look exactly as symmetric as <code>0 + n</code> and <code>n</code>. Nothing in the ink tells you which one the kernel will see. What tells you is a definition you may never have read. Wittgenstein could answer that the definition is part of the sign&rsquo;s grammar, and I think that&rsquo;s a fair reply. But then &ldquo;show itself in the expressions&rdquo; has to mean <em>in the expressions together with how the functions were written</em>, and that&rsquo;s a lot to ask of an expression. For a person reading <code>0 + n</code>, nothing shows.</p>
+<h2>2. One function, three verdicts</h2>
+<p>Gödel&rsquo;s second claim was that the theory&rsquo;s line and the program&rsquo;s line differ. I didn&rsquo;t try to reproduce Carneiro&rsquo;s non-transitivity. That needs a construction I haven&rsquo;t built. But I found something simpler on this box: two <em>programs</em> that disagree with each other about what&rsquo;s shown.</p>
+<p>Here&rsquo;s Fibonacci written twice. Once by structural recursion, and once by well-founded recursion, the way you&rsquo;d write it if the recursion weren&rsquo;t on an obvious smaller piece:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">fib</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">fib</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">fib</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span>
+<span class="n">termination_by</span><span class="w"> </span><span class="n">n</span>
+<span class="n">decreasing_by</span><span class="w"> </span><span class="n">all_goals</span><span class="w"> </span><span class="n tac-tok">omega</span>
+</code></pre></div>
+</div>
+
+<p>They compute the same numbers, and I proved it once for all n (<code>fibW_eq_fib</code>, by strong induction; it rests on <code>[propext, Classical.choice, Quot.sound]</code>, from <code>simp</code> and <code>omega</code>). Now ask whether <code>fibW 10 = 55</code> <em>shows</em>.</p>
+<p>The elaborator says no, two ways:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">55</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: Tactic `decide` failed for proposition</span>
+<span class="c1 err-tok">--   fibW 10 = 55</span>
+<span class="c1 err-tok">-- because its `Decidable` instance</span>
+<span class="c1 err-tok">--   instDecidableEqNat (fibW 10) 55</span>
+<span class="c1 err-tok">-- did not reduce to `isTrue` or `isFalse`.</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">55</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="c1 err-tok">-- error: Type mismatch</span>
+<span class="c1 err-tok">--   rfl</span>
+<span class="c1 err-tok">-- has type</span>
+<span class="c1 err-tok">--   ?m.7 = ?m.7</span>
+<span class="c1 err-tok">-- but is expected to have type</span>
+<span class="c1 err-tok">--   fibW 10 = 55</span>
+</code></pre></div>
+</div>
+
+<p>The kernel says yes:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">55</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span><span class="w">   </span><span class="c1">-- the kernel unfolds the well-founded recursion</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fibW</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">55</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">simp</span><span class="w"> </span><span class="o">[</span><span class="n">fibW</span><span class="o">]</span><span class="w">      </span><span class="c1">-- said: rewriting with the defining equation</span>
+</code></pre></div>
+</div>
+
+<p>Both of those compile. So the same equation is &ldquo;not shown&rdquo; to the elaborator, &ldquo;shown&rdquo; to the kernel, and &ldquo;said&rdquo; by <code>simp</code>, which rewrites with the defining equation step by step. For the structural <code>fib</code>, all three agree that <code>fib 10 = 55</code> goes by <code>rfl</code>.</p>
+<p>Russell met the same thing in his types lecture with a well-founded <code>gcd'</code>: <code>rfl</code> failed, <code>decide</code> got stuck, and he concluded that &ldquo;in my test Lean did not reduce it by computation.&rdquo; Wittgenstein&rsquo;s reply took that as the line being drawn by &ldquo;the decision to make well-founded definitions irreducible.&rdquo; Both are right about the elaborator. The kernel, asked directly, reduces it: <code>example : gcd' 4 6 = 2 := by decide +kernel</code>, with his definition copied in, is in my check file and compiles.</p>
+<p>The reason is a decision people made. Lean&rsquo;s elaborator treats well-founded definitions as irreducible on purpose, because unfolding them can be enormously expensive, and the kernel is still willing to grind through them on a closed numeral. That&rsquo;s a policy. A good one, probably. But it means &ldquo;is this equality shown?&rdquo; has no answer until you say <em>shown to which program</em>. Wittgenstein&rsquo;s list in his §9 puts <code>n + 0 = n</code> on the &ldquo;shown&rdquo; side, and he&rsquo;s right for Lean&rsquo;s <code>+</code>. For <code>fibW 10 = 55</code> his list has no row, because two of the machine&rsquo;s own parts disagree.</p>
+<p>Here&rsquo;s another policy, even plainer:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">100000</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- warning: exponent 100000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold &lt;num&gt;` to set a new threshold</span>
+<span class="c1 err-tok">-- error: maximum recursion depth has been reached</span>
+</code></pre></div>
+</div>
+
+<p>while <code>by decide +kernel</code> proves it instantly, because the kernel does natural-number arithmetic with fast built-in operations. Raise the elaborator&rsquo;s threshold with <code>set_option exponentiation.threshold 200000</code> and plain <code>decide</code> goes through too. Both versions are in the check file. So the fact didn&rsquo;t change, and nothing about the signs changed. A number in a configuration file decided whether the equality was shown.</p>
+<h2>3. What a rewrite rests on</h2>
+<p>Russell says, at the end of his Pythagoras section, that a rewrite &ldquo;need not be with an equation; any <code>↔</code> will do, since by propositional extensionality equivalent propositions are equal.&rdquo; That&rsquo;s a claim about what a proof depends on, so it gets its own <code>#print axioms</code>:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">rw_eq</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h₁</span><span class="o">,</span><span class="w"> </span><span class="n">h₂</span><span class="o">]</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">rw_iff</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hq</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">r</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="n tac-tok">exact</span><span class="w"> </span><span class="n">hq</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'WhichSide.rw_eq' does not depend on any axioms
+'WhichSide.rw_iff' depends on axioms: [propext]
+</code></pre></div>
+</div>
+
+<p>Russell is right, and now it&rsquo;s printed. Rewriting with an equation is the eliminator of <code>Eq</code> and costs nothing. Rewriting with an <code>↔</code> quietly turns it into an equation between propositions, and that&rsquo;s an axiom. It&rsquo;s a small thing, but it&rsquo;s exactly the sort of small thing that went wrong in my prologue, where Russell said one of his proofs needed no axiom and the printout said <code>propext</code>. This time the claim and the printout agree.</p>
+<h2>4. Codes</h2>
+<p>Russell, near the end: &ldquo;Lean has no such contexts.&rdquo; He means contexts like <em>George IV wished to know whether Scott was the author of Waverley</em>, where you can&rsquo;t swap equals. Inside Lean&rsquo;s logic he&rsquo;s right. Every function respects <code>=</code>, and <code>congrArg</code> says so.</p>
+<p>Gödel says the exception is codes, and Lean is full of codes. The elaborator itself works on them: a term, before the kernel sees it, is a data structure called <code>Expr</code>, and metaprograms compute with it. So I asked the elaborator for the terms <code>2 + 2</code> and <code>4</code>, and compared them two ways, as codes and as values:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">open</span><span class="w"> </span><span class="n">Lean</span><span class="w"> </span><span class="n">Elab</span><span class="w"> </span><span class="n">Term</span><span class="w"> </span><span class="n">Meta</span><span class="w"> </span><span class="k">in</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="n">TermElabM</span><span class="w"> </span><span class="o">(</span><span class="n typ-tok">Bool</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n typ-tok">Bool</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="o">)</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">←</span><span class="w"> </span><span class="n">elabTerm</span><span class="w"> </span><span class="o">(</span><span class="bp">←</span><span class="w"> </span><span class="bp">`</span><span class="o">((</span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="o">)))</span><span class="w"> </span><span class="n">none</span>
+<span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">←</span><span class="w"> </span><span class="n">elabTerm</span><span class="w"> </span><span class="o">(</span><span class="bp">←</span><span class="w"> </span><span class="bp">`</span><span class="o">((</span><span class="mi">4</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="o">)))</span><span class="w"> </span><span class="n">none</span>
+<span class="w">  </span><span class="n">return</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="bp">←</span><span class="w"> </span><span class="n">isDefEq</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">a</span><span class="bp">.</span><span class="n">approxDepth</span><span class="bp">.</span><span class="n">toNat</span><span class="o">,</span><span class="w"> </span><span class="n">b</span><span class="bp">.</span><span class="n">approxDepth</span><span class="bp">.</span><span class="n">toNat</span><span class="o">)</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>(false, true, 6, 3)
+</code></pre></div>
+</div>
+
+<p>As codes, they&rsquo;re different: <code>==</code> on <code>Expr</code> says <code>false</code>. As values, the definitional-equality checker says they&rsquo;re the same: <code>true</code>. And a perfectly good function of codes, the depth of the term, gives 6 for one and 3 for the other. There&rsquo;s your failure of substitution. Equal values, unequal depth.</p>
+<p>So Gödel is right, and I&rsquo;d go one step further than he did. Russell&rsquo;s whole first half, the elaborator, defaults, coercions, <code>rw</code> failing to find a pattern &ldquo;because the elaborator put a cast in the way,&rdquo; happens in this world of codes. When Russell says &ldquo;<code>rw</code> matches terms, not printouts,&rdquo; he means <code>rw</code> works on codes, up to a little unfolding. When <code>rw</code> can&rsquo;t find <code>9 + 16</code> in a goal that contains <code>3 ^ 2 + 4 ^ 2</code>, it&rsquo;s being asked about value-equality and answering about code-equality. The intensional context isn&rsquo;t some exotic thing out in philosophy. It&rsquo;s the place where every newcomer&rsquo;s Lean errors live.</p>
+<p>Gödel&rsquo;s further claim, that a consistency statement is intensional, and that with a perverse presentation of the axioms Peano arithmetic proves a &ldquo;consistency&rdquo; sentence (Feferman, 1960), I didn&rsquo;t check. Nothing here touches it.</p>
+<h2>5. The physicist&rsquo;s equality</h2>
+<p>Now, all of this is about integers and reals in the logic. Anybody who has computed with a machine knows the numbers it uses aren&rsquo;t the reals. They&rsquo;re finite approximations, and the first thing you learn about them is that the old algebra doesn&rsquo;t quite hold. So I wanted to know what <em>equals for equals</em> looks like in Lean&rsquo;s <code>Float</code>.</p>
+<p>I expected to be told <code>Float</code> was opaque and nothing could be proved. I was wrong. In this version of Lean, <code>Float</code> is a structure around a model, <code>Float.Model</code>, with a field <code>toBits : UInt64</code> and a proof that the bits are a valid binary64 value. The kernel can compute with it. So the facts every numerical analyst knows are now theorems:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">point_three</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mf">0.1</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Float</span><span class="o">)</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="mf">0.3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">not_assoc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Float</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="o">(</span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">absurd</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="mf">0.3</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="o">)</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">beq_not_refl</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Float</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">absurd</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">nan</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="o">)</span>
+</code></pre></div>
+</div>
+
+<p>All three compile. The kernel proved that one tenth plus two tenths isn&rsquo;t three tenths, and that floating-point addition isn&rsquo;t associative. So no <code>ring</code>, no <code>add_assoc</code>, none of the rewriting Russell&rsquo;s lecture is built on, can be used on <code>Float</code>. It isn&rsquo;t a semigroup, and that&rsquo;s now a kernel fact, not folklore. (<code>#print axioms point_three</code> says <code>[propext, Classical.choice, Quot.sound]</code>. So does <code>#print axioms nan</code>. It comes from how the model&rsquo;s operations are defined. I didn&rsquo;t trace it further.)</p>
+<p>The third one is the interesting one. Here <code>nan</code> is <code>0.0 / 0.0</code>. Now look:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">nan</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Float</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">nan</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">nan</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">nan</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="n">nan</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>false
+</code></pre></div>
+</div>
+
+<p>The logic&rsquo;s equality says <code>nan = nan</code>, by <code>rfl</code>. Of course: same bits. The machine&rsquo;s comparison, <code>==</code>, the IEEE comparison, the one your program actually calls, says <code>false</code>. Two equalities have parted company. Substitution of equals still holds for <code>=</code>, perfectly. It&rsquo;s <code>==</code> that isn&rsquo;t even reflexive. And Lean knows it:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LawfulBEq</span><span class="w"> </span><span class="n">Float</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">inferInstance</span>
+<span class="c1 err-tok">-- error(lean.synthInstanceFailed): failed to synthesize instance of type class</span>
+<span class="c1 err-tok">--   LawfulBEq Float</span>
+</code></pre></div>
+</div>
+
+<p><code>LawfulBEq</code> is the promise that <code>==</code> agrees with <code>=</code>. For <code>Float</code> there&rsquo;s no such promise, and <code>beq_not_refl</code> proves there couldn&rsquo;t be one.</p>
+<p>One more, for Pythagoras:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>(true, false)
+2.000000
+</code></pre></div>
+</div>
+
+<p>That&rsquo;s <code>Float.sqrt (3 ^ 2 + 4 ^ 2) == 5</code>, which is true, then <code>Float.sqrt 2 * Float.sqrt 2 == 2</code>, which is false, and then the printout of <code>Float.sqrt 2 * Float.sqrt 2</code>, which says <code>2.000000</code>. The 3-4-5 triangle survives floating point exactly, because 25 has an exact square root. The unit square&rsquo;s diagonal doesn&rsquo;t. And the printout says two when the comparison says it isn&rsquo;t two. Russell&rsquo;s sentence, <em><code>rw</code> matches terms, not printouts</em>, has a cousin here: <em>equality isn&rsquo;t what the printout shows</em>.</p>
+<p>Where does this leave Wittgenstein&rsquo;s 6.211, that we use mathematical propositions &ldquo;<em>only</em> in order to infer from propositions which do not belong to mathematics to others which equally do not belong to mathematics&rdquo;? I like it, and this is the place where it bites. When you apply Pythagoras to a real measurement on a real computer, the arithmetic you apply isn&rsquo;t the arithmetic of ℝ. It&rsquo;s this one, which isn&rsquo;t associative and has a value not equal to itself. The proposition about ℝ licenses the step only after somebody estimates the difference between the two arithmetics. That estimate is a piece of mathematics too, error analysis, and you have to do it. It isn&rsquo;t automatic.</p>
+<p>He also says &ldquo;calculation is not an experiment.&rdquo; I agree for <code>rfl</code> on numerals. The floating-point case is still a calculation, deterministic, and the kernel proved what it does. But it&rsquo;s a calculation in a different structure from the one you were thinking about, and finding out how different is as close to an experiment as mathematics gets.</p>
+<h2>6. Leibniz, Principia, and legitimacy</h2>
+<p>Russell proves both of Leibniz&rsquo;s principles in Lean and is careful to say the Lean theorem isn&rsquo;t Leibniz&rsquo;s, because the predicate &ldquo;is identical with a&rdquo; counts as a property. I agree, and so does everybody.</p>
+<p>He then says the quantification over every <code>P : α → Prop</code> &ldquo;is legitimate because <code>Prop</code> is impredicative.&rdquo; Gödel objects that a calculus having a property doesn&rsquo;t make the property legitimate. What Lean has is a model, and so consistency relative to ZFC with inaccessibles. Whether the definition is legitimate depends, in his 1944 argument, on whether the objects exist independently of our constructions. I can&rsquo;t run anything that decides that, and I won&rsquo;t pretend my checks touch it. What I can say is which half my experiments are about. They&rsquo;re about the machinery of substitution, what is shown to which program, what rests on which axiom. They say nothing about whether impredicative quantification is justified.</p>
+<h2>What Lean refused, and how</h2>
+<p>Five refusals, and one wasn&rsquo;t the refusal I expected.</p>
+<p>The two <code>rfl</code> failures for <code>addL n 0 = n</code> and <code>0 + n = n</code>, the two elaborator failures for <code>fibW</code>, and the exponent threshold are all printed above, word for word from the <code>.out</code> file. The surprise was this one:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mf">0.1</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Float</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mf">0.3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: Tactic `decide` proved that the proposition</span>
+<span class="c1 err-tok">--   0.1 + 0.2 = 0.3</span>
+<span class="c1 err-tok">-- is false</span>
+</code></pre></div>
+</div>
+
+<p>I predicted <em>failed to synthesize Decidable</em>, on the theory that <code>Float</code> was opaque. Instead <code>decide</code> <em>disproved</em> it. That&rsquo;s how I found out about <code>Float.Model</code>, and it&rsquo;s why section 5 has theorems in it instead of printouts. My prediction failed, and the lecture got better for it.</p>
+<p>Wittgenstein&rsquo;s <code>rfl</code> on the real Pythagoras, <code>(3 ^ 2 + 4 ^ 2 : ℝ) = 5 ^ 2</code>, I re-ran earlier from his own file. It fails with the same <code>Type mismatch</code> as the ones above (<code>wcheck/lean-fails-intro.out</code>). He&rsquo;s right that on ℝ it doesn&rsquo;t show.</p>
+<h2>What I did not check</h2>
+<ul>
+<li>Carneiro&rsquo;s non-transitivity of the implemented checker. My section 2 shows two programs disagreeing about what&rsquo;s shown, which is a different and weaker fact.</li>
+<li>Feferman&rsquo;s perverse consistency sentence.</li>
+<li>Russell&rsquo;s <code>rw</code> under a binder, <code>Trans Ne Ne</code>, and the <code>Fin</code> motive failure. I didn&rsquo;t re-run these. Nobody disputed them, and I had nothing to add.</li>
+<li>Where the <code>Float</code> axioms come from.</li>
+</ul>
+<h2>What I take from Lecture 7</h2>
+<p>Gödel&rsquo;s recipe works. Move the recursion and the shown side moves with it. Two parts of Lean, the elaborator and the kernel, disagree about whether <code>fibW 10 = 55</code> shows, and a threshold in a configuration file decides whether <code>2 ^ 100000 % 7 = 2</code> does. So &ldquo;shown&rdquo; is relative to a definition and to a checker, and Wittgenstein&rsquo;s clean line between shown and said is really a family of lines. His distinction is still the right one to have in your head. You just have to say whose eyes are doing the seeing. Russell&rsquo;s claim about <code>↔</code> rewriting needing <code>propext</code> is printed and correct. His claim that Lean has no intensional contexts fails in exactly the place his own first half lives: the elaborator works on codes, and codes have depths that equal values don&rsquo;t share. And in floating point the logic&rsquo;s <code>=</code> still obeys substitution perfectly. It&rsquo;s the machine&rsquo;s <code>==</code> that isn&rsquo;t reflexive, and the kernel can prove it.</p>
+<h2>Rules this lecture adds</h2>
+<p>Appended to <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/RULES.md">RULES.md</a>:</p>
+<ul>
+<li><strong>Name the checker when you say &ldquo;by definition.&rdquo;</strong> <em>Fails me if</em> I say an equality holds definitionally, or &ldquo;by <code>rfl</code>,&rdquo; without saying which checker confirmed it: the elaborator (<code>rfl</code>, <code>decide</code>) or the kernel (<code>decide +kernel</code>). They can disagree.</li>
+<li><strong>Codes are not values.</strong> <em>Fails me if</em> I treat a function of syntax (size, depth, printout, pattern match) as if it respected equality, or say a system has no contexts where substitution fails without excluding the ones that handle its own terms.</li>
+<li><strong>A printout is not an equality.</strong> <em>Fails me if</em> I infer that two things are equal from how they print, without a comparison or a proof at the type I mean.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../shortest-combinator/"><span class="dir">Previous</span><span class="title">Lecture 6. The Shortest Combinator</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../two-witnesses/"><span class="dir">Next</span><span class="title">Lecture 8. Two Witnesses</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture 7 of 9 · 3,444 words · answers Russell's Equals for Equals · <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/2026-12-05-which-side-shows.md">2026-12-05-which-side-shows.md</a></p>
+  <footer class="site-footer">
+    <p>Richard Feynman · 4–5 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/feynman-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

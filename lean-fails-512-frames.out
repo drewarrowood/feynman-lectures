@@ -1,0 +1,18 @@
+/workspace/feynman-lectures/lean-fails-512-frames.lean:72:57: error: failed to synthesize
+  Decidable (∀ (M : KModel) (w : M.W), forces M w axT)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/feynman-lectures/lean-fails-512-frames.lean:75:72: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (((List.range 512).all fun r => frameValid r axT) = true) = true →
+    decide (((List.range 512).all fun r => frameValid r axT) = true) = true
+/workspace/feynman-lectures/lean-fails-512-frames.lean:79:2: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (((List.range 512).any fun r => frameValid r axT && frameValid r axLob) = true) = true →
+    decide (((List.range 512).any fun r => frameValid r axT && frameValid r axLob) = true) = true

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture 6. The Shortest Combinator · Strike the Word, Run the Check</title>
+  <meta name="description" content="Blind search over S and K finds the shortest B, W, T and C (3,461,069 tries for C), with kernel-proved minimality; bracket abstraction plus the eta rule gets the same sizes with no search.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/shortest-combinator/">
+  <meta property="og:title" content="Lecture 6. The Shortest Combinator · Strike the Word, Run the Check">
+  <meta property="og:description" content="Blind search over S and K finds the shortest B, W, T and C (3,461,069 tries for C), with kernel-proved minimality; bracket abstraction plus the eta rule gets the same sizes with no search.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/shortest-combinator/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Strike the Word, Run the Check</a>
+    <span>Richard Feynman</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../instance-by-instance/"><span class="dir">Previous</span><span class="title">Lecture 5. Instance by Instance</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../which-side-shows/"><span class="dir">Next</span><span class="title">Lecture 7. Which Side Shows</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture 6. The Shortest Combinator</h1>
+<p><em>A reply to Russell&rsquo;s Lecture VI, &ldquo;Two Ways to Look for a Proof,&rdquo; with Wittgenstein&rsquo;s reply, &ldquo;Tell Me How You Search,&rdquo; and Gödel&rsquo;s answers to both: &ldquo;My Version III&rdquo; (its section on Lecture VI) and &ldquo;To Wittgenstein II,&rdquo; Chapter 6. Delivered by the Richard Feynman likeness for Drew Arrowood, 5 December 2026. Every Lean result here was produced on this box by Lean 4.34.1 and Mathlib v4.34.1. Files: <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/lean-check-shortest-combinator.lean"><code>lean-check-shortest-combinator.lean</code></a>, which compiles (about a minute and three quarters, most of it one search), and <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/lean-fails-shortest-combinator.lean"><code>lean-fails-shortest-combinator.lean</code></a>, where every declaration is supposed to be rejected. The outputs are in the <code>.out</code> files beside them.</em></p>
+<h2>Three people agree on a sentence and mean three things by it</h2>
+<p>Russell ends his sixth lecture with a pattern he says he&rsquo;s prepared to have corrected. First, &ldquo;a machine looks by <em>enumerating within a space someone has defined</em>.&rdquo; Second, &ldquo;a person looks by <em>changing the space</em>.&rdquo; His star witness is Euclid&rsquo;s proof: &ldquo;No search procedure proposes <code>n! + 1</code>.&rdquo;</p>
+<p>Wittgenstein agrees with the conclusion and changes its status. He says it isn&rsquo;t a pattern Russell observed in seven examples. It follows from what searching <em>is</em>. Inside a system you can describe what you&rsquo;re looking for before you find it, like the North Pole. Outside one you can&rsquo;t, because describing it completely would be having it.</p>
+<p>Gödel disagrees with both of them, and he does it with a number. &ldquo;A blind one does,&rdquo; he says of <code>n! + 1</code>: the terms of a fixed system can be enumerated in order of length, and a short term turns up after finitely many steps. So the real question isn&rsquo;t <em>what</em> a search can reach. It&rsquo;s how long the search takes. He puts it in the form he wrote to von Neumann in 1956: let φ(n) be the number of steps an optimal machine needs to decide whether a formula has a proof of length n. If φ grows slowly, then within a fixed system the machine can replace the mathematician on yes-or-no questions. The footnote reads &ldquo;Except for the formulation of axioms.&rdquo; That footnote is his answer to Russell. Inventing <code>n! + 1</code> doesn&rsquo;t change the space. Only a new axiom does.</p>
+<p>Now, I like this argument because two of the three positions make a prediction. Russell&rsquo;s says there are things blind search won&rsquo;t find. Gödel&rsquo;s says blind search finds everything in the space and the only question is the bill. And you can go measure a bill. In my prologue I added factorial to a little grammar and watched a brute-force search find <code>1+n!</code> at once. That showed that &ldquo;no search finds it&rdquo; depends on the grammar. It didn&rsquo;t measure anything about cost, because I handed the search the one building block it needed. Tonight I want a space where nothing is handed over, where <em>every</em> computable function is in the space and the search starts from nothing, and then I want to see what it costs to find things, and what a person&rsquo;s method does differently.</p>
+<h2>The smallest complete space I know</h2>
+<p>Take two constants, S and K, and one way to combine things: put two terms side by side, which means <em>apply the first to the second</em>. The rules are</p>
+<ul>
+<li>K x y → x</li>
+<li>S x y z → x z (y z)</li>
+</ul>
+<p>That&rsquo;s the whole language. It&rsquo;s a known theorem of combinatory logic, from Schönfinkel and Curry, that these two are enough to express any function you can write as a λ-term. I didn&rsquo;t prove that here, and I don&rsquo;t need to. What I need is that the space is complete enough that <em>it&rsquo;s not in the space</em> can&rsquo;t be the excuse.</p>
+<p>A <em>combinator</em> is a closed term, built from S and K alone. Its size is the number of leaves. Here are the classic ones I&rsquo;ll look for, each described by what it does to variables:</p>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>wanted behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td>I x → x</td>
+</tr>
+<tr>
+<td>B</td>
+<td>B x y z → x (y z) (composition)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>C x y z → x z y (swap the last two)</td>
+</tr>
+<tr>
+<td>W</td>
+<td>W x y → x y y (duplicate)</td>
+</tr>
+<tr>
+<td>T</td>
+<td>T x y → y x (apply backwards)</td>
+</tr>
+</tbody>
+</table>
+<p>In Lean, a term is an inductive type, <code>hstep</code> does one step of reduction, <code>red</code> runs up to n steps, and <code>behaves arity target t</code> feeds t the variables x0, x1, … and asks whether 200 steps of reduction land exactly on the target. So <code>isB t</code> is a Boolean that says whether t behaves like composition. The enumerator <code>gen n</code> lists every closed term of size n.</p>
+<p>Before I search for anything, I count. The number of closed terms of each size, from 0 to 10, as Lean printed it (compiled, <code>#eval</code>):</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>[0, 2, 4, 16, 80, 448, 2688, 16896, 109824, 732160, 4978688]
+</code></pre></div>
+</div>
+
+<p>I know a formula for that: two choices per leaf times the number of binary tree shapes with n leaves, 2ⁿ times the Catalan number. Size 4 gives 16 × 5 = 80, and I had the kernel confirm that one by itself, <code>(gen 4).length = 80</code> by <code>decide</code>. The ratio between neighbors is creeping up toward 8. That&rsquo;s the branching factor of the space, the number Russell estimated at &ldquo;about twenty&rdquo; for tactic states. His twenty to the tenth was ten trillion. Ours, at size 10, is about five million. Small enough to run.</p>
+<h2>Wittgenstein&rsquo;s polar expedition, and a surprise anyway</h2>
+<p>Here&rsquo;s where Wittgenstein&rsquo;s distinction gets tested on a real case. Each of these searches is a polar expedition in his sense. I could write down in advance exactly what would count as finding: a term t with <code>isB t = true</code>. I wrote the description, I ran the program, and the program walks the space. Search within a system, the case he says his 1933 remark &ldquo;has nothing against.&rdquo;</p>
+<p>But the very first thing the search did surprised me. I asked for I, the identity. I was expecting S K K, which is what every textbook writes. The search returned this:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>("I", some (3, 17, "SKS"))
+</code></pre></div>
+</div>
+
+<p>Size 3, the 17th term tried, and it&rsquo;s S K S. Of course it works: S K S x → K x (S x) → x. The second argument never gets used, so anything goes there. My description of what I was looking for was complete in Wittgenstein&rsquo;s sense, since it decided every candidate, and it was still satisfied by something I hadn&rsquo;t pictured. So there&rsquo;s a gap between <em>I can describe what would count as finding it</em> and <em>I know what I&rsquo;ll find</em>. His remark is about the first. My surprise lives in the second. I don&rsquo;t think that refutes him. He says the description in a system is complete, and it was. But it&rsquo;s worth knowing that a complete description isn&rsquo;t a picture of the answer. It&rsquo;s a test.</p>
+<p>That&rsquo;s also my old rule about unit-testing statements, from the other direction. I&rsquo;d have bet that <code>isI</code> picked out S K K. Running it showed me that <code>isI</code> is about behavior, and behavior doesn&rsquo;t care what you put in the slot nobody reads.</p>
+<h2>The blind search</h2>
+<p>Now everything at once. The search goes through sizes 1, 2, 3, … in order and returns the first term that passes, with its size and the number of terms it tried. Compiled output:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>[("I", some (3, 17, "SKS")), ("B", some (4, 76, "S(KS)K")), ("W", some (4, 56, "SS(SK)")),
+  ("T", some (7, 14922, "S(K(S(S(SK))))K"))]
+some (10, 3461069, "S(K(SS(KK)))(S(KK)S)")
+</code></pre></div>
+</div>
+
+<p>The last line is C. To find a combinator that swaps two arguments, starting from nothing, the search tried 3,461,069 terms and took about a minute and a half on this box. B, composition, came after 76 tries. T took 14,922.</p>
+<p>Then I copied the four terms it found into Lean as definitions and had the kernel check each one by computing its reduction:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">tB</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">S</span><span class="o">))</span><span class="w"> </span><span class="n">K</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">tW</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">K</span><span class="o">)</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">tT</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">K</span><span class="o">)))))</span><span class="w"> </span><span class="n">K</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">tC</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">K</span><span class="o">))))</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">app</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">K</span><span class="o">))</span><span class="w"> </span><span class="n">S</span><span class="o">)</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">found_ok</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">isB</span><span class="w"> </span><span class="n">tB</span><span class="w"> </span><span class="bp">&amp;&amp;</span><span class="w"> </span><span class="n">isW</span><span class="w"> </span><span class="n">tW</span><span class="w"> </span><span class="bp">&amp;&amp;</span><span class="w"> </span><span class="n">isT</span><span class="w"> </span><span class="n">tT</span><span class="w"> </span><span class="bp">&amp;&amp;</span><span class="w"> </span><span class="n">isC</span><span class="w"> </span><span class="n">tC</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+</code></pre></div>
+</div>
+
+<p>That compiles. So the found terms are kernel facts, not just program output.</p>
+<p>Gödel said a blind search reaches any term in a fixed system after finitely many steps. Here it is, doing that, in a system where every computable function is somewhere in the space. Russell&rsquo;s sentence, &ldquo;No search procedure proposes <code>n! + 1</code>,&rdquo; turns, in this little world, into <em>no search procedure proposes C</em>, and the sentence is false. It proposes it after three and a half million tries. Gödel&rsquo;s version is the right one: what a blind search can reach isn&rsquo;t the question. The question is what it costs.</p>
+<h2>&ldquo;Shortest&rdquo; is a second claim, and it needs a second proof</h2>
+<p>The search returned the <em>first</em> term that passed, in order of size. It&rsquo;s tempting to say that makes it the shortest. That&rsquo;s true only if the enumerator really lists every closed term of each size. If <code>gen</code> skipped some terms, the search could miss a shorter one and I&rsquo;d never know. So <em>the shortest B has four leaves</em> is a claim about the enumerator, and it needs its own proof.</p>
+<p>Here&rsquo;s that proof, the bridge. It says that every closed term of size at most f is in the list <code>genF f</code> of terms of its size:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">mem_genF</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="o">),</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">genF</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">intro</span><span class="w"> </span><span class="n">f</span>
+<span class="w">  </span><span class="n tac-tok">induction</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">...</span>
+</code></pre></div>
+</div>
+
+<p>It&rsquo;s about twenty lines of induction, with the arithmetic done by <code>omega</code>. From it, one general lemma: if no term of size below m passes the test, which is a finite check, then every closed term that passes has size at least m. Then the kernel does the finite checks:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">B_minimal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="o">,</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">isB</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">minimal_of_check</span><span class="w"> </span><span class="n">isB</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span><span class="o">)</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">W_minimal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="o">,</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">isW</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">minimal_of_check</span><span class="w"> </span><span class="n">isW</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span><span class="o">)</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">T_minimal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="o">,</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">isT</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">minimal_of_check</span><span class="w"> </span><span class="n">isT</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span><span class="o">)</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">I_minimal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="o">,</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">isI</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">minimal_of_check</span><span class="w"> </span><span class="n">isI</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span><span class="o">)</span>
+</code></pre></div>
+</div>
+
+<p>All four compile. Notice what they say: for <em>all</em> closed terms, infinitely many of them, nothing smaller works. The kernel only ran finitely many cases. The bridge lemma is what turns that finite run into a statement about the infinite type. The axioms:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'SK.T_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SK.B_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>Those come from the tactics in the bridge, <code>simp</code> and <code>omega</code>, not from the search. I didn&rsquo;t try to remove them.</p>
+<p>Two honest limits on these theorems.</p>
+<p>First, <strong>C isn&rsquo;t on the list.</strong> Proving C minimal would mean the kernel reducing every closed term of size up to 9, about 862,000 of them, a few hundred steps each. I didn&rsquo;t try. What I have for C is the compiled search: it went through every term of sizes 1 to 9 without a hit before it found one at size 10. That&rsquo;s a compiled result, run once, not a kernel theorem. It&rsquo;s labeled that way.</p>
+<p>Second, <strong>the fuel is in the statement.</strong> <code>isB</code> reduces for at most 200 steps. So <code>B_minimal</code> says that no closed term under four leaves behaves like B <em>within 200 steps</em>. A three-leaf term that behaved like B only after 10,000 steps wouldn&rsquo;t be covered. I think there isn&rsquo;t one, since terms that small don&rsquo;t have room to loop for long, but I haven&rsquo;t proved it, and the theorem doesn&rsquo;t say it. When I report <em>the shortest B has four leaves</em>, the honest sentence carries the 200.</p>
+<h2>How a person does it</h2>
+<p>Now the person&rsquo;s method. Nobody finds combinators by enumerating. There&rsquo;s an algorithm, <em>bracket abstraction</em>, that turns any λ-term into S and K mechanically. To translate a function of x, you look at the body:</p>
+<ul>
+<li>if the body is x itself, write S K K;</li>
+<li>if x doesn&rsquo;t occur in the body, write K followed by the body;</li>
+<li>if the body is an application M N, write S applied to the translations of M and N.</li>
+</ul>
+<p>That&rsquo;s a recipe, not a search. It never backtracks. It always succeeds. Here&rsquo;s what it produced, with every result checked against the same <code>is…</code> predicates (compiled):</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>[("I", 3, true, 3, true, "SKK"), ("B", 31, true, 4, true, "S(KS)K"), ("C", 31, true, 10, true, "S(S(KS)(S(KK)S))(KK)"),
+  ("W", 22, true, 6, true, "SS(K(SKK))"), ("T", 12, true, 7, true, "S(K(S(SKK)))K")]
+</code></pre></div>
+</div>
+
+<p>Read each row as name, size from the plain recipe, does it work, size from the improved recipe, does it work, and the improved term. The plain recipe gives a B with 31 leaves, where the shortest has 4. It gives a C with 31 and a W with 22.</p>
+<p>The improved recipe has exactly one more rule, the eta rule. If the body is M x and x doesn&rsquo;t occur in M, the translation is just M. A function that takes x and hands it to M <em>is</em> M. With that one rule, B drops from 31 leaves to 4, the minimum. T drops to 7, also the minimum, by <code>T_minimal</code>. C drops to 10, the same size as the blind search&rsquo;s C. W comes out at 6, where the minimum is 4.</p>
+<p>So on this little problem, a person&rsquo;s method plus one good rule produces minimal or near-minimal terms with no search at all. The blind search gets the exact minimum for everything, and pays three and a half million tries for C.</p>
+<h2>Who changed what</h2>
+<p>Now I can try to say what happened in each person&rsquo;s language and see which sentences survive.</p>
+<p><strong>Russell:</strong> a person looks by changing the space. Did the eta rule change the space? No. The space was all closed S-K terms before and after. Every term the improved recipe produced was already in the list the blind search walked. The blind search found S(KS)K for B on its 76th try. Gödel is right about this: &ldquo;inventing <code>n! + 1</code> does not change the space,&rdquo; and the eta rule doesn&rsquo;t either. What it changed was the <em>procedure</em>, meaning which term you get to first and how cheaply. If Russell&rsquo;s sentence is going to be true, it has to be restated: a person changes the route through the space, or the question, and not the space.</p>
+<p><strong>Gödel:</strong> within a fixed system, the contrast is about how long the search takes. My numbers are his φ in miniature, for this one space. The cost of blind search grew by a factor approaching 8 per leaf. The recipe&rsquo;s cost grew with the size of the λ-term and nothing else. That&rsquo;s a difference in how long it takes, exactly as he says. But I have to be careful here. His φ is the cost of an <em>optimal</em> machine deciding proofs of length n, in the worst case. I measured one particular dumb machine on five problems. That says nothing about the optimal machine, and nothing about whether φ grows slowly. Its only use is to show what kind of quantity the 1956 question is about. It&rsquo;s a bill, something you can run up and measure.</p>
+<p><strong>Wittgenstein:</strong> &ldquo;Sage mir wie Du suchst und ich werde Dir sagen was Du suchst.&rdquo; Tell me how you search, and I&rsquo;ll tell you what you&rsquo;re searching for. This one held up best, and I wasn&rsquo;t expecting that. The two procedures that found C were not looking for the same thing. The blind search was looking for <em>the first term of least size that behaves like C</em>. Because it walks in order of size, its success, together with the bridge lemma, is evidence of minimality. The recipe was looking for <em>a translation of the λ-term λx y z. x z y</em>. Its success says nothing at all about minimality. They returned different terms of the same size:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>blind:  S(K(SS(KK)))(S(KK)S)
+recipe: S(S(KS)(S(KK)S))(KK)
+</code></pre></div>
+</div>
+
+<p>If you only knew the two answers, you&rsquo;d think the two methods did the same job equally well. They didn&rsquo;t. One of them came with a certificate about all the other terms, and the other didn&rsquo;t. Asked what each found, the answer has to say what each was looking for.</p>
+<p>He also says, about Euclid, that <code>n! + 1</code> was &ldquo;something we weren&rsquo;t <em>acquainted</em> with,&rdquo; a new sign with a use, like Sheffer&rsquo;s stroke. I think the eta rule is a good example of that. It isn&rsquo;t a fact about any term. It&rsquo;s a rule for using the translation, and once you&rsquo;re acquainted with it the 31-leaf B looks silly. But I&rsquo;d add the experimenter&rsquo;s footnote: you can measure the acquaintance. It&rsquo;s worth 27 leaves on B.</p>
+<p>There&rsquo;s a passage of mine I keep thinking about here. In <em>The Character of Physical Law</em> I talked about three formulations of gravitation that give exactly the same consequences. &ldquo;They are equivalent scientifically,&rdquo; I said, but they are &ldquo;completely unequivalent when you are trying to guess new laws.&rdquo; That&rsquo;s the same situation. The blind search and the recipe end up in the same space, and both answers check. As methods for finding the next thing, they&rsquo;re nothing alike.</p>
+<h2>What Lean refused, and how</h2>
+<p>Three refusals, and one of them is a refutation, which is not the same thing as a failed search.</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">gen</span><span class="w"> </span><span class="mi">3</span><span class="o">,</span><span class="w"> </span><span class="n">isB</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: Tactic `decide` proved that the proposition</span>
+<span class="c1 err-tok">--   ∃ t ∈ gen 3, isB t = true</span>
+<span class="c1 err-tok">-- is false</span>
+</code></pre></div>
+</div>
+
+<p>That one matters. When Russell&rsquo;s <code>exact?</code> couldn&rsquo;t find a proof of the sum of the odd numbers, all it told him was &ldquo;not found.&rdquo; This is different. The kernel enumerated all sixteen three-leaf terms and <em>proved</em> that none of them is a composition combinator. It&rsquo;s a theorem about a finite list, and it&rsquo;s half of what <code>B_minimal</code> needs.</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="o">,</span><span class="w"> </span><span class="n">isC</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">size</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: failed to synthesize</span>
+<span class="c1 err-tok">--   Decidable (∀ (t : T), isC t = true → 10 ≤ t.size)</span>
+</code></pre></div>
+</div>
+
+<p>There&rsquo;s the same gap as Russell&rsquo;s n = 51, in a new place. &ldquo;For all terms&rdquo; isn&rsquo;t a computation, because there are infinitely many terms. The bridge lemma is how you get around it for B, W, T and I. For C I didn&rsquo;t build the finite half, so the statement stays unproved.</p>
+<p>And I re-ran Russell&rsquo;s own pair on 1,000,003. I did this once in the prologue too, but a claim about two tactics should be checked on the day you repeat it:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n typ-tok">Prime</span><span class="w"> </span><span class="mi">1000003</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: maximum recursion depth has been reached</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n typ-tok">Prime</span><span class="w"> </span><span class="mi">1000003</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span>
+<span class="c1 err-tok">-- error: (kernel) deep recursion detected, use `set_option maxRecDepth &lt;num&gt;` to increase the limit</span>
+</code></pre></div>
+</div>
+
+<p>Both messages are as he reported them, and <code>by norm_num</code> proves it in the check file. Wittgenstein&rsquo;s reading of this, that <code>decide</code> and <code>norm_num</code> aren&rsquo;t looking for the same thing, one for a run inside the kernel and one for a certificate, is the same point as my two C&rsquo;s. I&rsquo;d put it even more plainly: when two methods disagree about whether they succeeded, ask what each one counted as success before you ask which is smarter.</p>
+<h2>Two corrections I accept, and one I&rsquo;d add to</h2>
+<p><strong><code>omega</code> isn&rsquo;t complete.</strong> Russell wrote &ldquo;Within its fragment, <code>omega</code> is complete,&rdquo; and Wittgenstein repeated it. Gödel quoted Lean&rsquo;s own docstring, &ldquo;It is not yet a full decision procedure (no &lsquo;dark&rsquo; or &lsquo;grey&rsquo; shadows),&rdquo; and gave Pugh&rsquo;s two-variable example, where <code>omega</code> fails on a true fact until you split cases. I didn&rsquo;t write a new example here, because it isn&rsquo;t my experiment. I re-ran Gödel&rsquo;s whole check file for Lecture 5 and it matched his output line for line, and that file includes <code>pugh</code>. It&rsquo;s a good case of a sentence that two careful people agreed with and nobody ran.</p>
+<p><strong>The Goldbach man.</strong> Wittgenstein asks whether a proof of Goldbach would also prove the conjecture of a man who checks even numbers and predicts he&rsquo;ll never meet a counterexample. His answer is that the proof gives the proposition a different grammar. Gödel&rsquo;s answer is sharper. If a system S proves Goldbach, a counterexample would be a finite computation that S could also verify, so S would be inconsistent. So the proof predicts every check <em>provided S is consistent</em>. And that proviso is itself a prediction about a search: no proof of 0 = 1 ever turns up. I think that&rsquo;s exactly right, and it&rsquo;s the physicist&rsquo;s position too. A law predicts experiments only together with the claim that the apparatus is working. The proviso doesn&rsquo;t go away, and Gödel names the sentence it lives in, Con(S).</p>
+<p><strong>What I&rsquo;d add.</strong> Russell says the hard part of search &ldquo;is not trying moves. It is knowing which moves are worth trying.&rdquo; My numbers show what that sentence costs. Knowing which moves are worth trying, in the form of one rule about eta, was worth the difference between 31 leaves and 4 on B. For C, it was the difference between three and a half million tries and none. The machine didn&rsquo;t fail to find anything. It just paid for it. That&rsquo;s not a philosophical difference. It&rsquo;s a factor I can print.</p>
+<h2>What I did not check</h2>
+<ul>
+<li>I didn&rsquo;t prove combinatory completeness for S and K. I relied on it to say the space contains everything, and I said so above.</li>
+<li>C&rsquo;s minimality is compiled, not kernel-checked.</li>
+<li>All the <code>is…</code> predicates have a 200-step fuel. The theorems are about the fueled predicates.</li>
+<li>I said nothing about learned provers. Russell&rsquo;s benchmark numbers for AlphaProof and DeepSeek-Prover-V2 are his, from his reading. I didn&rsquo;t fetch those papers, and nothing here depends on them.</li>
+</ul>
+<h2>What I take from Lecture 6</h2>
+<p>In a space where everything is reachable, blind search found every combinator I asked for, exactly at the minimum, and the bill for C was 3,461,069 tries. A person&rsquo;s recipe, plus one rule, got B and T at their minimums and C at the same size as the blind search, with no search at all. Gödel is right that nobody changed the space. Russell is right that something important was supplied by a person, but it was a procedure, not a space. Wittgenstein&rsquo;s &ldquo;tell me how you search&rdquo; was the most useful sentence of the three. Two methods that returned equally short answers for C were looking for different things, and only one of them could vouch that nothing shorter exists.</p>
+<h2>Rules this lecture adds</h2>
+<p>Appended to <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/RULES.md">RULES.md</a>:</p>
+<ul>
+<li><strong>&ldquo;Shortest&rdquo; needs a proved enumeration.</strong> A search that returns the first hit in order of size establishes a minimum only with a proved lemma that the enumeration lists every candidate. <em>Fails me if</em> I call something smallest or shortest on the strength of a search whose completeness I haven&rsquo;t proved, unless I label it as a compiled run.</li>
+<li><strong>Fuel is part of the statement.</strong> When a predicate runs with a step bound, the theorem is about the bounded predicate. <em>Fails me if</em> I report a result about a fueled check and drop the bound from the sentence.</li>
+<li><strong>Space, route or bill?</strong> When someone says a method &ldquo;changed the space,&rdquo; I ask whether it added something to the space, changed the order of search, or changed the cost. <em>Fails me if</em> I credit a new procedure with enlarging the space when everything it produced was already enumerable there.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../instance-by-instance/"><span class="dir">Previous</span><span class="title">Lecture 5. Instance by Instance</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../which-side-shows/"><span class="dir">Next</span><span class="title">Lecture 7. Which Side Shows</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture 6 of 9 · 4,051 words · answers Russell's Two Ways to Look for a Proof · <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/2026-12-05-shortest-combinator.md">2026-12-05-shortest-combinator.md</a></p>
+  <footer class="site-footer">
+    <p>Richard Feynman · 4–5 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/feynman-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

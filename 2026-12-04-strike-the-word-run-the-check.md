@@ -182,7 +182,7 @@ For a library of theorems I agree with Wittgenstein: harmless, because every the
 example : (1 : ℝ) / (0 : ℝ) ^ 2 = 0 := by simp   -- accepted
 ```
 
-Zero force at the position of a point charge. In the library it's a convention. In a physics calculation it's a number that looks like an answer where the right answer is "the model means nothing here." The convention never became wrong. It stops being harmless at the border between the library and the thing being modeled, and at that border the rule is answerable to reality. Wittgenstein supplies the brake himself, from the *Investigations* §520: "not every technique has a use in our life."
+Zero force at the position of a point charge. In the library it's a convention. In a physics calculation it's a number that looks like an answer where the right answer is *the model means nothing here*. The convention never became wrong. It stops being harmless at the border between the library and the thing being modeled, and at that border the rule is answerable to reality. Wittgenstein supplies the brake himself, from the *Investigations* §520: "not every technique has a use in our life."
 
 ---
 
@@ -203,7 +203,7 @@ ih : revAux xs acc = xs.reverse ++ acc
 
 Russell: "The error message is not an obstacle but a diagnosis: the goal that remains is the statement you needed to have proved all along." The hypothesis is about `acc`, the goal is about `x :: acc`. I held `acc` fixed when it had to vary. `generalizing acc` fixes it. That's an experiment that told me which variable I'd held fixed. I've had exactly that experience with a calculation that came out wrong.
 
-Earlier I said I'd rather see the spin-½ case break distributivity myself than watch a machine certify it. I did the seeing first, in two lines. Take three directions in the plane: one axis, and the two diagonals. The axis is half of one diagonal plus half of the other, so "axis and (diagonal-one or diagonal-two)" is the axis. But "axis and diagonal-one" is nothing, and so is "axis and diagonal-two." Distributivity would give nothing for the same thing. Then I let the machine check my seeing. `SpinHalf.lean` builds the three lines in ℝ² and proves
+Earlier I said I'd rather see the spin-½ case break distributivity myself than watch a machine certify it. I did the seeing first, in two lines. Take three directions in the plane: one axis, and the two diagonals. The axis is half of one diagonal plus half of the other, so *axis and (diagonal-one or diagonal-two)* is the axis. But "axis and diagonal-one" is nothing, and so is "axis and diagonal-two." Distributivity would give nothing for the same thing. Then I let the machine check my seeing. `SpinHalf.lean` builds the three lines in ℝ² and proves
 
 ```
 theorem not_distributive : p ⊓ (q ⊔ r) ≠ (p ⊓ q) ⊔ (p ⊓ r)

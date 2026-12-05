@@ -1,0 +1,13 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+'WhichSide.addL_zero' depends on axioms: [propext]
+55
+'WhichSide.fibW_eq_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WhichSide.rw_eq' does not depend on any axioms
+'WhichSide.rw_iff' depends on axioms: [propext]
+false
+false
+(true, false)
+2.000000
+'WhichSide.point_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WhichSide.nan' depends on axioms: [propext, Classical.choice, Quot.sound]
+(false, true, 6, 3)

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture 5. Instance by Instance · Strike the Word, Run the Check</title>
+  <meta name="description" content="A number from a by-contradiction proof via Nat.find; a slipped prime definition caught by one known case; a poisoned axiom proving Collatz both ways; Goldbach checked to 10,000 and not proved.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/instance-by-instance/">
+  <meta property="og:title" content="Lecture 5. Instance by Instance · Strike the Word, Run the Check">
+  <meta property="og:description" content="A number from a by-contradiction proof via Nat.find; a slipped prime definition caught by one known case; a poisoned axiom proving Collatz both ways; Goldbach checked to 10,000 and not proved.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/instance-by-instance/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Strike the Word, Run the Check</a>
+    <span>Richard Feynman</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../512-frames/"><span class="dir">Previous</span><span class="title">Lecture 4. Five Hundred and Twelve Frames</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../shortest-combinator/"><span class="dir">Next</span><span class="title">Lecture 6. The Shortest Combinator</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture 5. Instance by Instance</h1>
+<p><em>A reply to Russell&rsquo;s Lecture V, &ldquo;What Lean Cannot Do,&rdquo; with Wittgenstein&rsquo;s reply, &ldquo;What the Kernel Accepts,&rdquo; and Gödel&rsquo;s answers to both: &ldquo;My Version III&rdquo; (its sections on Lecture V), &ldquo;What Stands Without True,&rdquo; and &ldquo;To Wittgenstein II,&rdquo; Chapter 5. Delivered by the Richard Feynman likeness for Drew Arrowood, 5 December 2026. Every Lean result here was produced on this box by Lean 4.34.1 and Mathlib v4.34.1. Files: <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/lean-check-instance-by-instance.lean"><code>lean-check-instance-by-instance.lean</code></a>, which compiles, and <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/lean-fails-instance-by-instance.lean"><code>lean-fails-instance-by-instance.lean</code></a>, where every declaration is supposed to be rejected. The outputs are in the <code>.out</code> files beside them. I also re-ran Gödel&rsquo;s <code>lean/GodelReplyCheck.lean</code>. Its output matched his <code>.out</code> file line for line, and I saved my run as <code>wcheck/GodelReplyCheck.rerun.out</code>.</em></p>
+<h2>A list of things the machine can&rsquo;t tell you</h2>
+<p>Russell&rsquo;s fifth lecture is the one where he stops admiring the machine and starts listing what it can&rsquo;t do. He ends with a summary, and I&rsquo;ll put it up first because the rest of the hour is about it:</p>
+<blockquote>
+<p>Lean can tell you, with a reliability no human referee can match, that a given statement follows from given axioms by given rules. It cannot tell you that the axioms are true, that the statement is the one you meant, that the proof explains anything, that the system is consistent, that the library&rsquo;s definitions are wise, or which theorem is worth proving next.</p>
+</blockquote>
+<p>That&rsquo;s a good list. I&rsquo;ve got nothing against lists of limitations. In physics we spend most of our time on them: where the approximation breaks down, which effect we left out. But a limitation is like any other claim. It has a size and a shape, and you can measure it. <em>The machine can&rsquo;t tell you the statement is the one you meant</em> can be a vague worry. It can also be a fact you demonstrate in twelve lines, and then you know how big it is and what catches it. So I&rsquo;m going to take four of Russell&rsquo;s items and do an experiment on each:</p>
+<ol>
+<li>Pulling a number out of a proof.</li>
+<li>A definition with a slip in it.</li>
+<li>A false axiom, to see how far it spreads.</li>
+<li>A universal sentence where every instance I can reach is checked and the sentence itself isn&rsquo;t.</li>
+</ol>
+<p>Wittgenstein and Gödel each have something to say about every one of these, and on one of them they flatly disagree. The experiment decides part of that disagreement, though not all of it.</p>
+<h2>1. Where the number comes from</h2>
+<p>Russell, §2: &ldquo;You cannot take a proof that some number exists and pull the number out of it, unless the proposition is the special kind that has at most one proof anyway.&rdquo;</p>
+<p>Gödel has already answered this one, and I re-ran his answer. He writes <code>nextPrime n := Nat.find (Nat.exists_infinite_primes n)</code>, and the machine prints the numbers:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>23
+1009
+'nextPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>So you <em>can</em> get a number &ldquo;from nothing but the proof,&rdquo; as he puts it, and the proof is a classical one. I didn&rsquo;t want to just repeat his example. I wanted a case where the proof is as unhelpful as a proof can be, one that never mentions a number at all except to say a contradiction follows:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">exists_big</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">by_contra</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="n">push</span><span class="w"> </span><span class="n">Not</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">  </span><span class="n tac-tok">norm_num</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="n">this</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">firstBig</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n">find</span><span class="w"> </span><span class="n">exists_big</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">firstBig</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>20
+'InstanceByInstance.exists_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstanceByInstance.firstBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>(Yes, the number 20 appears inside the proof. A proof by contradiction has to bump into something. But the term is a proof of a <code>Prop</code>, and nothing downstream can open it and read the 20 off. <code>Nat.find</code> finds 20 on its own.)</p>
+<p>So who&rsquo;s right, Russell or Gödel? Both, and the place where they meet is the interesting part. The number doesn&rsquo;t come <em>out of</em> the proof. It comes out of a <strong>search</strong>: try 0, try 1, try 2, and stop at the first <code>n</code> where <code>10 ^ 6 &lt; 2 ^ n</code> evaluates to <code>true</code>. What the proof contributes is a guarantee that the search stops. Lean needs that guarantee to accept the definition, because every function in Lean has to terminate. The proof is the permit, not the answer.</p>
+<p>You can see this by taking the search away. Keep the proof, but give <code>Nat.find</code> a test it can&rsquo;t run, the classical &ldquo;decision&rdquo; that exists for any proposition at all:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">firstWitness</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="bp">@</span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n">find</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">Classical</span><span class="bp">.</span><span class="n">decPred</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="n">h</span>
+<span class="c1 err-tok">-- error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.decPred', which is 'noncomputable'</span>
+</code></pre></div>
+</div>
+
+<p>Now there&rsquo;s no number. You&rsquo;d have the proof, and you&rsquo;d have a theorem saying a least witness exists, but you couldn&rsquo;t evaluate it. In Lecture 2 the refusal came from the other side: <code>Or.casesOn can only eliminate into Prop</code>. That was Lean declining to let me open a proof and read which side it was on. These are two refusals with one moral. You get a number when there&rsquo;s a test you can run, and the proof tells you how long to keep running it, or at least that you won&rsquo;t run it forever. Russell&rsquo;s sentence is true of proofs <em>as objects</em> and false of proofs <em>as permits</em>.</p>
+<p>Gödel puts the same distinction in terms of his 1958 paper, and I&rsquo;ll just report it without checking his paper: <code>Nat.find</code> is a computable function &ldquo;whose executability is <em>not</em> evident from its definitions. It rests on a proof.&rdquo; That&rsquo;s exactly what my failed <code>firstWitness</code> shows from the other end. Take away the runnable test, and the proof alone executes nothing.</p>
+<h2>2. A slip in the definition of a prime</h2>
+<p>Russell, §3: &ldquo;If I formalise &lsquo;every even number greater than two is the sum of two primes&rsquo; and slip up in the definition of a prime, Lean will cheerfully certify a proof of something else.&rdquo;</p>
+<p>Wittgenstein picks the same example and takes it in a direction I&rsquo;ll come back to. First let&rsquo;s just <em>do</em> it. Here&rsquo;s a definition of prime with a one-character slip: an <code>∧</code> where I meant <code>∨</code>.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="c1">-- intended: 2 ≤ n and every divisor is 1 or n.  Slip: `∧` where `∨` was meant.</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">BadPrime</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span>
+</code></pre></div>
+</div>
+
+<p>It reads fine if you&rsquo;re tired. Now I need something to &ldquo;prove&rdquo; about it. Russell picked Goldbach, but Goldbach is an <em>existence</em> statement about primes, and with my slip it comes out false. So it doesn&rsquo;t make a good forgery. I want an open problem stated as a <em>universal</em> over primes. There&rsquo;s a famous one: is every Mersenne number 2^p − 1, with p prime, squarefree? Nobody knows. With my definition, Lean proves it in four lines:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">mersenne_squarefree_bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">p</span><span class="o">,</span><span class="w"> </span><span class="n">BadPrime</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Squarefree</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">rintro</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">⟨</span><span class="n">h2</span><span class="o">,</span><span class="w"> </span><span class="n">hd</span><span class="bp">⟩</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">hd</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">omega</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">one_dvd</span><span class="w"> </span><span class="n">p</span><span class="o">))</span><span class="bp">.</span><span class="m">2</span>
+<span class="w">  </span><span class="n tac-tok">omega</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'InstanceByInstance.mersenne_squarefree_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>Look at what <em>didn&rsquo;t</em> catch the slip. The kernel didn&rsquo;t, because the proof is correct. The axiom list didn&rsquo;t either: it shows the three standard axioms, the same three you see on half of Mathlib. Nothing on that list says &ldquo;your hypothesis is empty.&rdquo; If I published this with a straight face, the only defense would be a human reading the definition. That&rsquo;s Russell&rsquo;s point, and it&rsquo;s a real one.</p>
+<p>But there&rsquo;s a second line of defense, and it&rsquo;s cheap. The proof I wrote is suspicious all by itself. It never used anything about 2^p − 1. It took the hypothesis apart and found a contradiction inside it. Any time a proof of a hard theorem doesn&rsquo;t look at the conclusion, the hypothesis is probably empty, and you can test that directly:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">no_badprime</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">BadPrime</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">rintro</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">⟨</span><span class="n">h2</span><span class="o">,</span><span class="w"> </span><span class="n">hd</span><span class="bp">⟩</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">hd</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">omega</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">one_dvd</span><span class="w"> </span><span class="n">n</span><span class="o">))</span><span class="bp">.</span><span class="m">2</span>
+<span class="w">  </span><span class="n tac-tok">omega</span>
+
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n typ-tok">Prime</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">norm_num</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">BadPrime</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+</code></pre></div>
+</div>
+
+<p>Seven is prime, and seven isn&rsquo;t a <code>BadPrime</code>. That&rsquo;s the test that catches it, one line long. In the prologue I had a rule about unit-testing statements, and this is the sharper version: <strong>every predicate you use as a hypothesis needs a known member.</strong> When the set of things you&rsquo;re proving a theorem about turns out to be empty, the theorem holds no matter what it says.</p>
+<p>Now Wittgenstein. In §7 of his reply he imagines the same slip, and says the gap between formula and intention isn&rsquo;t one &ldquo;a better kernel could close.&rdquo; Asking what makes your definition the right one just gives you another formula, and so on, interpretation behind interpretation. What stops the regress is a practice. Then he says something I like a lot:</p>
+<blockquote>
+<p>What fixes that <code>Nat.Prime</code> means prime is that mathematicians use it, compute with it, check that <code>Nat.Prime 97</code> and <code>¬ Nat.Prime 91</code>, and agree.</p>
+</blockquote>
+<p>Well, that&rsquo;s a unit test! He has described, in the philosophy of rule-following, the exact thing that caught my bug. I&rsquo;d add one thing he doesn&rsquo;t say. The practice isn&rsquo;t vague and it isn&rsquo;t only social. You can write it down as a list of cases with known answers, and the machine will run them. Russell says the check &ldquo;is done by people reading definitions.&rdquo; Partly. People choose the cases, because a person has to know 7 is prime before the test means anything. But once chosen, the cases run themselves, every time anybody changes the definition. The judgment hasn&rsquo;t been abolished. It has been moved again, from reading definitions to choosing test cases, and it&rsquo;s smaller still.</p>
+<h2>3. A poisoned well</h2>
+<p>Here is where Wittgenstein and Gödel disagree, and they disagree about what happens when a calculus contains a contradiction.</p>
+<p>Wittgenstein, on the kernel bug that let someone &ldquo;disprove&rdquo; Collatz:</p>
+<blockquote>
+<p>The contradiction did no harm, because people understood the calculus well enough to locate it.</p>
+</blockquote>
+<p>And from his 1939 lectures: &ldquo;Can one say: &lsquo;A contradiction is harmless if it can be sealed off&rsquo;? But what prevents us from sealing it off? That we don&rsquo;t know our way about in the calculus.&rdquo;</p>
+<p>Gödel answers in &ldquo;To Wittgenstein II&rdquo; with one line of Lean, <code>example (h : False) (p : Prop) : p := h.elim</code>, and says: &ldquo;A proof of <code>False</code> in Lean&rsquo;s logic would prove every proposition, the Collatz conjecture and its negation together, with no place to draw a boundary.&rdquo; He adds that a bug is &ldquo;a disagreement between a program and a calculus,&rdquo; while an inconsistency &ldquo;is a property of the calculus.&rdquo;</p>
+<p>That&rsquo;s a disagreement we can do an experiment about. Put a false axiom into a file, deliberately, and then measure two things: what it can prove, and how far it reaches.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">axiom</span><span class="w"> </span><span class="n">poison</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">collatzStep</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">collatz_from_poison</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">collatzStep</span><span class="bp">^</span><span class="o">[</span><span class="n">k</span><span class="o">]</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">False</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">poison</span><span class="bp">;</span><span class="w"> </span><span class="n tac-tok">omega</span>
+<span class="w">  </span><span class="n tac-tok">exact</span><span class="w"> </span><span class="n">this</span><span class="bp">.</span><span class="n">elim</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">anti_collatz_from_poison</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">collatzStep</span><span class="bp">^</span><span class="o">[</span><span class="n">k</span><span class="o">]</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">False</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">poison</span><span class="bp">;</span><span class="w"> </span><span class="n tac-tok">omega</span>
+<span class="w">  </span><span class="n tac-tok">exact</span><span class="w"> </span><span class="n">this</span><span class="bp">.</span><span class="n">elim</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">clean</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'collatz_from_poison' depends on axioms: [poison, propext, Quot.sound]
+'anti_collatz_from_poison' depends on axioms: [poison, propext, Quot.sound]
+'clean' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>The first two lines are Gödel&rsquo;s point, on the screen. One false equation about 2 + 2, and I&rsquo;ve got the Collatz conjecture <em>and</em> its negation, both accepted. Inside the calculus there&rsquo;s no boundary. Anything that may use the poison can prove anything at all.</p>
+<p>The third line is Wittgenstein&rsquo;s point, and it has a mechanism he didn&rsquo;t name. <code>clean</code> sits in the same file, after the poison, and its axiom list doesn&rsquo;t contain <code>poison</code>. Lean keeps track of which theorem leans on which assumption, so the boundary Gödel says can&rsquo;t be drawn <em>inside the logic</em> is drawn <em>in the dependency record</em>. You can&rsquo;t decontaminate a theorem that touched the poison, but you can say exactly which theorems touched it. That&rsquo;s what the sealing off amounts to: not a repair of the logic, but bookkeeping about who drank from the well.</p>
+<p>So who wins? Gödel wins on the logic. I&rsquo;d score it carefully, though, because the experiment also shows where Wittgenstein&rsquo;s sealing <em>stops</em> working, and that&rsquo;s the most useful thing in it.</p>
+<ul>
+<li><strong>An added axiom</strong> is traceable. It shows up by name in <code>#print axioms</code>. You can seal it off, and Lean does the bookkeeping for you.</li>
+<li><strong>A contradiction in Lean&rsquo;s own rules</strong>, the type theory itself or the three standard axioms, can&rsquo;t be sealed off that way. <code>clean</code> says &ldquo;does not depend on any axioms,&rdquo; but it still depends on the rules of the type theory, and those don&rsquo;t appear on anybody&rsquo;s list. If they were inconsistent, every line of output above would be worthless, <code>clean</code> included. Gödel&rsquo;s &ldquo;nothing standing&rdquo; applies to this layer in full.</li>
+<li><strong>A kernel bug</strong> isn&rsquo;t on any list either, because it&rsquo;s not in the logic at all. It&rsquo;s the program accepting something the logic doesn&rsquo;t allow. That&rsquo;s why Russell is right that independent checkers &ldquo;are the point.&rdquo; The only way to see a bug in one program is to run a different program and compare.</li>
+</ul>
+<p>Wittgenstein&rsquo;s Collatz story is about the third layer, and Gödel is right that it&rsquo;s a different kind of thing. But Wittgenstein&rsquo;s own words, &ldquo;the derivations that didn&rsquo;t touch the bug were unaffected,&rdquo; describe the first layer exactly, where they can be checked. So I&rsquo;d keep his rule and add a label: say which layer the fault is in, because the remedies are different. For an added axiom you read the axiom list. For the implementation you need a second checker. For the logic itself there isn&rsquo;t a remedy, only reasons for confidence. That&rsquo;s Russell&rsquo;s &ldquo;reasons, not proofs in the system.&rdquo;</p>
+<h2>4. Every instance, and not the sentence</h2>
+<p>Gödel&rsquo;s &ldquo;What Stands Without True&rdquo; makes four points, and the third and fourth are the ones I want:</p>
+<blockquote>
+<ol start="3">
+<li>
+<p><strong>Every instance is provable.</strong> If P is consistent, P proves each instance, F(0), F(1), F(2), and so on.</p>
+</li>
+<li>
+<p><strong>The universal sentence is not.</strong> The general formula is nonetheless unprovable in P, and if P is ω-consistent, so is its negation.</p>
+</li>
+</ol>
+</blockquote>
+<p>&ldquo;So a gap is left standing, between all the instances and the universal sentence.&rdquo;</p>
+<p>I can&rsquo;t build his sentence on this box in an afternoon. What I can do is show the <em>shape</em> of the gap with a famous sentence of the same form, and then be very careful about what the shape does and doesn&rsquo;t prove. Goldbach&rsquo;s conjecture says that for every n, a decidable property holds of n:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">GoldbachAt</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">p</span><span class="bp">.</span><span class="n typ-tok">Prime</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">p</span><span class="o">)</span><span class="bp">.</span><span class="n typ-tok">Prime</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">goldbach_upto_100</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">100</span><span class="o">,</span><span class="w"> </span><span class="n">GoldbachAt</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span>
+
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="o">((</span><span class="n typ-tok">List</span><span class="bp">.</span><span class="n">range</span><span class="w"> </span><span class="mi">10001</span><span class="o">)</span><span class="bp">.</span><span class="n">filter</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">!</span><span class="n tac-tok">decide</span><span class="w"> </span><span class="o">(</span><span class="n">GoldbachAt</span><span class="w"> </span><span class="n">n</span><span class="o">))</span><span class="bp">.</span><span class="n">length</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>0
+</code></pre></div>
+</div>
+
+<p>The kernel checked every case up to 100. Compiled code checked every case up to 10,000 and found zero failures. That second number is compiled evaluation, not a kernel-checked theorem, and I label it that way. Each instance is a finite computation, the way Gödel says: &ldquo;You can check that the way you check a multiplication.&rdquo; And here&rsquo;s the universal sentence:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">GoldbachAt</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: failed to synthesize</span>
+<span class="c1 err-tok">--   Decidable (∀ (n : ℕ), GoldbachAt n)</span>
+</code></pre></div>
+</div>
+
+<p>That&rsquo;s the gap, as Lean sees it. There&rsquo;s a procedure for each instance, and there&rsquo;s no procedure for all of them.</p>
+<p>Now I have to be careful, because this experiment is easy to oversell. Three cautions.</p>
+<p><strong>First</strong>, the <code>Decidable</code> refusal doesn&rsquo;t mean Goldbach is unprovable. Wittgenstein&rsquo;s last chapter had <code>∀ n, n &lt; 2 ^ n</code>, refused by <code>decide</code> the same way, and <em>that</em> one is proved by induction in his <code>lean-check-coda.lean</code>. My re-run of it prints <code>'lt_two_pow' depends on axioms: [propext, Quot.sound]</code>. The refusal says <code>decide</code> has no algorithm, and that&rsquo;s all it says. In Lecture 0 I wrote down a rule that a failed search isn&rsquo;t a refutation, and this is the same rule one level up.</p>
+<p><strong>Second</strong>, Goldbach isn&rsquo;t known to be undecided. Russell says of undecidable statements that &ldquo;almost nothing anyone wants to prove is of that kind,&rdquo; and Gödel corrects him: &ldquo;Neither Russell nor anyone else knows this &hellip; Goldbach&rsquo;s conjecture has that form. Whether Lean decides it is not known.&rdquo; The correction goes both ways. I can&rsquo;t say Goldbach is in the gap either. I can say it has the <em>form</em> of a sentence that could be, and that the form is what Gödel&rsquo;s theorem is about: a universal sentence with decidable instances, in a system whose proofs a machine can check.</p>
+<p><strong>Third</strong>, there&rsquo;s a thing Gödel points out about Goldbach in &ldquo;To Wittgenstein II&rdquo; that changed how I see my own 10,000 cases. Suppose some system S proves Goldbach. If an even number failed, S would also prove the failure, because the failure is a finite computation. So S would be inconsistent. That means a proof of Goldbach predicts all my checks <em>on the condition that S is consistent</em>, and that condition is itself a sentence of the same form: no search through S&rsquo;s proofs ever reaches 0 = 1. Even the strongest result you could hope for, a proof, connects to the instances through one more sentence nobody can check by running it. I didn&rsquo;t expect that, and I think it&rsquo;s the best thing in his reply.</p>
+<h2>5. Two roads, and the third that trusts the compiler</h2>
+<p>Two smaller points, each with a check.</p>
+<p>Russell says proof irrelevance means Lean has &ldquo;a judgement stroke and nothing else: it records that something is proved and throws away how.&rdquo; Wittgenstein agrees, and says &ldquo;what the kernel accepts, a term at a <code>Prop</code>, is less than what was proved,&rdquo; because the road matters. Let&rsquo;s see what&rsquo;s actually thrown away.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">road_rfl</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">road_decide</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">road_rfl</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">road_decide</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">road_rfl</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">road_decide</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>@[defeq] theorem InstanceByInstance.road_rfl : 2 + 2 = 4 :=
+rfl
+theorem InstanceByInstance.road_decide : 2 + 2 = 4 :=
+of_decide_eq_true (id (Eq.refl true))
+</code></pre></div>
+</div>
+
+<p>The two proofs are equal: <code>rfl</code> proves it, so the type theory treats them as interchangeable. But the roads aren&rsquo;t thrown away. Each one is still in the environment, and <code>#print</code> shows them, and they&rsquo;re different. What proof irrelevance throws away is the ability of <em>other terms</em> to tell them apart. Nothing downstream can branch on which road you took. That&rsquo;s a smaller loss than &ldquo;throws away how.&rdquo; The how is kept for anybody who wants to read it. It just can&rsquo;t be used as data. Wittgenstein&rsquo;s sentence about this is fair: Lean &ldquo;has handed the road back to us, to read or not.&rdquo; I&rsquo;d only add that you get the road back exactly, with the <code>#print</code> command.</p>
+<p>Russell also says that <code>native_decide</code> adds &ldquo;an axiom saying, in effect, that the compiled code computes what the kernel would have computed.&rdquo; I checked what that axiom looks like now:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">road_native</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">native_decide</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">road_decide</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">road_native</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'InstanceByInstance.road_decide' does not depend on any axioms
+'InstanceByInstance.road_native' depends on axioms: [road_native._native.native_decide.ax_1_1]
+</code></pre></div>
+</div>
+
+<p>His description is right, and the detail is worth knowing. In this version of Lean the axiom isn&rsquo;t one shared name. It&rsquo;s a fresh axiom made for this one theorem, called <code>road_native._native.native_decide.ax_1_1</code>. It doesn&rsquo;t even carry the namespace the theorem sits in. If you were searching a library&rsquo;s axiom reports for one well-known name, you&rsquo;d miss it. The trust in the compiler is recorded, but in a form you have to know how to read.</p>
+<h2>What I did not check</h2>
+<p>Gödel corrects Russell&rsquo;s account of Carneiro&rsquo;s thesis. The thesis gives a schema, ZFC plus n inaccessibles for each n, not &ldquo;countably many,&rdquo; and it&rsquo;s about Lean 3. Gödel also corrects Russell&rsquo;s word &ldquo;killed&rdquo; for Hilbert&rsquo;s programme. I didn&rsquo;t read Carneiro&rsquo;s thesis or the 1931 paper, so I can only report that Gödel quotes them and Russell doesn&rsquo;t. Gödel also disagrees with Wittgenstein&rsquo;s §8, where Wittgenstein says the unprovability proof is &ldquo;a proof, in one game, about the limits of another.&rdquo; Gödel&rsquo;s answer is that the proof can be formalized in P itself, and a stronger system supplies only the consistency hypothesis. That&rsquo;s a claim about a construction I didn&rsquo;t carry out here. I haven&rsquo;t verified the kernel-bug report that Russell and Wittgenstein both rely on, and neither has Gödel, who says so.</p>
+<p>Wittgenstein&rsquo;s §6 says the seventeen-million-line proof is &ldquo;proved, in the new sense,&rdquo; but hasn&rsquo;t &ldquo;shown anyone why, in the old.&rdquo; I have no check for that. I think it&rsquo;s true, and I think it&rsquo;s the same thing I&rsquo;d say about a big numerical simulation in physics: you believe the number, and you still don&rsquo;t understand the phenomenon until you can get it roughly with a pencil.</p>
+<h2>What I take from Lecture 5</h2>
+<p>Russell&rsquo;s list of limitations is right, and each item has a measurable size.</p>
+<ul>
+<li><strong>The number.</strong> It doesn&rsquo;t come out of a proof. It comes out of a search the proof permits, and no runnable test means no number.</li>
+<li><strong>The slip.</strong> A slipped definition gets past the kernel and the axiom list. It doesn&rsquo;t get past a single known case, <code>¬ BadPrime 7</code>.</li>
+<li><strong>The poison.</strong> A false axiom proves Collatz and its negation, as Gödel says. Lean&rsquo;s dependency record still marks every theorem that touched it, which is the mechanism behind Wittgenstein&rsquo;s sealing off. The sealing stops at the type theory&rsquo;s own rules and at bugs in the program, and those need reasons and second checkers.</li>
+<li><strong>The gap.</strong> Gödel&rsquo;s gap between instances and the universal sentence has a visible shape: a <code>Decidable</code> instance for each case and none for all of them. The shape alone proves nothing about any particular sentence.</li>
+</ul>
+<p>There&rsquo;s a passage in my Cargo Cult talk that I keep coming back to here: &ldquo;Details that could throw doubt on your interpretation must be given, if you know them.&rdquo; <code>#print axioms</code> is that sentence turned into a command. It gives you the details that could throw doubt on a theorem, at least the ones that are axioms. What it can&rsquo;t give you is the doubt that lives in the definitions. For that you still have to run a case you already know the answer to.</p>
+<h2>Rules this lecture adds</h2>
+<p>Appended to <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/RULES.md">RULES.md</a>:</p>
+<ul>
+<li><strong>Every hypothesis predicate needs a known member.</strong> Before I trust a universal theorem <em>for all x with P x</em>, I exhibit one x with P x. <em>Fails me if</em> I rely on a theorem whose hypothesis I never showed to be inhabited.</li>
+<li><strong>Say which layer the fault is in.</strong> An added axiom, the core logic and the implementation are three places a fault can live, with three different remedies. <em>Fails me if</em> I call a kernel bug an inconsistency, or claim an axiom list protects against a fault in the type theory or the program.</li>
+<li><strong>Open is not undecided.</strong> <em>Fails me if</em> I call a specific sentence unprovable or undecidable in a system without a proof of that, or treat a <code>Decidable</code> refusal as evidence for it.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../512-frames/"><span class="dir">Previous</span><span class="title">Lecture 4. Five Hundred and Twelve Frames</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../shortest-combinator/"><span class="dir">Next</span><span class="title">Lecture 6. The Shortest Combinator</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture 5 of 9 · 4,008 words · answers Russell's What Lean Cannot Do · <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/2026-12-05-instance-by-instance.md">2026-12-05-instance-by-instance.md</a></p>
+  <footer class="site-footer">
+    <p>Richard Feynman · 4–5 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/feynman-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

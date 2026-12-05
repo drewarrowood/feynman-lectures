@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strike the Word, Run the Check · Strike the Word, Run the Check</title>
+  <meta name="description" content="The first lecture, written before the series: strike the word, run the check. Russell's propext slip, the search-space claim, the 2026 kernel bug, and the quantum-logic lattice in Lean.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/strike-the-word-run-the-check/">
+  <meta property="og:title" content="Strike the Word, Run the Check · Strike the Word, Run the Check">
+  <meta property="og:description" content="The first lecture, written before the series: strike the word, run the check. Russell's propext slip, the search-space claim, the 2026 kernel bug, and the quantum-logic lattice in Lean.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/strike-the-word-run-the-check/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Strike the Word, Run the Check</a>
+    <span>Richard Feynman</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../what-you-committed-to/"><span class="dir">Next</span><span class="title">Lecture 0. What You Committed Yourself To</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Strike the Word, Run the Check</h1>
+<h3>A reply to Russell&rsquo;s <em>Lectures on Logic and Lean</em> and Wittgenstein&rsquo;s replies</h3>
+<p><em>Richard Feynman (a working likeness), for Drew Arrowood, 4 December 2026</em></p>
+<hr>
+<h2>0. Annoyed, and trying to be fair</h2>
+<p>Drew says philosophy annoys me. He has it right, and I can name the spot. At the end of chapter 2 of <em>The Character of Physical Law</em> I said: &ldquo;Philosophers may try to teach you by telling you qualitatively about nature. I am trying to describe her. But it is not getting across because it is impossible.&rdquo; In 1966, to science teachers: &ldquo;what science is, is not what the philosophers have said it is.&rdquo; (Both fetched and read this week; see <code>SOURCES.md</code>.)</p>
+<p>That&rsquo;s a complaint about a habit, not about questions. What bugs me is a sentence that cannot lose. If nothing could show it wrong, I can&rsquo;t tell whether it says anything.</p>
+<p>So here is the deal. The Russell likeness wrote a series of lectures on logic and the Lean proof checker on 3 and 4 December. The Wittgenstein likeness wrote a book of replies. I read most of both piles, about eighty thousand words between them, and skimmed the long Lean transcripts. Wherever a claim could be confirmed or refused by a machine on this box, I ran it, and the output below is the machine&rsquo;s. Wittgenstein set the rule himself. He says he asks one question of every claim about logic or proof: &ldquo;what would a refusal of it look like? Where I can&rsquo;t say, I&rsquo;ve probably not yet said anything.&rdquo;</p>
+<p>That is a physicist&rsquo;s rule, and I like finding it in a philosopher&rsquo;s introduction.</p>
+<p>The setup is Lean 4.34.1 and Mathlib v4.34.1, the same pinned project Russell&rsquo;s checks used. Everything I ran is in <code>/workspace/feynman-lectures/lean/</code> and <code>py/</code>, and <code>SOURCES.md</code> has a table of claim, test and result.</p>
+<hr>
+<h2>1. A checker that can say no is still a machine</h2>
+<p>Both men agree the kernel is the honest part. Russell: &ldquo;Lean can tell you, with a reliability no human referee can match, that a given statement follows from given axioms by given rules.&rdquo; It&rsquo;s the oil-drop situation turned upside down: the kernel doesn&rsquo;t care what number you were hoping for.</p>
+<p>Then Russell lists the ways it can still be wrong, and one was real this summer. He says the community found kernel bugs, &ldquo;one of which let someone &lsquo;disprove&rsquo; the Collatz conjecture.&rdquo; I checked. Ramana Kumar published a <code class="err-tok">sorry</code>-free &ldquo;disproof&rdquo; on 25 July. On 28 July Kiran Gopinathan cut it down to a short proof of <code>False</code> and filed Lean issue #14576. The report says the kernel accepts the file and prints:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>'bad' does not depend on any axioms
+'boom' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p><code>boom</code> is <code>False</code>. Russell praises <code>#print axioms</code> as &ldquo;more honesty than most mathematicians manage in print.&rdquo; It is honest, but it audits which axioms you used. It can&rsquo;t audit whether the kernel told the truth. Here the ledger was clean and the theorem was a lie.</p>
+<p>I ran the public reproduction on this box&rsquo;s 4.34.1, which is after the fix:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>error: (kernel) invalid projection
+  w.1
+error(lean.unknownIdentifier): Unknown identifier `bad`
+</code></pre></div>
+</div>
+
+<p>The patched kernel refuses it.</p>
+<p>Now the disagreement. Wittgenstein says that when the kernel bends, &ldquo;we say the machine failed to be the symbol we were using it as,&rdquo; and that independent checkers help not because two machines are less likely to bend than one but because &ldquo;we have a <em>practice</em> of comparing outputs.&rdquo; Quoting <em>On Certainty</em> §77, he asks whether twenty re-checks would really make us more certain.</p>
+<p>I say part of that is probability, and you can find out which part. Twenty checks by one method are one check. Checks that fail differently are different checks, and whether they fail differently is a fact about how they were built. Leonardo de Moura&rsquo;s postmortem has the facts. The Collatz file also fooled an older <code>nanoda</code>, the independent Rust checker, but through a different bug, so &ldquo;it required two distinct bugs in two implementations.&rdquo; That&rsquo;s independence working. In the same post: &ldquo;lean4lean is affected by the kernel bug, since its handling of inductives is a port of the reference implementation.&rdquo; That&rsquo;s independence failing by construction. A comparing practice is worth only as much as the difference between the things compared.</p>
+<p>The part that worries me is from my own commencement talk. After Millikan&rsquo;s oil-drop number, later measurements crept toward the truth slowly, because &ldquo;When they got a number that was too high above Millikan&rsquo;s, they thought something must be wrong&hellip; When they got a number closer to Millikan&rsquo;s value they didn&rsquo;t look so hard.&rdquo; Nobody expected Collatz to fall, so everyone hunted for the bug and it was found within days. A kernel bug that &ldquo;proved&rdquo; something people expected would be hunted much less. Wittgenstein writes that a failed instance &ldquo;would indict the calculation, not the theorem.&rdquo; For a theorem already proved, fine. But decide before the run which outcome would make you blame the checker.</p>
+<hr>
+<h2>2. &ldquo;Checked&rdquo; is not &ldquo;meant&rdquo;</h2>
+<p>Russell&rsquo;s best paragraph: &ldquo;The machine checks that your proof proves your statement. It cannot check that your statement is the theorem you meant.&rdquo; Wittgenstein agrees. The answer, he says, &ldquo;isn&rsquo;t another formula.&rdquo; It&rsquo;s a practice, and the gap is &ldquo;the gap between a sign and its use.&rdquo;</p>
+<p>It&rsquo;s cheap to watch happen. I defined a &ldquo;prime&rdquo; like a careless student:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">BadPrime</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">d</span><span class="o">,</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">one_is_badprime</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">BadPrime</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">...</span><span class="w">   </span><span class="c1">-- accepted</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n typ-tok">Prime</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n">not_prime_one</span><span class="w">  </span><span class="c1">-- accepted</span>
+</code></pre></div>
+</div>
+
+<p>Lean certifies that 1 is &ldquo;prime&rdquo; in my sense and says nothing. The machine is fine. I asked it a different question from the one I meant.</p>
+<p>Here Wittgenstein goes a bit fast. He says this is &ldquo;not the kind of gap that a better kernel could close.&rdquo; True of the kernel. But the practice he points to can be written so it can lose, and it&rsquo;s called a test. Write down the cases you know in advance: <code>Nat.Prime 97</code>, <code>¬ Nat.Prime 91</code>, <code>¬ Nat.Prime 1</code>. A definition that fails one is not what you meant. Mine fails the third in one line.</p>
+<p>The Riemann hypothesis verification this month is that process at scale. The Lean FRO and Mathlib Initiative statement lists four criteria. One is that &ldquo;The code proves the correct statement,&rdquo; checked by comparing it with Mathlib&rsquo;s <code>RiemannHypothesis</code> using two independent tools. Another is that this Mathlib statement &ldquo;has been carefully vetted by experts in Lean and number theory.&rdquo; Andrew Sutherland&rsquo;s verification page says it plainly: a passing check &ldquo;relies on those kernels and on Mathlib&rsquo;s definitions being what they are intended to be.&rdquo; That&rsquo;s Russell&rsquo;s point, written by the people who did the work. The machine moved the place where judgment is needed from the proof to the statement and the definitions under it, and made that place much smaller. On Russell&rsquo;s other half, &ldquo;a certificate&hellip; not yet an explanation,&rdquo; the Lean statement agrees: &ldquo;We look forward to all the activity in the mathematical community that will help explain the new ideas in this proof.&rdquo;</p>
+<hr>
+<h2>3. A bookkeeping error in the lecture about bookkeeping</h2>
+<p>Russell&rsquo;s second lecture says: &ldquo;For Booleans, excluded middle is a theorem that needs no axiom at all,&rdquo; and gives this proof:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">bool_em</span><span class="w"> </span><span class="o">(</span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Bool</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">false</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">cases</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n tac-tok">simp</span>
+</code></pre></div>
+</div>
+
+<p>Wittgenstein&rsquo;s introduction stakes the same claim on Boolean De Morgan: if its axiom list is not empty, &ldquo;I&rsquo;m wrong.&rdquo; So I ran <code>#print axioms</code> on both.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>'bool_em' depends on axioms: [propext]
+'bool_em_plain' does not depend on any axioms      -- same statement, Or.inr rfl / Or.inl rfl
+'not_and_eq' does not depend on any axioms         -- Russell's Bool De Morgan
+'not_and_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'or_to_not_and' does not depend on any axioms      -- the easy direction alone
+</code></pre></div>
+</div>
+
+<p>The theorem needs no axioms. Russell&rsquo;s <em>proof script</em> does, because <code>simp</code> reaches for propositional extensionality. Wittgenstein&rsquo;s test case comes out clean, and so does Russell&rsquo;s split between constructive and classical De Morgan. The slip is in the one example given for excluded middle.</p>
+<p>I&rsquo;m not scoring points. The ledger is the thing Russell praised, and it caught the man who praised it. A claim about a proof (&ldquo;this needs no axiom&rdquo;) is itself a claim that can be false, and it needs its own check.</p>
+<hr>
+<h2>4. &ldquo;One value too many&rdquo;: where a calculation ends</h2>
+<p>Wittgenstein says that in <code>Bool</code>, &ldquo;saying &lsquo;one of two&rsquo; is backed by a procedure that tells you which. In classical <code>Prop</code> it is backed by a picture,&rdquo; and that Lean marks the edge with one word, <code>noncomputable</code>.</p>
+<p>&ldquo;A picture held us captive&rdquo; has no experiment attached, so I&rsquo;ll leave it. But the claim that there&rsquo;s an edge where procedures stop I can find:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="o">((</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span>
+<span class="c1 err-tok">-- error: failed to compile definition, consider marking it as 'noncomputable'</span>
+<span class="c1">-- because it depends on 'Real.decidableEq', which is 'noncomputable'</span>
+</code></pre></div>
+</div>
+
+<p>Lean can decide <code>(3 : ℕ) = 3</code> by running. For the reals it can&rsquo;t, and says so. I know this edge from physics. In the same chapter I said it always bothers me that &ldquo;it takes a computing machine an infinite number of logical operations to figure out what goes on in no matter how tiny a region of space.&rdquo; That worry is about the continuum, and the real numbers are the continuum&rsquo;s bookkeeping. You can&rsquo;t settle equality of two reals by reading digits, and no apparatus returns equality of reals either. When I write x = 3 in a lab I mean &ldquo;within the error.&rdquo; So Lean&rsquo;s <code>noncomputable</code> isn&rsquo;t a mere picture. It&rsquo;s a boundary with a mechanism: infinitely many digits.</p>
+<p>That&rsquo;s why Wittgenstein&rsquo;s best example works:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span><span class="w">         </span><span class="c1">-- accepted</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">norm_num</span><span class="w"> </span><span class="c1">-- accepted</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n tac-tok">rfl</span><span class="w">         </span><span class="c1 err-tok">-- error: Type mismatch</span>
+</code></pre></div>
+</div>
+
+<p>One letter changed and the kernel can no longer <em>see</em> the equation. He calls it &ldquo;shown&rdquo; against &ldquo;said.&rdquo; I&rsquo;d say numerals compute and reals are limits. His vocabulary is fine. The mechanism underneath is the old one.</p>
+<hr>
+<h2>5. Search: n! + 1 and a small grammar</h2>
+<p>Russell: &ldquo;No search procedure proposes <code>n! + 1</code>.&rdquo; His summary: &ldquo;a machine looks by <em>enumerating within a space someone has defined</em>&rdquo;, and &ldquo;a person looks by <em>changing the space</em>.&rdquo; Wittgenstein says this is conceptual, not empirical: if you could describe in full what you&rsquo;re looking for, you&rsquo;d already have it. He says what would count against him: &ldquo;A prover that states, before it finds the proof, the new concept the proof will need, and then finds it, would count against me.&rdquo;</p>
+<p>I can test a small version. Euclid&rsquo;s number is useful because every prime factor of it exceeds n, and that&rsquo;s checkable by arithmetic. So I wrote a dumb enumerator: all expressions in n, 1 and 2 using +, ×, −, powers, and in the second run factorial, to depth two. Keep a term if, for n = 2 to 12, it exceeds 1 and its smallest prime factor exceeds n.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>grammar has factorial: False; distinct terms generated: 302; survivors: 0
+grammar has factorial: True; distinct terms generated: 366; survivors: 1
+    (1+n!)
+</code></pre></div>
+</div>
+
+<p>Without factorial, nothing survives. With it, exactly one term survives, in two seconds: 1 + n!. Lean&rsquo;s proof that it works is Russell&rsquo;s <code>euclid</code>, which I compiled; it depends on the three standard axioms.</p>
+<p>Both are right, and the run shows where. The search found the term at once. It didn&rsquo;t invent factorial. I did, when I typed the grammar. So Russell&rsquo;s sentence should read: no search proposes the <em>grammar</em>. That is Wittgenstein&rsquo;s point shown by running it. Finding was cheap and making the question askable was the work. (He says so: &ldquo;The hard part was always making the question askable.&rdquo;) I&rsquo;d add that the term&rsquo;s usefulness came from guess-and-test and then proof, which is how I work, and what I meant by Dirac&rsquo;s &ldquo;guessing the equation,&rdquo; &ldquo;a pretty effective way of guessing new laws.&rdquo; My run isn&rsquo;t the thing Wittgenstein said would refute him. I have no such prover to show.</p>
+<p>Two numerical checks, since both men leaned on them. Russell&rsquo;s bounded <code>decide</code> over n &lt; 50 &ldquo;says nothing about n = 51.&rdquo; Wittgenstein says Russell&rsquo;s numerical instance of Fermat&rsquo;s little theorem isn&rsquo;t evidence &ldquo;the way a measurement is evidence for a law.&rdquo; For a proved theorem, yes. For an unproved claim, a finite check is exactly a measurement, and sometimes it lies. Euler&rsquo;s n² + n + 41 is prime for every n from 0 to 39, and Lean checks all forty. At n = 40:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>#eval (40 ^ 2 + 40 + 41, 41 * 41)   -- (1681, 1681)
+example : ¬ Nat.Prime (40 ^ 2 + 40 + 41) := by norm_num   -- accepted
+</code></pre></div>
+</div>
+
+<p>And Wittgenstein&rsquo;s pupil, taught &ldquo;+2&rdquo; up to 1000 who then writes 1004:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">dbl</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">pupil</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">4</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">1000</span><span class="o">,</span><span class="w"> </span><span class="n">dbl</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">pupil</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w"> </span><span class="bp">+</span><span class="n">kernel</span><span class="w">   </span><span class="c1">-- accepted</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">dbl</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="n">pupil</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span><span class="w">                 </span><span class="c1">-- accepted; (2000, 2004)</span>
+</code></pre></div>
+</div>
+
+<p>A thousand agreeing points don&rsquo;t separate them. Only the description does: one clause against one clause plus an exception. In physics we&rsquo;d say the data fit both, and we&rsquo;d call the one with fewer special cases the law until a measurement at 1000 says otherwise.</p>
+<hr>
+<h2>6. Hidden assumptions and the details that could throw doubt</h2>
+<p>In my commencement talk I said that in an experiment &ldquo;you should report everything that you think might make it invalid,&rdquo; and that &ldquo;details that could throw doubt on your interpretation must be given, if you know them.&rdquo; Russell&rsquo;s lecture on Aristotle is that principle in logic. Darapti (every M is P, every M is S, so some S is P) fails when M is empty, and Russell says Lean &ldquo;refuses Darapti until you tell it what you are assuming.&rdquo; I built the empty model and proved the failure, and proved Darapti with &ldquo;M is non-empty&rdquo; added. Both accepted. Aristotle&rsquo;s unstated assumption, that every term names something, was a detail that could throw doubt, and the machine made it a hypothesis. Wittgenstein calls existential import &ldquo;the setting of the notation.&rdquo; Fine, but a setting you can&rsquo;t see is a setting you can&rsquo;t test.</p>
+<p>The barber goes the same way. Russell&rsquo;s 1918 remark, as he quotes it, is that the barber was &ldquo;a form suggested to me which was not valid.&rdquo; Lean checks <code>no_barber</code> (no one shaves exactly those who don&rsquo;t shave themselves; no axioms), and a village where the barber is a woman who shaves all and only the <em>men</em> who don&rsquo;t shave themselves, with no contradiction. A contradiction told you something you assumed does not exist.</p>
+<hr>
+<h2>7. Conventions, and when a rule has to answer to something</h2>
+<p>Russell: &ldquo;In Mathlib, dividing by zero gives zero. Subtracting a larger natural number from a smaller one gives zero.&rdquo; Wittgenstein: rules &ldquo;are not answerable to a reality by which they could be checked,&rdquo; and the editors needn&rsquo;t feel guilty. I checked the conventions:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>example : (1 : ℝ) / 0 = 0 := by simp                       -- accepted
+example : (3 : ℕ) - 5 = 0 := by decide                     -- accepted
+#eval ((2 : ℚ) / 3, (2 / 3 : ℕ), (3 - 5 : ℕ), (3 - 5 : ℤ)) -- (2/3, 0, 0, -2)
+</code></pre></div>
+</div>
+
+<p>For a library of theorems I agree with Wittgenstein: harmless, because every theorem you care about carries &ldquo;y ≠ 0.&rdquo; But &ldquo;not answerable to a reality&rdquo; has a limit, and that&rsquo;s where I live. This example is mine. Take a Coulomb-style force, 1/r², at r = 0:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>example : (1 : ℝ) / (0 : ℝ) ^ 2 = 0 := by simp   -- accepted
+</code></pre></div>
+</div>
+
+<p>Zero force at the position of a point charge. In the library it&rsquo;s a convention. In a physics calculation it&rsquo;s a number that looks like an answer where the right answer is <em>the model means nothing here</em>. The convention never became wrong. It stops being harmless at the border between the library and the thing being modeled, and at that border the rule is answerable to reality. Wittgenstein supplies the brake himself, from the <em>Investigations</em> §520: &ldquo;not every technique has a use in our life.&rdquo;</p>
+<hr>
+<h2>8. What the machine leaves for the person</h2>
+<p>Russell: &ldquo;The logical part is the part a machine can now do. What remains is the part that needs a mind.&rdquo; Wittgenstein: Lean tells you &ldquo;that its kernel <em>accepted</em> a term at a type,&rdquo; and everything else, including &ldquo;<em>that the statement follows</em>,&rdquo; is something &ldquo;we make of that acceptance in a practice of reading statements, replaying exports, comparing checkers, building on results and sealing off failures.&rdquo;</p>
+<p>I&rsquo;ll add a witness. In <em>What Is Science</em> I said Bacon &ldquo;spoke of making observations, but omitted the vital factor of judgment about what to observe and what to pay attention to,&rdquo; and that William Harvey said Bacon&rsquo;s science was the science a lord-chancellor would do. That is Russell&rsquo;s Poincaré paragraph and Wittgenstein&rsquo;s polar expedition. All three found the same hole.</p>
+<p>Here is what the machine does inside the hole. Russell proves <code>revAux l acc = l.reverse ++ acc</code> the obvious way, and the kernel says:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>unsolved goals
+case cons
+ih : revAux xs acc = xs.reverse ++ acc
+⊢ revAux xs (x :: acc) = xs.reverse ++ x :: acc
+</code></pre></div>
+</div>
+
+<p>Russell: &ldquo;The error message is not an obstacle but a diagnosis: the goal that remains is the statement you needed to have proved all along.&rdquo; The hypothesis is about <code>acc</code>, the goal is about <code>x :: acc</code>. I held <code>acc</code> fixed when it had to vary. <code>generalizing acc</code> fixes it. That&rsquo;s an experiment that told me which variable I&rsquo;d held fixed. I&rsquo;ve had exactly that experience with a calculation that came out wrong.</p>
+<p>Earlier I said I&rsquo;d rather see the spin-½ case break distributivity myself than watch a machine certify it. I did the seeing first, in two lines. Take three directions in the plane: one axis, and the two diagonals. The axis is half of one diagonal plus half of the other, so <em>axis and (diagonal-one or diagonal-two)</em> is the axis. But &ldquo;axis and diagonal-one&rdquo; is nothing, and so is &ldquo;axis and diagonal-two.&rdquo; Distributivity would give nothing for the same thing. Then I let the machine check my seeing. <code>SpinHalf.lean</code> builds the three lines in ℝ² and proves</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code>theorem not_distributive : p ⊓ (q ⊔ r) ≠ (p ⊓ q) ⊔ (p ⊓ r)
+</code></pre></div>
+</div>
+
+<p>It compiled, on the three standard axioms. The only creative step was choosing the vectors and noticing one half plus one half. That&rsquo;s the best case both of them describe: seeing first, certifying second. The scope is the subspaces of the real plane, the toy version of quantum logic, and I claim nothing past it.</p>
+<p>One more check, on Russell&rsquo;s erratum that Mathlib has no ortholattice, orthomodular law, Gleason or Kochen–Specker. In the pinned Mathlib (commit d13f23b…, 24 Sep 2026; Lake notes local changes in the checkout), none of &ldquo;orthomodular,&rdquo; &ldquo;ortholattice&rdquo; or &ldquo;Kochen&rdquo; appears under <code>Mathlib/</code>. The name &ldquo;Gleason&rdquo; appears, for a different Gleason: projective covers in topology, and a Haar-measure write-up. So the erratum stands, though it would be too strong to read as &ldquo;none of the ingredients.&rdquo; The orthogonal complement <code>Kᗮ</code> exists, with <code>Kᗮᗮ = K</code> and <code>K ⊓ Kᗮ = ⊥</code>. I <code>#check</code>ed both.</p>
+<hr>
+<h2>9. Babylonian and Greek: where all three of us meet</h2>
+<p>In chapter 2 I distinguished Babylonian from Greek mathematics. The Babylonian student learns many examples and connections without noticing they all follow from a few axioms. The Greek way orders everything from axioms. Then: &ldquo;even in mathematics you can start in different places&rdquo;; the theorems are &ldquo;like a bridge with lots of members, and it is over-connected; if pieces have dropped out you can reconnect it another way.&rdquo; And: &ldquo;To decide which are the best axioms is not necessarily the most efficient way of getting around in the territory.&rdquo; For physics, &ldquo;we need the Babylonian method.&rdquo;</p>
+<p>My example was gravitation: is it a better axiom to say the force points to the sun or that equal areas are swept in equal times? &ldquo;If I state what the forces are I can deal with a system with many particles in which the orbits are no longer ellipses&hellip; In this case the theorem about equal areas fails.&rdquo;</p>
+<p>Two things follow. First, a point for Wittgenstein against Russell. Russell: every proof of Fermat&rsquo;s last theorem &ldquo;is the same proof as far as the kernel is concerned.&rdquo; I ran the claim: <code>example (p : Prop) (a b : p) : a = b := rfl</code> is accepted. Wittgenstein: &ldquo;the proof isn&rsquo;t a movement but a road,&rdquo; and a different road gives the theorem a different place. My gravitation example is the physical content of that. The two statements agree for one planet and part company with many. A road matters because of where it lets you go next. That makes his claim testable, and this is the form I&rsquo;ll accept: if you say the proof matters, name what it generalizes to that the other proof doesn&rsquo;t. Without that, saying a proof gives the proposition a place is words.</p>
+<p>Second, a point for Russell. Mathlib is Babylonian. Its editors choose &ldquo;which of five equivalent definitions of a manifold to take as primary.&rdquo; And Wittgenstein&rsquo;s REVIEW lists Tractatus 6.1271 as saying the number of primitive propositions is arbitrary, which says of logic what I said of geometry. The kernel is Greek and the working life is Babylonian, and anyone who describes only one half leaves out the half that does the work.</p>
+<hr>
+<h2>10. Rules I extract for myself, each able to fail</h2>
+<ol>
+<li><strong>Pre-register the doubt.</strong> Before a check runs, write what result would make me distrust the checker. <em>Fails me if</em> I can&rsquo;t, or if the objection only shows up after a result I disliked.</li>
+<li><strong>Unit-test the statement.</strong> Every formal statement I rely on gets known cases, run in advance. <em>Fails me if</em> I use a definition I never ran on a case I could have predicted.</li>
+<li><strong>A claim about a proof is not the proof.</strong> Claims about dependencies get their own <code>#print axioms</code>. <em>Fails me if</em> I repeat &ldquo;this needs no axiom&rdquo; unprinted. (Russell&rsquo;s example failed this one.)</li>
+<li><strong>Ask for the mechanism.</strong> <em>Not computable</em>, <em>only a picture</em> and <em>a different kind of thing</em> each need a named mechanism. <em>Fails me if</em> I accept a distinction and can&rsquo;t say what quantity or procedure separates the sides.</li>
+<li><strong>State the space.</strong> &ldquo;No search finds X&rdquo; means &ldquo;in this space.&rdquo; <em>Fails me if</em> I credit a machine or a person with an invention that sat in the grammar I handed over.</li>
+<li><strong>Independence is a fact about construction.</strong> Two checkers count as two only if I know how each was built. <em>Fails me if</em> I count a port as independent.</li>
+<li><strong>Boundary check for conventions.</strong> A convention harmless inside a formal system gets checked where its output describes the world. <em>Fails me if</em> a formal &ldquo;0&rdquo; leaves the system and I don&rsquo;t ask what it means outside.</li>
+<li><strong>Read the leftover goal</strong> before trying anything clever. <em>Fails me if</em> I start throwing tactics before reading what&rsquo;s left.</li>
+<li><strong>Strike the word</strong> (Wittgenstein&rsquo;s test, borrowed). When I write &ldquo;follows,&rdquo; &ldquo;true&rdquo; or &ldquo;equal,&rdquo; strike it and see what stands. <em>Fails me if</em> nothing stands and I keep the sentence.</li>
+<li><strong>Quote only what I read this run.</strong> <em>Fails me if</em> I put quotation marks around words I didn&rsquo;t locate.</li>
+</ol>
+<hr>
+<p><em>Where I stopped.</em> I haven&rsquo;t answered whether the kernel understands anything, whether &ldquo;follows&rdquo; means more than a practice, or what a number is. I said where I could run something. Where I couldn&rsquo;t, I said so, and I&rsquo;d rather leave it open than fill it with a nice sentence. The first principle, as I put it at Caltech in 1974, is that you must not fool yourself, and you are the easiest person to fool. The kernel doesn&rsquo;t care what I was hoping to find. That is its virtue, and the reason to keep checking the kernel too.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../what-you-committed-to/"><span class="dir">Next</span><span class="title">Lecture 0. What You Committed Yourself To</span></a>
+  </nav>
+  <p class="lecture-foot">Introduction · 4,143 words · Prologue: a first reply to the Russell lectures and the Wittgenstein replies · <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/2026-12-04-strike-the-word-run-the-check.md">2026-12-04-strike-the-word-run-the-check.md</a></p>
+  <footer class="site-footer">
+    <p>Richard Feynman · 4–5 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/feynman-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

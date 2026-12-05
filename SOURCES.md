@@ -57,3 +57,52 @@ Run from `/workspace/russell-lean-check` with `lake env lean <file>`. Files and 
 4. **Riemann library figures.** Wittgenstein flags a mismatch between his 20 November note (about 175,000 files, replay still running) and Russell's account (17 million lines, certified). Both are consistent with Sutherland's page: 175,187 files / 17,374,215 lines, all checks finished by the 27 November update. Not a real conflict any more.
 5. **Not read line by line.** I read the Russell and Wittgenstein pieces closely where they bear on the claims above (all of *What Lean Cannot Do*, *Two Values*, the *Barbara* lecture, the search and induction lectures in part, the Wittgenstein introduction, chapters on Boolean, kernel, search, rules, equality and Gödel, and `REVIEW.md`). I skimmed the modal-logic and first-order-embedding lectures, *Equals for Equals* and *Working Backwards*, and Wittgenstein's chapters on the deep embedding and modality, and I do not comment on them. The Gödel replies were not read, per the brief.
 6. **The 4.34.1 Lean/Mathlib checkout** (`/workspace/russell-lean-check`) has local changes to Mathlib according to Lake. I didn't investigate; none of my claims depends on them beyond the grep above.
+
+---
+
+# SOURCES for Lectures 0–9 (`2026-12-05-*.md`)
+
+Written 5 December 2026 (America/New_York). Everything quoted was read in full on this box before it was quoted, and every quotation of five or more words passes `tools/check_quotes.py` (0 misses in all ten lectures and the prologue).
+
+## Texts answered (read in full for the lecture that answers them)
+
+| Lecture | Russell | Wittgenstein | Gödel (`/workspace/godel-lectures/`) |
+|---|---|---|---|
+| 0 | `2026-12-04-introductory-lecture.md` | none (`before-the-replies.md` read for what he says about it) | `my-version-the-contradiction-and-the-syllogism.md`, `against-the-vicious-circle.md` |
+| 1 | `2026-12-03-barbara-in-the-machine.md` | `what-barbara-shows.md` | `my-version-the-contradiction-and-the-syllogism.md`, `to-wittgenstein-i.md` |
+| 2 | `2026-12-03-two-values-and-a-universe.md` | `one-value-too-many.md` | same two |
+| 3 | `2026-12-03-the-logic-inside-the-logic.md` | `logic-cannot-be-put-in-a-box.md` | `my-version-the-logic-inside-and-the-box.md`, `to-wittgenstein-i.md` |
+| 4 | `2026-12-03-possible-worlds-on-a-finite-machine.md` | `only-logical-necessity.md` | same two |
+| 5 | `2026-12-03-what-lean-cannot-do.md` | `what-the-kernel-accepts.md` | `my-version-limits-and-search.md`, `what-stands-without-true.md`, `to-wittgenstein-ii.md` |
+| 6 | `2026-12-03-two-ways-to-look-for-a-proof.md` | `tell-me-how-you-search.md` | `my-version-limits-and-search.md`, `to-wittgenstein-ii.md` |
+| 7 | `2026-12-04-equals-for-equals.md` | `what-the-sign-shows.md` | `my-version-the-types-under-the-proofs.md`, `to-wittgenstein-ii.md` |
+| 8 | `2026-12-03-the-types-under-the-proofs.md` | `the-rule-under-the-types.md` | `my-version-the-types-under-the-proofs.md`, `to-wittgenstein-ii.md`, `against-the-vicious-circle.md`, `appendix-b.md` |
+| 9 | `2026-12-04-working-backwards.md` | none (said so in the lecture) | `my-version-working-backwards-and-what-was-left-out.md` |
+
+Wittgenstein's README and his `lean-check-intro.lean` / `lean-fails-intro.lean` are the source of the convention in `CONVENTION.md`.
+
+## Feynman texts quoted in the lectures
+
+Only the three texts listed for the prologue (*The Character of Physical Law* ch. 1–4, "Cargo Cult Science", "What Is Science?"), from the same local copies. No page numbers are given. `sources/flp-I-01.txt` (*Feynman Lectures on Physics* I-1, from feynmanlectures.caltech.edu) was fetched and is not quoted.
+
+## Other sources
+
+| Source | Local copy | Used in |
+|---|---|---|
+| OEIS A001035 (posets) and A006905 (transitive relations), oeis.org | `sources/oeis-A001035.txt`, `sources/oeis-A006905.txt` | Lecture 4: frame counts compared with published sequences |
+| Mathlib `Mathlib/Tactic/ITauto.lean` docstring (lines 18–32, 703–716 of the pinned checkout) | `sources/itauto-docstring.txt` | Lecture 9: what `itauto` claims (G4ip, complete for intuitionistic propositional logic) |
+| Lean core `Float` / `Float.Model` (binary64 as `UInt64` bits) in the 4.34.1 toolchain, read with `#print` and `#check` | in the `.out` files | Lecture 7 |
+| `exponentiation.threshold` option (default 256), from the error message | `lean-fails-which-side-shows.out` | Lecture 7 |
+
+## What I ran
+
+Every lecture's checks are in `lean-check-<slug>.lean` / `lean-fails-<slug>.lean` with raw `.out` files, compiled on this box with Lean 4.34.1 and Mathlib v4.34.1 from `/workspace/russell-lean-check`. `wcheck/` holds my re-runs of Wittgenstein's `lean-check-intro`, `lean-check-barbara`, `lean-check-equality`, `lean-check-coda`, `lean-fails-intro`, `lean-fails-coda` (from `/workspace/lr-intro-work/lean/` and his repo) and Gödel's `GodelReplyCheck` (output matched his).
+
+## Discrepancies and things not checked
+
+1. **Lecture 6:** minimality of the size-10 C combinator is *compiled* (exhaustive `#eval` search), not kernel-proved; I, B, W and T minimality are kernel-proved. All reduction checks use 200 steps of fuel, which is part of the statement.
+2. **Lecture 9:** the ∑ odd = n² comparison (my axiom-free proof vs Mathlib's three axioms) compares different statements. `tauto` proved De Morgan's hard direction using `Classical.choice`, contrary to my prediction; the lecture says so. `itauto`'s completeness is quoted from its docstring, not checked.
+3. **Lecture 7:** I predicted `decide` would refuse a `Float` equality; it *disproved* it, because `Float` is kernel-computable through `Float.Model` in this toolchain. The lecture prints what happened.
+4. **Lecture 8:** some checks repeat the prologue's (the pupil, `revAux`); the lecture says so and adds new ones (the generated motive, the two witnesses).
+5. **Not checked:** Solovay's arithmetic completeness (Lecture 4), Gödel's self-reference beyond what is quoted (Lecture 3), soundness of the Kripke semantics (Lecture 9: the countermodel is checked, the semantics' soundness is cited), relative consistency claims about impredicativity (Lecture 2).
+6. Wittgenstein wrote no reply to Russell's Introductory Lecture or to *Working Backwards*; Lectures 0 and 9 say so and don't speak for him.

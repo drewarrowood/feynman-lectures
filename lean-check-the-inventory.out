@@ -1,0 +1,23 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+'Inventory.dm_to_wem' does not depend on any axioms
+'Inventory.dm_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inventory.dm_easy' does not depend on any axioms
+'Inventory.dm_tauto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inventory.dm_easy_itauto' does not depend on any axioms
+'Inventory.nn_em' does not depend on any axioms
+'Inventory.oddSum_eq' does not depend on any axioms
+'Inventory.sum_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inventory.viaPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inventory.viaPushGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inventory.viaDecide' depends on axioms: [propext, Quot.sound]
+'Inventory.viaDec' depends on axioms: [propext, Quot.sound]
+/workspace/feynman-lectures/lean-check-the-inventory.lean:82:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/workspace/feynman-lectures/lean-check-the-inventory.lean:85:8: warning: declaration uses `sorry`
+'Inventory.uses_gap' depends on axioms: [propext, sorryAx]
+'Inventory.closed' depends on axioms: [propext]

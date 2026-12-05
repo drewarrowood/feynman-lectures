@@ -1,0 +1,12 @@
+/workspace/feynman-lectures/lean-fails-what-you-committed-to.lean:9:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (Set ℕ) (Set ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/feynman-lectures/lean-fails-what-you-committed-to.lean:13:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+/workspace/feynman-lectures/lean-fails-what-you-committed-to.lean:17:75: error: Tactic `decide` proved that the proposition
+  ∃ f i, f i = fun j => !f j j
+is false
+/workspace/feynman-lectures/lean-fails-what-you-committed-to.lean:24:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (Set (Set ℕ)) (Set (Set ℕ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

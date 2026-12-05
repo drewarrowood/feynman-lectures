@@ -1,0 +1,7 @@
+/workspace/feynman-lectures/lean-fails-decide-every-mood.lean:63:42: error: failed to synthesize
+  Decidable (Valid darapti.1 darapti.2)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/feynman-lectures/lean-fails-decide-every-mood.lean:66:50: error: Tactic `decide` proved that the proposition
+  validB darapti.1 darapti.2 = true
+is false

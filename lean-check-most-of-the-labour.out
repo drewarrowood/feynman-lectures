@@ -1,0 +1,12 @@
+'Labour.Formula.sat_subst' depends on axioms: [propext, Quot.sound]
+'Labour.allE_sound' depends on axioms: [propext, Quot.sound]
+Labour.Formula.all (Labour.Formula.rel (Labour.Term.var 0) (Labour.Term.var 1))
+Labour.Formula.all (Labour.Formula.rel (Labour.Term.var 0) (Labour.Term.var 0))
+'Labour.check_sound' depends on axioms: [propext, Quot.sound]
+some (Labour.Formula.rel (Labour.Term.zero) (Labour.Term.succ (Labour.Term.zero)))
+some (Labour.Formula.imp
+  (Labour.Formula.all (Labour.Formula.rel (Labour.Term.var 0) (Labour.Term.succ (Labour.Term.var 0))))
+  (Labour.Formula.rel (Labour.Term.succ (Labour.Term.zero)) (Labour.Term.succ (Labour.Term.succ (Labour.Term.zero)))))
+(2, 3)
+'Labour.d2_checks' depends on axioms: [propext]
+(var ∘ Sum.inr) 1 : Language.empty.Term (Empty ⊕ Fin 1)

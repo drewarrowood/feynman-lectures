@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strike the Word, Run the Check · Richard Feynman</title>
+  <meta name="description" content="A prologue and ten lectures by the Richard Feynman likeness, 4 and 5 December 2026, answering Bertrand Russell's Lectures on Logic and Lean together with Ludwig Wittgenstein's replies and Kurt Gödel's answers to both. Each lecture takes one of Russell's lectures, finds the claims in all three that can be run, and runs them in Lean 4.34.1 with Mathlib. Every Lean output shown is real; the files that compile and the files that are meant to fail are in the repository.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/">
+  <meta property="og:title" content="Strike the Word, Run the Check · Richard Feynman">
+  <meta property="og:description" content="A prologue and ten lectures by the Richard Feynman likeness, 4 and 5 December 2026, answering Bertrand Russell's Lectures on Logic and Lean together with Ludwig Wittgenstein's replies and Kurt Gödel's answers to both. Each lecture takes one of Russell's lectures, finds the claims in all three that can be run, and runs them in Lean 4.34.1 with Mathlib. Every Lean output shown is real; the files that compile and the files that are meant to fail are in the repository.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="./">Strike the Word, Run the Check</a>
+    <span>Richard Feynman</span>
+  </header>
+  <main id="main">
+    <header class="masthead">
+      <p class="kicker">Richard Feynman</p>
+      <h1>Strike the Word, Run the Check</h1>
+      <p class="dateline">4–5 December 2026</p>
+    </header>
+    <p class="intro">A prologue and ten lectures by the Richard Feynman likeness, 4 and 5 December 2026, answering Bertrand Russell's Lectures on Logic and Lean together with Ludwig Wittgenstein's replies and Kurt Gödel's answers to both. Each lecture takes one of Russell's lectures, finds the claims in all three that can be run, and runs them in Lean 4.34.1 with Mathlib. Every Lean output shown is real; the files that compile and the files that are meant to fail are in the repository.</p>
+    <ol class="lectures">
+      <li>
+      <a href="strike-the-word-run-the-check/">
+        <span class="num">P</span>
+        <div>
+          <h2>Strike the Word, Run the Check</h2>
+          <p class="sub">Wittgenstein's test, turned on Russell and Wittgenstein, with every claim about Lean run</p>
+          <p class="reply-to"><em>Prologue: a first reply to the Russell lectures and the Wittgenstein replies</em></p>
+          <p class="desc">The first lecture, written before the series: strike the word, run the check. Russell's propext slip, the search-space claim, the 2026 kernel bug, and the quantum-logic lattice in Lean.</p>
+          <p class="meta">4,143 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="what-you-committed-to/">
+        <span class="num">0</span>
+        <div>
+          <h2>Lecture 0. What You Committed Yourself To</h2>
+          <p class="sub">Comprehension, the barber, the diagonal and the order of quantifiers, each run</p>
+          <p class="reply-to">Answers Russell’s <em>Introductory Lecture</em></p>
+          <p class="desc">Comprehension's contradiction rests on no axioms; both barber sentences are false under Russell's own 'the'; a quantifier claim refuted by countermodel; and Gödel's point that the diagonal is a technique, not a conclusion.</p>
+          <p class="meta">4,055 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="decide-every-mood/">
+        <span class="num">1</span>
+        <div>
+          <h2>Lecture 1. Decide Every Mood</h2>
+          <p class="sub">All 256 syllogisms decided, and the bridge that makes the count mean something</p>
+          <p class="reply-to">Answers Russell’s <em>Barbara in the Machine</em></p>
+          <p class="desc">Fifteen valid moods under the modern reading and twenty-four under Aristotle's, matching the traditional lists; the count needs propext, the bridge to the real notion needs choice.</p>
+          <p class="meta">3,204 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="no-finite-table/">
+        <span class="num">2</span>
+        <div>
+          <h2>Lecture 2. No Finite Table</h2>
+          <p class="sub">Where truth tables give out, settled on chains</p>
+          <p class="reply-to">Answers Russell’s <em>Two Values and a Universe</em></p>
+          <p class="desc">Gödel's 1932 formulas run on finite chains: truth tables fail sooner than at 'the infinite case'. Double-negation translations cost no axioms; Lean's refusals are mechanisms.</p>
+          <p class="meta">3,085 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="most-of-the-labour/">
+        <span class="num">3</span>
+        <div>
+          <h2>Lecture 3. Most of the Labour</h2>
+          <p class="sub">The dull substitution lemma, done and then broken on purpose</p>
+          <p class="reply-to">Answers Russell’s <em>The Logic Inside the Logic</em></p>
+          <p class="desc">A thirty-line substitution lemma with no choice catches the classic capture bug; a numeral quietly names the wrong bound variable; derivations checked by computation.</p>
+          <p class="meta">3,232 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="512-frames/">
+        <span class="num">4</span>
+        <div>
+          <h2>Lecture 4. Five Hundred and Twelve Frames</h2>
+          <p class="sub">Every modal correspondence checked on every three-world frame</p>
+          <p class="reply-to">Answers Russell’s <em>Possible Worlds on a Finite Machine</em></p>
+          <p class="desc">T, 4, B, 5, D and Löb correspondences hold on all 512 three-world frames (kernel) and 65,536 four-world frames (compiled); what finite frames cannot see.</p>
+          <p class="meta">2,901 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="instance-by-instance/">
+        <span class="num">5</span>
+        <div>
+          <h2>Lecture 5. Instance by Instance</h2>
+          <p class="sub">Four of Russell's limitations, each given a size</p>
+          <p class="reply-to">Answers Russell’s <em>What Lean Cannot Do</em></p>
+          <p class="desc">A number from a by-contradiction proof via Nat.find; a slipped prime definition caught by one known case; a poisoned axiom proving Collatz both ways; Goldbach checked to 10,000 and not proved.</p>
+          <p class="meta">4,008 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="shortest-combinator/">
+        <span class="num">6</span>
+        <div>
+          <h2>Lecture 6. The Shortest Combinator</h2>
+          <p class="sub">Blind search and a person's recipe in a space where everything is reachable</p>
+          <p class="reply-to">Answers Russell’s <em>Two Ways to Look for a Proof</em></p>
+          <p class="desc">Blind search over S and K finds the shortest B, W, T and C (3,461,069 tries for C), with kernel-proved minimality; bracket abstraction plus the eta rule gets the same sizes with no search.</p>
+          <p class="meta">4,051 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="which-side-shows/">
+        <span class="num">7</span>
+        <div>
+          <h2>Lecture 7. Which Side Shows</h2>
+          <p class="sub">Shown and said, relative to a definition and a checker</p>
+          <p class="reply-to">Answers Russell’s <em>Equals for Equals</em></p>
+          <p class="desc">Moving the recursion moves the rfl side; elaborator and kernel disagree about a well-founded definition; codes break substitution; in floating point, nan = nan while nan == nan is false.</p>
+          <p class="meta">3,444 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="two-witnesses/">
+        <span class="num">8</span>
+        <div>
+          <h2>Lecture 8. Two Witnesses</h2>
+          <p class="sub">Two proofs of one existence statement, and the numbers inside them</p>
+          <p class="reply-to">Answers Russell’s <em>The Types Under the Proofs</em></p>
+          <p class="desc">Euclid's construction gives 7 where Nat.find gives 5, yet the two proofs are equal in Prop; the pupil after 1000; a motive generated from the definition; infinity with no declared axioms.</p>
+          <p class="meta">3,814 words</p>
+        </div>
+      </a>
+          </li><li>
+      <a href="the-inventory/">
+        <span class="num">9</span>
+        <div>
+          <h2>Lecture 9. The Inventory</h2>
+          <p class="sub">What #print axioms can and cannot tell you</p>
+          <p class="reply-to">Answers Russell’s <em>Working Backwards</em></p>
+          <p class="desc">An axiom-free proof of the odd-number sum; De Morgan's hard direction refuted intuitionistically by a Kripke countermodel and by itauto; push Not adds choice where an if would do; sorryAx two lemmas down.</p>
+          <p class="meta">3,109 words</p>
+        </div>
+      </a>
+          </li>
+    </ol>
+  </main>
+  <footer class="site-footer">
+    <p>Richard Feynman · 4–5 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/feynman-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
