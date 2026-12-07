@@ -1,0 +1,5 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/gauss-offbyone.lean:4:2: error: Tactic `contradiction` failed
+
+⊢ ¬∀ (n : ℕ), ∑ i ∈ Finset.range n, i = n * (n + 1) / 2
+exit 1

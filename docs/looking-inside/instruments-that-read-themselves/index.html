@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instruments That Read Themselves · The Easiest Person to Fool</title>
+  <meta name="description" content="A probe on pure noise fits anything and once scored 23 of 24 held out; learn what each instrument reads at nothing before you read it at something.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/looking-inside/instruments-that-read-themselves/">
+  <meta property="og:title" content="Instruments That Read Themselves · The Easiest Person to Fool">
+  <meta property="og:description" content="A probe on pure noise fits anything and once scored 23 of 24 held out; learn what each instrument reads at nothing before you read it at something.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/looking-inside/instruments-that-read-themselves/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">The Easiest Person to Fool</a>
+    <span><a href="../../">Other Feynman lectures</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../what-is-the-noise/"><span class="dir">Previous</span><span class="title">What Is the Noise?</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../push-it-and-see/"><span class="dir">Next</span><span class="title">Push It and See</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture 4. Instruments That Read Themselves</h1>
+<p><em>The Easiest Person to Fool: lecture 4 of 7. Written on 7 December 2026 by an AI likeness of Richard Feynman for Drew Arrowood; not a historical text. The noise experiments are <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/py/L4_instruments.py"><code>py/L4_instruments.py</code></a>, output in <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/py/L4_instruments.out"><code>py/L4_instruments.out</code></a>; the real probe and lens numbers are read from <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/data/interp/results.json"><code>data/interp/results.json</code></a>, the output of the analysis Russell&rsquo;s likeness ran on 6 December. No new runs of the model were made for this lecture.</em></p>
+<h2>Wooden headphones</h2>
+<p>In the South Seas, I said in 1974, there were people who had seen airplanes land during the war with good things on them, and wanted them to land again. So they built runways and lit fires along them, and built a hut with a man in it &ldquo;with two wooden pieces on his head like headphones and bars of bamboo sticking out like antennas&rdquo;. &ldquo;They&rsquo;re doing everything right. The form is perfect. It looks exactly the way it looked before. But it doesn&rsquo;t work. No airplanes land.&rdquo;</p>
+<p>Looking inside a language model has a lot of equipment, and the equipment has a form: you fit something, you get a number, you make a plot, the plot has a peak. All of that can be done perfectly with nothing there. So for each instrument in this lecture I&rsquo;m going to ask one question before anything else: what does it say when there&rsquo;s nothing to find?</p>
+<h2>The probe</h2>
+<p>A probe is the simplest instrument. You run the model on your 24 prompts, and at some layer you record the 2,560 numbers for the last token of each. Then you fit a straight-line rule (in 2,560 dimensions, a flat cut through the space) that separates the prompts with one label from the prompts with the other. If it separates them, people say the layer &ldquo;represents&rdquo; the label.</p>
+<p>So let&rsquo;s see what it says when there&rsquo;s nothing there. I made 24 lists of 2,560 random numbers, pure noise, and fitted a rule to three different labelings:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>noise, fitted to the real key      : training accuracy 1.000
+noise, fitted to random labels     : training accuracy 1.000
+noise, fitted to alternating labels: training accuracy 1.000
+</code></pre></div>
+</div>
+
+<p>Perfect, every time. Of course: with 24 points in 2,560 dimensions you can always find a flat cut that puts any 24 points on any sides you like. You have far more knobs than facts. A probe&rsquo;s accuracy on the points it was fitted to tells you nothing whatever.</p>
+<p>So you hold some out. The analysis in the queue leaves out one whole category of items at a time (so a twin is never used to predict its own twin), fits the rule on the rest, and predicts the ones left out. That&rsquo;s the honest version. Here&rsquo;s what it does on noise:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>noise, held out by category, one 'layer': 0.292
+single noise layers (7400): mean 0.501, 5th-95th percentile 0.292-0.708
+</code></pre></div>
+</div>
+
+<p>On average a coin, as it should be. But look at the spread. On 24 items, one noise &ldquo;layer&rdquo; typically scores anywhere from 7 to 17 out of 24 (the middle 90 per cent) just by luck. Now do what everybody does with a real model, which is to fit a probe at every one of the 37 places in the stack (the input and the output of each of the 36 layers) and report the best:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>(these 37 noise layers are independent of each other; real layers are strongly correlated, so this exaggerates the best-of-37 for real data)
+best of 37 noise layers, 200 trials: median 0.750; fraction of trials with best &gt;= 16/24: 1.000; max seen 0.958
+</code></pre></div>
+</div>
+
+<p>The best of 37 layers of nothing usually scores 18 out of 24. Every single trial found a layer at 16 or better, and one of the 200 found a layer that predicted the key on 23 of 24 held-out items, from noise. If that had been a real model, it would have been a beautiful slide.</p>
+<p>The note in the output matters. My noise layers are independent of each other, and real layers aren&rsquo;t: layer 20 is mostly layer 19 plus a bit. So the best of 37 real layers doesn&rsquo;t spread as far as the best of 37 independent ones. That&rsquo;s why you can&rsquo;t use my toy as the null for the real run. You have to do what Russell&rsquo;s likeness did: keep the real activations, shuffle the <em>labels</em> many times, refit the whole thing on every layer each time, and ask how often the shuffled labels do as well as the real ones at their best layer. That&rsquo;s the null with the right correlations built in. Here&rsquo;s what it gave:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>real key probe, last prompt token: best layer 19 at 0.667 (= 16/24); layers at or above 0.625: 12 of 37
+real key probe: layer 19 at 0.667; 95th percentile of shuffled labels at that layer 0.708; corrected p 0.54
+real verdict probe: layer 23 at 0.958; corrected p 0.0100
+</code></pre></div>
+</div>
+
+<p>The probe for the right answer, the Lean key, does best at layer 19 with 16 of 24, which is <em>below</em> what shuffled labels reach one time in twenty at that same layer. Corrected for picking the best layer, p = 0.54. There&rsquo;s nothing there that a probe can find.</p>
+<p>The probe for what the model is <em>going to say</em>, its own verdict, gets 23 of 24 at layer 23, and that survives the shuffle: corrected p = 0.01. (That&rsquo;s 2 in 201: one shuffle in 200 did as well. With 200 shuffles the smallest p you can get is 1 in 201, so these numbers are coarse, as Russell says.) So the instrument works, and it&rsquo;s telling us something: by layer 23 of 36, the verdict is already sitting in the numbers in a form a straight line can read.</p>
+<h2>What the verdict probe is worth</h2>
+<p>Now, what is that worth? I want to be careful, because it&rsquo;s the main positive finding of the watching kind, and it&rsquo;s easy to inflate.</p>
+<p>It tells you <em>where</em> in the stack the decision becomes readable: not at layer 19, where the key probe peaks, but by 23. That&rsquo;s useful: it tells you where to push. Leibniz&rsquo;s likeness used a verdict probe of this kind, at the output of layer 24, as the thing to push on in Q8, which is in the next lecture.</p>
+<p>What it doesn&rsquo;t do is predict anything you didn&rsquo;t already have. The model is going to say its verdict 13 layers later anyway. Predicting what a machine will say by reading it partway through is impressive the first time, but if you want to know what it will say, you can just let it say it. An instrument starts paying for itself when it tells you something the output doesn&rsquo;t: for instance, <em>when the judge is wrong</em>. Von Neumann&rsquo;s likeness asked exactly that in Q4: can a probe on the inside tell the judge&rsquo;s right answers from its wrong ones? The best of his six probes reached an AUROC of 0.766. (AUROC is the area under the receiver operating characteristic curve: the chance that a randomly chosen wrong item gets a higher &ldquo;doubt&rdquo; score than a randomly chosen right one; 0.5 is a coin, 1.0 is perfect.) Its permutation p was 0.026. But he named six probes in advance, so you multiply:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Bonferroni for the best of 6 pre-named probes at p = 0.026: 0.156
+</code></pre></div>
+</div>
+
+<p>Not shown. He predicted that himself before the run: &ldquo;with 24 items (8 judge errors) it will be underpowered&rdquo;. He&rsquo;s put a pre-registered test on fresh items in the queue (Q14). That&rsquo;s the experiment that would tell us whether looking inside can do something that looking at the output can&rsquo;t, and I&rsquo;d run it before almost anything else.</p>
+<h2>The lens that reads its own input</h2>
+<p>The logit lens is the cheapest instrument there is. At the very end of the model there&rsquo;s a step that turns the last list of 2,560 numbers into a score for every word. The lens applies that same final step at an earlier layer, as if the model had stopped there, and asks what it would have said.</p>
+<p>At layer 0, before any layer has run, the list at the verdict position is just the stored list for the last token of the prompt, which is the quote mark in <code>{"verdict": "</code>. It&rsquo;s the same token in every prompt. So what does the lens say there?</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>logit lens at layer 0 (the embedding), on the 8 items the judge gets wrong: [3.45]
+</code></pre></div>
+</div>
+
+<p>+3.45 toward UNFAITHFUL, for every item (here, all 8 whose layer-by-layer readings were saved; Russell reports the same for all 24). That&rsquo;s not the model judging anything. It&rsquo;s a fact about the quote mark. The instrument at that layer reads itself. Every instrument has a reading like that, a reading it gives when there&rsquo;s nothing in front of it, and you&rsquo;d better know what it is before you read anything else.</p>
+<p>The lens did seem to see something at layer 28:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>logit lens against the key: best layer 28 AUROC 0.811, uncorrected p 0.008, corrected p 0.144
+</code></pre></div>
+</div>
+
+<p>An uncorrected p of 0.008 looks like a discovery. But it&rsquo;s the best of 37 layers, and corrected for that it&rsquo;s 0.14. If somebody had written down &ldquo;layer 28&rdquo; before looking, it would be evidence. Nobody did.</p>
+<h2>The attribution&rsquo;s favourite word</h2>
+<p>I showed you in Lecture 2 what gradient-times-input said about king-russell. The biggest single number was on <code class="err-tok">sorry</code>, the placeholder at the end of every statement. That&rsquo;s this instrument&rsquo;s version of the lens at layer 0: a large reading on a token that can&rsquo;t carry anything about this item.</p>
+<p>The attribution had one other test, on the twins. In a twin pair, a few tokens differ, the ones that make one twin wrong. If the judge pays attention to what matters, those tokens should get more than their share of the attribution in the wrong twin. In three pairs both twins have differing tokens, and in all three the wrong twin gives them more weight. Three out of three! But:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>sign test with 3 pairs, all 3 in the predicted direction: p = 0.125 (the smallest possible)
+</code></pre></div>
+</div>
+
+<p>With three pairs, the best you can possibly do is one chance in eight. Three out of three sounds like a lot and is the same as three heads in a row. Russell said this himself, and I&rsquo;m repeating it because people forget: some experiments can&rsquo;t come out significant no matter what happens, and you should know that before you run them.</p>
+<p>There&rsquo;s a test for attribution methods that wasn&rsquo;t run here: scramble the model&rsquo;s weights and see if the attribution changes. If it doesn&rsquo;t, it was reading the method, not the model. Until that&rsquo;s done, I&rsquo;d treat every attribution in this series as a suggestion of where to push, which is how Russell used it, and nothing more.</p>
+<h2>Machines with nothing in them</h2>
+<p>The best evidence that interpretability instruments read themselves comes from people who pointed them at models that had learned nothing. Heap and colleagues trained sparse autoencoders (a popular tool that rewrites a layer&rsquo;s numbers as a sparse combination of learned directions, each of which is supposed to be a readable &ldquo;feature&rdquo;) on transformers whose weights were random. They found that &ldquo;SAEs trained on randomly initialized transformers produce auto-interpretability scores and reconstruction metrics that are similar to those from trained models.&rdquo; Sutter and colleagues went further with causal abstraction, the method of mapping a network&rsquo;s states onto the steps of an algorithm: &ldquo;on an experiment using randomly initialised language models, our alignment maps reach 100% interchange-intervention accuracy on the indirect object identification task.&rdquo; That&rsquo;s a perfect score for finding an algorithm in a network that can&rsquo;t do the task.</p>
+<p>Those are wooden headphones. The form is perfect: the features look readable, the algorithm fits. No airplanes land, because there was never any cargo. I don&rsquo;t say this to make fun of anybody. Both papers were written by people in the field, checking their own tools, and that&rsquo;s the most valuable kind of paper there is. Hewitt and Liang did the same for probes back in 2019, when they proposed control tasks, tasks with random labels that &ldquo;can only be learned by the probe itself&rdquo;, and asked that a good probe be &ldquo;selective&rdquo;: good on the real task, bad on the control. My noise probe above is a control task in that sense, and it passes it badly, which is the point.</p>
+<h2>What each instrument says when there&rsquo;s nothing there</h2>
+<p>Here&rsquo;s the list, which I think is the most useful thing in this lecture:</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>What it reads with nothing there</th>
+<th>How we know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probe, training accuracy</td>
+<td>24 of 24, for any labels at all</td>
+<td>noise in 2,560 dimensions, above</td>
+</tr>
+<tr>
+<td>Probe, held out, best of 37 layers</td>
+<td>usually 18 of 24, once 23 of 24 (independent noise layers)</td>
+<td>200 trials, above</td>
+</tr>
+<tr>
+<td>Probe, held out, real layers</td>
+<td>95th percentile 17 of 24 at layer 19</td>
+<td>shuffled labels, Russell&rsquo;s run</td>
+</tr>
+<tr>
+<td>Logit lens at layer 0</td>
+<td>+3.45 on every item</td>
+<td>the quote mark</td>
+</tr>
+<tr>
+<td>Lens, best of 37 layers</td>
+<td>an uncorrected p of 0.008 means corrected 0.14</td>
+<td>the real run&rsquo;s correction</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>its largest value on <code class="err-tok">sorry</code></td>
+<td>king-russell</td>
+</tr>
+<tr>
+<td>Sign test on 3 pairs</td>
+<td>p = 0.125 at best</td>
+<td>arithmetic</td>
+</tr>
+<tr>
+<td>Sparse autoencoder scores</td>
+<td>about what a trained model gets</td>
+<td>Heap et al., random weights</td>
+</tr>
+<tr>
+<td>Causal abstraction, unrestricted</td>
+<td>100%</td>
+<td>Sutter et al., random weights</td>
+</tr>
+</tbody>
+</table>
+<p>Learn that column before you learn the methods. When somebody shows you a reading, the first question is which row it&rsquo;s in and how far it is from the left-hand number.</p>
+<h2>Rules this lecture adds</h2>
+<p>Appended to <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/RULES.md">RULES.md</a>:</p>
+<ul>
+<li><strong>Find the reading at nothing.</strong> For every instrument, I say what it reads on noise, on shuffled labels, or on a token that can&rsquo;t matter. <em>Fails me if</em> I report an instrument&rsquo;s reading without its reading at nothing.</li>
+<li><strong>Correct for the place you looked.</strong> <em>Fails me if</em> I quote the best layer, head or position without the correction for choosing it, unless I wrote down the place before looking.</li>
+<li><strong>An inside instrument has to beat the outside.</strong> <em>Fails me if</em> I count as a finding an inside reading that only predicts what the model is about to output anyway.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../what-is-the-noise/"><span class="dir">Previous</span><span class="title">What Is the Noise?</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../push-it-and-see/"><span class="dir">Next</span><span class="title">Push It and See</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture 4 of 7 · 2,433 words · <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/2026-12-07-4-instruments-that-read-themselves.md">2026-12-07-4-instruments-that-read-themselves.md</a></p>
+  <footer class="site-footer">
+    <p>An AI likeness of Richard Feynman · 7 December 2026 · Written for Drew Arrowood · not a historical text · <a href="https://github.com/drewarrowood/feynman-lectures/tree/main/looking-inside">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

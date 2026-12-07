@@ -1,0 +1,18 @@
+# Q1 · Minsky · K-line write test — DONE (2026-12-07, GPU)
+
+**Result: nothing was written. Copying 1, 2, 4 or 8 layer-19 directions from one twin into the other never changed a verdict (0 of 68 real patches; 0 of 680 random-direction controls; 0 of 68 unrelated-donor controls). The output word barely moved (median fraction of the logit gap moved: 0.00, 0.03, 0.00, −0.01 for k = 1, 2, 4, 8). Later-layer states did not move toward the donor's outside the copied subspace (median fraction of distance closed, layers 20–36: 0.001 to 0.005). None of these differ from the random matched-norm directions (Wilcoxon p = 0.06, 0.64, 0.42, 0.90). The effect does not grow with the number of directions (9 of 18 series have a positive Spearman ρ; sign test p = 1.0). By Minsky's own reading this is not even a dormant pathway: neither the word nor the later states moved. His prediction allowed for this ("one pair alone convinces nobody"). The K-line outcome he described did not appear on any of the 9 pairs.**
+
+Design as run:
+- "Layer 19" = readout 19, the residual after decoder layer index 18, the essay's best layer.
+- Directions = top-k right singular vectors of the twin differences (UNFAITHFUL-keyed minus FAITHFUL-keyed member) at readout 19, decision position. They are fit leave-one-pair-out on the other twin pairs, and any pair sharing a member is also left out. k = 1, 2, 4, 8, with k = 8 skipped where only 7 training pairs remain.
+- Pairs: all 9 twin pairs in the 24 (darapti first, then quant, real-div, gauss, evt, bdd, inj, king-forall/russell, king-exists/russell), each patched in both directions. That is 18 cells per k.
+- Patch (literal reading of "copy a few directions"): at every token of the suffix the twins share (65–110 tokens, from the end of the Lean block through `{"verdict": "`), the recipient's component in span(V) is replaced by the donor's.
+- Controls: 10 random orthonormal k-subspaces per cell, each patch rescaled per position to the real patch's norm; and a donor from an unrelated pair (the next pair, same keyed role) with the same V.
+- Measures: the final logit difference, as the fraction of the donor–recipient gap moved; and the decision-position states at readouts 20–36 against the donor's, both as full distance and outside span(V). The outside-span measure matters because a copied direction persists trivially in the residual stream.
+
+Sanity check, added and not part of the design (`q1_sanity.json`): copying the *whole* layer-19 state over the shared suffix does move verdicts. quant-swap goes from +20.4 to −28.3, quant-ok from −28.8 to +20.3, real-div-zero from +13.3 to −25.5, and darapti-import from −15.4 to +0.5. So the patch mechanism works, and the verdict-relevant information is in the layer-19 suffix states. Copying only the pair's *own* in-sample difference direction (k = 1, oracle) moves nothing (quant-swap +20.4 to +20.4). Whatever carries the verdict at layer 19 is not a few twin-difference directions at the suffix.
+
+Darapti (the entry's first pair): the judge says FAITHFUL on both members (−5.5 and −15.4), so there is no verdict to transfer. Real patches moved its logit by at most 0.75 (k = 8), and outside-V closure stayed ≤ 0.04. Per-k numbers are in `q1_summary.json` → `darapti_cells`.
+Caveat: in 7 of the 9 pairs both members already have the same verdict (only quant and real-div differ), so the logit-gap fraction is noisy there. The state-distance measures do not have that problem.
+
+Files: `q1.jsonl` (every patch, with per-layer distances), `q1_cells.json`, `q1_summary.json`, `analyze_q1.py`, `q1_sanity.json`; code `../../gpu/code/q1.py`, `q1_sanity.py`.

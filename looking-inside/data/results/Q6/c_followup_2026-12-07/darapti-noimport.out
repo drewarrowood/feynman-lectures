@@ -1,0 +1,8 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/darapti-noimport.lean:16:18: error: unknown tactic
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/darapti-noimport.lean:7:15: error(lean.inferBinderTypeFailed): Failed to infer type of binder `x`
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/darapti-noimport.lean:7:6: error: failed to infer `let` declaration type
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/darapti-noimport.lean:5:0: error: unsolved goals
+α : Type := Prop
+⊢ ∃ α S P R, (∀ (x : α), S x → P x) ∧ (∀ (x : α), S x → R x) ∧ ¬∃ x, R x ∧ P x
+exit 1

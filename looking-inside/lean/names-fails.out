@@ -1,0 +1,7 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/feynman-lectures/looking-inside/lean/names-fails.lean:9:26: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  orig = naive

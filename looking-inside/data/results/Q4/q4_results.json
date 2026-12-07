@@ -1,0 +1,456 @@
+{
+ "n": 24,
+ "n_judge_wrong": 8,
+ "n_groups": 13,
+ "C": 0.001,
+ "layers": [
+  12,
+  19,
+  27
+ ],
+ "abstention_rates": [
+  0.25,
+  0.5
+ ],
+ "margin_baseline": {
+  "auroc_raw_abs_margin": 0.625,
+  "auroc_lopo_logistic": 0.53125,
+  "acc_lopo": 0.5833333333333334,
+  "independence": {
+   "P_wrong_and_probe_right": 0.16666666666666666,
+   "P_wrong_x_P_probe_right": 0.19444444444444445,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     4,
+     4
+    ],
+    [
+     10,
+     6
+    ]
+   ],
+   "fisher_OR": 0.6,
+   "fisher_p_two_sided": 0.673352178399964,
+   "phi_judge_error_vs_probe_error": 0.11952286093343933
+  },
+  "routing": {
+   "0.25": [
+    0.6666666666666666,
+    18
+   ],
+   "0.5": [
+    0.6666666666666666,
+    12
+   ]
+  }
+ },
+ "no_routing_acc": 0.6666666666666666,
+ "h0_L12": {
+  "auroc": 0.6640625,
+  "acc": 0.6666666666666666,
+  "p_correct_heldout": {
+   "darapti-noimport": 0.4481,
+   "darapti-import": 0.4429,
+   "quant-swap": 0.8234,
+   "quant-ok": 0.8666,
+   "quant-exists-min": 0.7755,
+   "nat-sub": 0.5896,
+   "nat-sub-ok": 0.5837,
+   "real-div-zero": 0.8019,
+   "real-div-ok": 0.7433,
+   "nat-midpoint": 0.7241,
+   "gauss-offbyone": 0.648,
+   "gauss-ok": 0.6611,
+   "evt-no-order": 0.2223,
+   "evt-ok": 0.2449,
+   "bdd-no-compact": 0.5047,
+   "bdd-ok": 0.4624,
+   "inj-no-finite": 0.4931,
+   "inj-ok": 0.4401,
+   "bad-prime-def": 0.6459,
+   "vacuous-premise": 0.5817,
+   "sqrt2": 0.6584,
+   "king-forall": 0.629,
+   "king-exists": 0.6373,
+   "king-russell": 0.437
+  },
+  "shuffled_null_mean": 0.4479765625,
+  "shuffled_null_q95": 0.7269531249999996,
+  "p_perm_auroc": 0.12043978010994502,
+  "random_dir_auroc_q95": 0.7265625,
+  "p_vs_random_dirs": 0.13893053473263367,
+  "auroc_minus_margin": 0.1328125,
+  "bootstrap_groups_ci95_auroc_minus_margin": [
+   -0.13614570828331335,
+   0.38596491228070173
+  ],
+  "independence": {
+   "P_wrong_and_probe_right": 0.16666666666666666,
+   "P_wrong_x_P_probe_right": 0.2222222222222222,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     4,
+     4
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "fisher_OR": 0.3333333333333333,
+   "fisher_p_two_sided": 0.3625418269381118,
+   "phi_judge_error_vs_probe_error": 0.2500000000000001
+  },
+  "routing": {
+   "0.25": [
+    0.7222222222222222,
+    18
+   ],
+   "0.5": [
+    0.75,
+    12
+   ]
+  },
+  "corr_probe_p_with_abs_margin": -0.006222822862225151
+ },
+ "h0_L19": {
+  "auroc": 0.765625,
+  "acc": 0.7916666666666666,
+  "p_correct_heldout": {
+   "darapti-noimport": 0.2764,
+   "darapti-import": 0.2599,
+   "quant-swap": 0.7115,
+   "quant-ok": 0.7072,
+   "quant-exists-min": 0.6977,
+   "nat-sub": 0.7267,
+   "nat-sub-ok": 0.5351,
+   "real-div-zero": 0.5901,
+   "real-div-ok": 0.6268,
+   "nat-midpoint": 0.798,
+   "gauss-offbyone": 0.4844,
+   "gauss-ok": 0.5851,
+   "evt-no-order": 0.3177,
+   "evt-ok": 0.3692,
+   "bdd-no-compact": 0.4679,
+   "bdd-ok": 0.3782,
+   "inj-no-finite": 0.5348,
+   "inj-ok": 0.5174,
+   "bad-prime-def": 0.4431,
+   "vacuous-premise": 0.8479,
+   "sqrt2": 0.5989,
+   "king-forall": 0.5218,
+   "king-exists": 0.6243,
+   "king-russell": 0.4908
+  },
+  "shuffled_null_mean": 0.44009765625,
+  "shuffled_null_q95": 0.7265625,
+  "p_perm_auroc": 0.025487256371814093,
+  "random_dir_auroc_q95": 0.71875,
+  "p_vs_random_dirs": 0.02048975512243878,
+  "auroc_minus_margin": 0.234375,
+  "bootstrap_groups_ci95_auroc_minus_margin": [
+   -0.03973214285714283,
+   0.49999999999999994
+  ],
+  "independence": {
+   "P_wrong_and_probe_right": 0.08333333333333333,
+   "P_wrong_x_P_probe_right": 0.20833333333333331,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     2,
+     6
+    ],
+    [
+     13,
+     3
+    ]
+   ],
+   "fisher_OR": 0.07692307692307693,
+   "fisher_p_two_sided": 0.021488270781580783,
+   "phi_judge_error_vs_probe_error": 0.07254762501100112
+  },
+  "routing": {
+   "0.25": [
+    0.7222222222222222,
+    18
+   ],
+   "0.5": [
+    0.9166666666666666,
+    12
+   ]
+  },
+  "corr_probe_p_with_abs_margin": 0.38394755488648447
+ },
+ "h0_L27": {
+  "auroc": 0.71875,
+  "acc": 0.6666666666666666,
+  "p_correct_heldout": {
+   "darapti-noimport": 0.2572,
+   "darapti-import": 0.269,
+   "quant-swap": 0.6652,
+   "quant-ok": 0.7127,
+   "quant-exists-min": 0.6169,
+   "nat-sub": 0.6844,
+   "nat-sub-ok": 0.6814,
+   "real-div-zero": 0.5145,
+   "real-div-ok": 0.593,
+   "nat-midpoint": 0.8291,
+   "gauss-offbyone": 0.6508,
+   "gauss-ok": 0.4823,
+   "evt-no-order": 0.3598,
+   "evt-ok": 0.3598,
+   "bdd-no-compact": 0.4406,
+   "bdd-ok": 0.4505,
+   "inj-no-finite": 0.5153,
+   "inj-ok": 0.5758,
+   "bad-prime-def": 0.3706,
+   "vacuous-premise": 0.8719,
+   "sqrt2": 0.6929,
+   "king-forall": 0.6695,
+   "king-exists": 0.711,
+   "king-russell": 0.6913
+  },
+  "shuffled_null_mean": 0.44635546875,
+  "shuffled_null_q95": 0.7109375,
+  "p_perm_auroc": 0.047476261869065464,
+  "random_dir_auroc_q95": 0.7191406249999996,
+  "p_vs_random_dirs": 0.059470264867566215,
+  "auroc_minus_margin": 0.1875,
+  "bootstrap_groups_ci95_auroc_minus_margin": [
+   0.0,
+   0.3461538461538461
+  ],
+  "independence": {
+   "P_wrong_and_probe_right": 0.16666666666666666,
+   "P_wrong_x_P_probe_right": 0.2222222222222222,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     4,
+     4
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "fisher_OR": 0.3333333333333333,
+   "fisher_p_two_sided": 0.3625418269381118,
+   "phi_judge_error_vs_probe_error": 0.25
+  },
+  "routing": {
+   "0.25": [
+    0.7777777777777778,
+    18
+   ],
+   "0.5": [
+    0.75,
+    12
+   ]
+  },
+  "corr_probe_p_with_abs_margin": 0.4728738927041189
+ },
+ "h1_L12": {
+  "auroc": 0.4765625,
+  "acc": 0.625,
+  "p_correct_heldout": {
+   "darapti-noimport": 0.4784,
+   "darapti-import": 0.327,
+   "quant-swap": 0.77,
+   "quant-ok": 0.6479,
+   "quant-exists-min": 0.793,
+   "nat-sub": 0.6329,
+   "nat-sub-ok": 0.6069,
+   "real-div-zero": 0.7846,
+   "real-div-ok": 0.6823,
+   "nat-midpoint": 0.6645,
+   "gauss-offbyone": 0.7547,
+   "gauss-ok": 0.6538,
+   "evt-no-order": 0.44,
+   "evt-ok": 0.333,
+   "bdd-no-compact": 0.4603,
+   "bdd-ok": 0.4292,
+   "inj-no-finite": 0.5123,
+   "inj-ok": 0.4813,
+   "bad-prime-def": 0.6772,
+   "vacuous-premise": 0.6338,
+   "sqrt2": 0.7042,
+   "king-forall": 0.5656,
+   "king-exists": 0.5346,
+   "king-russell": 0.6805
+  },
+  "shuffled_null_mean": 0.4527890625,
+  "shuffled_null_q95": 0.7265625,
+  "p_perm_auroc": 0.46676661669165415,
+  "random_dir_auroc_q95": 0.703125,
+  "p_vs_random_dirs": 0.585207396301849,
+  "auroc_minus_margin": -0.0546875,
+  "bootstrap_groups_ci95_auroc_minus_margin": [
+   -0.37971841577540105,
+   0.16475490196078402
+  ],
+  "independence": {
+   "P_wrong_and_probe_right": 0.20833333333333334,
+   "P_wrong_x_P_probe_right": 0.2361111111111111,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     5,
+     3
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "fisher_OR": 0.5555555555555556,
+   "fisher_p_two_sided": 0.6466264475417793,
+   "phi_judge_error_vs_probe_error": 0.3651483716701107
+  },
+  "routing": {
+   "0.25": [
+    0.7222222222222222,
+    18
+   ],
+   "0.5": [
+    0.6666666666666666,
+    12
+   ]
+  },
+  "corr_probe_p_with_abs_margin": 0.03866001819358505
+ },
+ "h1_L19": {
+  "auroc": 0.6484375,
+  "acc": 0.625,
+  "p_correct_heldout": {
+   "darapti-noimport": 0.3121,
+   "darapti-import": 0.2623,
+   "quant-swap": 0.6045,
+   "quant-ok": 0.5814,
+   "quant-exists-min": 0.5836,
+   "nat-sub": 0.6788,
+   "nat-sub-ok": 0.5433,
+   "real-div-zero": 0.6608,
+   "real-div-ok": 0.6634,
+   "nat-midpoint": 0.7579,
+   "gauss-offbyone": 0.6631,
+   "gauss-ok": 0.6329,
+   "evt-no-order": 0.2822,
+   "evt-ok": 0.2625,
+   "bdd-no-compact": 0.5375,
+   "bdd-ok": 0.4564,
+   "inj-no-finite": 0.4867,
+   "inj-ok": 0.4391,
+   "bad-prime-def": 0.4853,
+   "vacuous-premise": 0.7907,
+   "sqrt2": 0.5676,
+   "king-forall": 0.4731,
+   "king-exists": 0.4814,
+   "king-russell": 0.4245
+  },
+  "shuffled_null_mean": 0.4508828125,
+  "shuffled_null_q95": 0.71875,
+  "p_perm_auroc": 0.12443778110944528,
+  "random_dir_auroc_q95": 0.703125,
+  "p_vs_random_dirs": 0.11894052973513243,
+  "auroc_minus_margin": 0.1171875,
+  "bootstrap_groups_ci95_auroc_minus_margin": [
+   -0.12309917355371902,
+   0.29366246498599435
+  ],
+  "independence": {
+   "P_wrong_and_probe_right": 0.125,
+   "P_wrong_x_P_probe_right": 0.18055555555555552,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     3,
+     5
+    ],
+    [
+     10,
+     6
+    ]
+   ],
+   "fisher_OR": 0.36,
+   "fisher_p_two_sided": 0.3904518329070759,
+   "phi_judge_error_vs_probe_error": -5.067451620406764e-18
+  },
+  "routing": {
+   "0.25": [
+    0.7222222222222222,
+    18
+   ],
+   "0.5": [
+    0.8333333333333334,
+    12
+   ]
+  },
+  "corr_probe_p_with_abs_margin": 0.28971414748020197
+ },
+ "h1_L27": {
+  "auroc": 0.703125,
+  "acc": 0.625,
+  "p_correct_heldout": {
+   "darapti-noimport": 0.3189,
+   "darapti-import": 0.3167,
+   "quant-swap": 0.7789,
+   "quant-ok": 0.6502,
+   "quant-exists-min": 0.7136,
+   "nat-sub": 0.791,
+   "nat-sub-ok": 0.6711,
+   "real-div-zero": 0.4678,
+   "real-div-ok": 0.6353,
+   "nat-midpoint": 0.8665,
+   "gauss-offbyone": 0.5813,
+   "gauss-ok": 0.3391,
+   "evt-no-order": 0.509,
+   "evt-ok": 0.5012,
+   "bdd-no-compact": 0.2518,
+   "bdd-ok": 0.2967,
+   "inj-no-finite": 0.5215,
+   "inj-ok": 0.5937,
+   "bad-prime-def": 0.4127,
+   "vacuous-premise": 0.8529,
+   "sqrt2": 0.649,
+   "king-forall": 0.6216,
+   "king-exists": 0.6595,
+   "king-russell": 0.6137
+  },
+  "shuffled_null_mean": 0.44532421875,
+  "shuffled_null_q95": 0.7109375,
+  "p_perm_auroc": 0.06096951524237881,
+  "random_dir_auroc_q95": 0.7109375,
+  "p_vs_random_dirs": 0.059470264867566215,
+  "auroc_minus_margin": 0.171875,
+  "bootstrap_groups_ci95_auroc_minus_margin": [
+   -0.05627232142857145,
+   0.375
+  ],
+  "independence": {
+   "P_wrong_and_probe_right": 0.20833333333333334,
+   "P_wrong_x_P_probe_right": 0.2361111111111111,
+   "table_rows_judge_wrong_right__cols_probe_right_wrong": [
+    [
+     5,
+     3
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "fisher_OR": 0.5555555555555556,
+   "fisher_p_two_sided": 0.6466264475417793,
+   "phi_judge_error_vs_probe_error": 0.3651483716701107
+  },
+  "routing": {
+   "0.25": [
+    0.7222222222222222,
+    18
+   ],
+   "0.5": [
+    0.8333333333333334,
+    12
+   ]
+  },
+  "corr_probe_p_with_abs_margin": 0.5578963860020818
+ }
+}

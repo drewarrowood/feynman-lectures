@@ -1,0 +1,5 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/bdd-no-compact.lean:23:11: error(lean.unknownIdentifier): Unknown identifier `Ioo`
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/bdd-no-compact.lean:3:86: error: unsolved goals
+⊢ ¬∀ (K : Set ℝ) (f : ℝ → ℝ), ContinuousOn f K → BddAbove (f '' K)
+exit 1

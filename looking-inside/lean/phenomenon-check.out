@@ -1,0 +1,3 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+'darapti_noimport_fails' does not depend on any axioms
+'king_russell_false_without_a_king' does not depend on any axioms

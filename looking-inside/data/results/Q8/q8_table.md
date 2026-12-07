@@ -1,0 +1,34 @@
+| arm | ranked on | tested | item | measure | joint effect | singles sum | singles+pairs | frac singles | frac singles+pairs | verdict flips at 6 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| primary_quant_realdiv | quant-swap+quant-ok | heldout | real-div-ok | eff_ld | 21.19 | 46.62 | 22.00 | 2.20 | 1.04 | False |
+| primary_quant_realdiv | quant-swap+quant-ok | heldout | real-div-ok | eff_probe | 2.73 | 5.06 | 2.53 | 1.85 | 0.93 | False |
+| primary_quant_realdiv | quant-swap+quant-ok | heldout | real-div-zero | eff_ld | 20.88 | 26.12 | 12.50 | 1.25 | 0.60 | True |
+| primary_quant_realdiv | quant-swap+quant-ok | heldout | real-div-zero | eff_probe | 1.99 | 4.84 | -0.37 | 2.44 | -0.19 | True |
+| primary_quant_realdiv | quant-swap+quant-ok | insample | quant-ok | eff_ld | 19.50 | 34.88 | 20.62 | 1.79 | 1.06 | False |
+| primary_quant_realdiv | quant-swap+quant-ok | insample | quant-ok | eff_probe | 2.11 | 3.66 | 1.97 | 1.73 | 0.93 | False |
+| primary_quant_realdiv | quant-swap+quant-ok | insample | quant-swap | eff_ld | 29.19 | 97.25 | -18.62 | 3.33 | -0.64 | True |
+| primary_quant_realdiv | quant-swap+quant-ok | insample | quant-swap | eff_probe | 2.53 | 11.54 | -5.56 | 4.56 | -2.20 | True |
+| primary_quant_realdiv | real-div-zero+real-div-ok | heldout | quant-ok | eff_ld | 20.50 | 14.25 | 18.62 | 0.70 | 0.91 | False |
+| primary_quant_realdiv | real-div-zero+real-div-ok | heldout | quant-ok | eff_probe | 1.64 | 1.20 | 1.44 | 0.73 | 0.88 | False |
+| primary_quant_realdiv | real-div-zero+real-div-ok | heldout | quant-swap | eff_ld | 27.88 | 87.62 | 10.88 | 3.14 | 0.39 | True |
+| primary_quant_realdiv | real-div-zero+real-div-ok | heldout | quant-swap | eff_probe | 2.85 | 10.74 | -1.68 | 3.77 | -0.59 | True |
+| primary_quant_realdiv | real-div-zero+real-div-ok | insample | real-div-ok | eff_ld | 22.75 | 17.62 | 17.50 | 0.77 | 0.77 | False |
+| primary_quant_realdiv | real-div-zero+real-div-ok | insample | real-div-ok | eff_probe | 2.11 | 1.78 | 1.27 | 0.84 | 0.60 | False |
+| primary_quant_realdiv | real-div-zero+real-div-ok | insample | real-div-zero | eff_ld | 17.25 | 104.00 | -27.75 | 6.03 | -1.61 | True |
+| primary_quant_realdiv | real-div-zero+real-div-ok | insample | real-div-zero | eff_probe | 2.30 | 12.75 | -6.77 | 5.54 | -2.94 | True |
+| secondary_darapti_quant | darapti-noimport+darapti-import | heldout | quant-ok | eff_ld | 24.25 | 3.12 | 6.88 | 0.13 | 0.28 | False |
+| secondary_darapti_quant | darapti-noimport+darapti-import | heldout | quant-ok | eff_probe | 1.82 | 0.14 | 0.26 | 0.07 | 0.15 | False |
+| secondary_darapti_quant | darapti-noimport+darapti-import | heldout | quant-swap | eff_ld | -6.75 | -3.12 | -23.62 | 0.46 | 3.50 | False |
+| secondary_darapti_quant | darapti-noimport+darapti-import | heldout | quant-swap | eff_probe | 0.21 | 1.15 | -2.59 | 5.55 | -12.52 | False |
+| secondary_darapti_quant | darapti-noimport+darapti-import | insample | darapti-import | eff_ld | 41.62 | 147.25 | -111.75 | 3.54 | -2.68 | True |
+| secondary_darapti_quant | darapti-noimport+darapti-import | insample | darapti-import | eff_probe | 3.72 | 14.01 | -9.03 | 3.77 | -2.43 | True |
+| secondary_darapti_quant | darapti-noimport+darapti-import | insample | darapti-noimport | eff_ld | 32.50 | 96.25 | -73.00 | 2.96 | -2.25 | True |
+| secondary_darapti_quant | darapti-noimport+darapti-import | insample | darapti-noimport | eff_probe | 3.18 | 10.99 | -8.25 | 3.46 | -2.60 | True |
+| secondary_darapti_quant | quant-swap+quant-ok | heldout | darapti-import | eff_ld | 4.19 | 48.12 | -41.62 | 11.49 | -9.94 | False |
+| secondary_darapti_quant | quant-swap+quant-ok | heldout | darapti-import | eff_probe | 1.52 | 4.00 | -0.79 | 2.63 | -0.52 | False |
+| secondary_darapti_quant | quant-swap+quant-ok | heldout | darapti-noimport | eff_ld | -5.44 | 0.75 | 0.38 | -0.14 | -0.07 | False |
+| secondary_darapti_quant | quant-swap+quant-ok | heldout | darapti-noimport | eff_probe | 0.87 | 0.58 | 2.34 | 0.67 | 2.69 | False |
+| secondary_darapti_quant | quant-swap+quant-ok | insample | quant-ok | eff_ld | 19.50 | 34.88 | 20.62 | 1.79 | 1.06 | False |
+| secondary_darapti_quant | quant-swap+quant-ok | insample | quant-ok | eff_probe | 2.11 | 3.66 | 1.97 | 1.73 | 0.93 | False |
+| secondary_darapti_quant | quant-swap+quant-ok | insample | quant-swap | eff_ld | 29.19 | 97.25 | -18.62 | 3.33 | -0.64 | True |
+| secondary_darapti_quant | quant-swap+quant-ok | insample | quant-swap | eff_probe | 2.53 | 11.54 | -5.56 | 4.56 | -2.20 | True |

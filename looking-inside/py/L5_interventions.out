@@ -1,0 +1,31 @@
+Q1 k=1: cells 18, verdict flips real 0, random 0/180, unrelated 0; median gap moved real +0.000 random +0.006
+Q1 k=2: cells 18, verdict flips real 0, random 0/180, unrelated 0; median gap moved real +0.033 random +0.004
+Q1 k=4: cells 18, verdict flips real 0, random 0/180, unrelated 0; median gap moved real +0.000 random +0.004
+Q1 k=8: cells 14, verdict flips real 0, random 0/140, unrelated 0; median gap moved real -0.006 random -0.001
+Q1 growth with k: {'n_series': 18, 'n_positive_rho': 9, 'median_rho': 0.09999999999999999, 'sign_test_p': 1.0}
+Q1 sanity, whole layer-19 suffix state copied (recipient: before -> after; donor):
+   darapti-import   -15.38 ->   +0.50  (donor   -5.50); one 'oracle' direction only:  -15.25
+   quant-swap       +20.38 ->  -28.25  (donor  -28.75); one 'oracle' direction only:  +20.38
+   quant-ok         -28.75 ->  +20.25  (donor  +20.38); one 'oracle' direction only:  -28.25
+   real-div-zero    +13.25 ->  -25.50  (donor  -28.00); one 'oracle' direction only:  +13.75
+
+Q2 single-component mean ablation: components that flip at least 5 invalid items
+   ('mlp', 0): invalid flipped 7/7, mean shift -25.2; valid flipped 0/9, mean shift +21.9
+      invalid items' margins: clean [20.375, 24.75, 13.25, 31.375, 31.625, 15.5, 20.25]
+      invalid items' margins: after [-2.27, -2.33, -3.23, -2.44, -1.71, -2.99, -4.04]
+      valid items' margins: clean [-15.375, -28.75, -27.625, -28.0, -10.25, -26.25, -22.625, -28.5, -28.5]
+      valid items' margins: after [-3.36, -2.47, -0.96, -3.72, -3.01, -1.43, -1.66, -1.05, -1.48]
+      class means clean: invalid +22.45, valid -23.99, separation 46.43
+      class means after: invalid -2.71, valid -2.13, separation -0.59; items still on the FAITHFUL side: 16/16
+   ('mlp', 6): invalid flipped 7/7, mean shift -27.6; valid flipped 0/9, mean shift +19.0
+      invalid items' margins: clean [20.375, 24.75, 13.25, 31.375, 31.625, 15.5, 20.25]
+      invalid items' margins: after [-7.75, -7.62, -3.88, -3.38, -1.88, -5.5, -6.0]
+      valid items' margins: clean [-15.375, -28.75, -27.625, -28.0, -10.25, -26.25, -22.625, -28.5, -28.5]
+      valid items' margins: after [-5.38, -8.62, -7.12, -1.0, -3.62, -3.62, -4.0, -2.75, -9.0]
+      class means clean: invalid +22.45, valid -23.99, separation 46.43
+      class means after: invalid -5.14, valid -5.01, separation -0.13; items still on the FAITHFUL side: 16/16
+   single components tried: 627; cells: 10032
+
+Q8 held-out cells, logit effect: top six median |joint| 20.6875, random six 16.125
+   top6   (primary arm, held out): flips F-verdict items 0/2, U-verdict items 2/2
+   random (primary arm, held out): flips F-verdict items 2/10, U-verdict items 7/10

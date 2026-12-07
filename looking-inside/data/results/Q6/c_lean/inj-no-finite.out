@@ -1,0 +1,3 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/fidelity-experiments/results/Q6/c_lean/inj-no-finite.lean:2:0: error: object file '/workspace/russell-lean-check/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Function.olean' of module Mathlib.Data.Fin.Function does not exist
+exit 1

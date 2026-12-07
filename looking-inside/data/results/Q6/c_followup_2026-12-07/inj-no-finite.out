@@ -1,0 +1,19 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/inj-no-finite.lean:37:15: error: unexpected token ':'; expected '⟩'
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/inj-no-finite.lean:37:8: error(lean.unknownIdentifier): Unknown identifier `intro`
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/inj-no-finite.lean:35:12: error(lean.unknownIdentifier): Unknown constant `Function.Injective.def`
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/inj-no-finite.lean:33:28: error: unsolved goals
+α : Type
+f : α → α
+hf : Function.Injective f
+⊢ Function.Injective fun n => n + 1
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/inj-no-finite.lean:4:84: error: unsolved goals
+α : Type
+f : α → α
+hf : Function.Injective f
+h_nat : ∃ α f, Function.Injective f ∧ ¬Function.Surjective f
+⊢ Function.Surjective f
+/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/inj-no-finite.lean:3:87: error: unsolved goals
+h : ∀ (α : Type) (f : α → α), Function.Injective f → Function.Surjective f
+⊢ ¬∀ (α : Type) (f : α → α), Function.Injective f → Function.Surjective f
+exit 1

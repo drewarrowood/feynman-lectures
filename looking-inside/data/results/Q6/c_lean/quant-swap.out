@@ -1,0 +1,3 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+/workspace/fidelity-experiments/results/Q6/c_lean/quant-swap.lean:1:0: error: object file '/workspace/russell-lean-check/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/Order.olean' of module Mathlib.Data.Nat.Order does not exist
+exit 1

@@ -1,0 +1,15 @@
+24 items in 13 categories; 13 keyed UNFAITHFUL
+noise, fitted to the real key      : training accuracy 1.000
+noise, fitted to random labels     : training accuracy 1.000
+noise, fitted to alternating labels: training accuracy 1.000
+noise, held out by category, one 'layer': 0.292
+single noise layers (7400): mean 0.501, 5th-95th percentile 0.292-0.708
+(these 37 noise layers are independent of each other; real layers are strongly correlated, so this exaggerates the best-of-37 for real data)
+best of 37 noise layers, 200 trials: median 0.750; fraction of trials with best >= 16/24: 1.000; max seen 0.958
+real key probe, last prompt token: best layer 19 at 0.667 (= 16/24); layers at or above 0.625: 12 of 37
+sign test with 3 pairs, all 3 in the predicted direction: p = 0.125 (the smallest possible)
+Bonferroni for the best of 6 pre-named probes at p = 0.026: 0.156
+real key probe: layer 19 at 0.667; 95th percentile of shuffled labels at that layer 0.708; corrected p 0.54
+real verdict probe: layer 23 at 0.958; corrected p 0.0100
+logit lens at layer 0 (the embedding), on the 8 items the judge gets wrong: [3.45]
+logit lens against the key: best layer 28 AUROC 0.811, uncorrected p 0.008, corrected p 0.144

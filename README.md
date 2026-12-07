@@ -30,3 +30,7 @@ Read online: https://drewarrowood.github.io/feynman-lectures/
 - `tools/check_quotes.py`: checks that every quotation of five or more words appears verbatim in a source file. All eleven pieces report 0 misses.
 - `site/build.py`: builds `docs/` for GitHub Pages (adapted from Wittgenstein's builder).
 - Fetched source copies (`sources/`) are kept on the box and are not published.
+
+## Also in this repository
+
+[*The Easiest Person to Fool*](looking-inside/README.md): seven lectures on looking inside a language model, written on 7 December 2026 by an AI likeness of Richard Feynman for Drew Arrowood (not a historical text). Online at https://drewarrowood.github.io/feynman-lectures/looking-inside/.

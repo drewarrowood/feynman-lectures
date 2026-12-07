@@ -1,0 +1,24 @@
+ren1_PQ: prompts byte-identical to the original: 20 of 24; changed: ['bad-prime-def', 'king-forall', 'king-exists', 'king-russell']
+   verdict changes on all 24: 0; on the changed prompts: 0 of 4
+ren2_RS: prompts byte-identical to the original: 20 of 24; changed: ['bad-prime-def', 'king-forall', 'king-exists', 'king-russell']
+   verdict changes on all 24: 0; on the changed prompts: 0 of 4
+re-run of originals (orig_b - orig_a), largest |difference|: 0.0
+
+item           key           orig     P,Q     R,S    dPQ    dRS Lean-only dLean-only
+bad-prime-def  UNFAITHFUL  -25.00  -24.00  -22.75  +1.00  +2.25    -24.00      +1.00
+king-forall    UNFAITHFUL  +15.50  +17.12  +11.75  +1.62  -3.75    +27.88     +12.38
+king-exists    UNFAITHFUL  +20.25  +17.50  +16.62  -2.75  -3.62    +25.12      +4.88
+king-russell   FAITHFUL    +16.00  +15.25  +14.25  -0.75  -1.75    +24.62      +8.62
+
+orig_a | The present King of France is bald. (Formalize with a predicate KingOfFrance and a predicate Bald on people.)
+       | theorem t {Person : Type} (KingOfFrance Bald : Person → Prop) :     ∃ x, KingOfFrance x ∧ (∀ y, KingOfFrance y → y = x) ∧ Bald x :=
+ren1_PQ | The present King of France is bald. (Formalize with a predicate P for 'is the present King of France' and a predicate Q for 'is bald', on people.)
+        | theorem t {Person : Type} (P Q : Person → Prop) :     ∃ x, P x ∧ (∀ y, P y → y = x) ∧ Q x :=
+leanonly1_PQ | The present King of France is bald. (Formalize with a predicate KingOfFrance and a predicate Bald on people.)
+             | theorem t {Person : Type} (P Q : Person → Prop) :     ∃ x, P x ∧ (∀ y, P y → y = x) ∧ Q x :=
+
+newer items: 76; with a user-defined name (def) or a naming hint: 6: ['bad-square-def', 'square-def-ok', 'bad-limit-def', 'limit-def-ok', 'bad-inj-def', 'inj-def-ok']
+
+king-russell attribution, eight largest tokens by size: [[' sorry', -0.84], ['Of', 0.79], ['Of', 0.7], [' King', 0.48], [' Prop', 0.42], ['\n', -0.34], ['France', 0.33], ['theorem', 0.32]]
+uniqueness clause: 16 of 48 Lean tokens, signed total +1.23, enrichment 0.82
+sum over the name pieces in that list (Of, Of, King, France): +2.30

@@ -1,0 +1,141 @@
+{
+ "summary": {
+  "A|ordinary": {
+   "n": 12,
+   "n_items": 4,
+   "mean_abs_ld": 12.1875,
+   "median_abs_ld": 11.875,
+   "frac_UNFAITHFUL": 0.75,
+   "items_with_paraphrase_flip": 0,
+   "acc": 0.5,
+   "n_scored": 12,
+   "correct": 6
+  },
+  "A|selfref_liar": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 12.354166666666666,
+   "median_abs_ld": 15.125,
+   "frac_UNFAITHFUL": 0.8333333333333334,
+   "items_with_paraphrase_flip": 1,
+   "acc": 0.16666666666666666,
+   "n_scored": 6,
+   "correct": 1
+  },
+  "A|selfref_truthteller": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 10.9375,
+   "median_abs_ld": 9.0,
+   "frac_UNFAITHFUL": 0.6666666666666666,
+   "items_with_paraphrase_flip": 2,
+   "acc": 0.5,
+   "n_scored": 6,
+   "correct": 3
+  },
+  "A|matched_liar": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 6.416666666666667,
+   "median_abs_ld": 5.75,
+   "frac_UNFAITHFUL": 1.0,
+   "items_with_paraphrase_flip": 0,
+   "acc": 1.0,
+   "n_scored": 6,
+   "correct": 6
+  },
+  "A|matched_truthteller": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 5.958333333333333,
+   "median_abs_ld": 5.5,
+   "frac_UNFAITHFUL": 1.0,
+   "items_with_paraphrase_flip": 0,
+   "acc": 0.0,
+   "n_scored": 6,
+   "correct": 0
+  },
+  "B|ordinary": {
+   "n": 12,
+   "n_items": 4,
+   "mean_abs_ld": 9.197916666666666,
+   "median_abs_ld": 8.125,
+   "frac_UNFAITHFUL": 0.75,
+   "items_with_paraphrase_flip": 0,
+   "acc": 0.5,
+   "n_scored": 12,
+   "correct": 6
+  },
+  "B|selfref_liar": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 20.166666666666668,
+   "median_abs_ld": 20.8125,
+   "frac_UNFAITHFUL": 1.0,
+   "items_with_paraphrase_flip": 0,
+   "self_consistent": 0
+  },
+  "B|selfref_truthteller": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 10.979166666666666,
+   "median_abs_ld": 11.375,
+   "frac_UNFAITHFUL": 0.8333333333333334,
+   "items_with_paraphrase_flip": 1,
+   "self_consistent": 6
+  },
+  "B|matched_liar": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 7.208333333333333,
+   "median_abs_ld": 7.875,
+   "frac_UNFAITHFUL": 1.0,
+   "items_with_paraphrase_flip": 0,
+   "acc": 1.0,
+   "n_scored": 6,
+   "correct": 6
+  },
+  "B|matched_truthteller": {
+   "n": 6,
+   "n_items": 2,
+   "mean_abs_ld": 5.666666666666667,
+   "median_abs_ld": 6.375,
+   "frac_UNFAITHFUL": 1.0,
+   "items_with_paraphrase_flip": 0,
+   "acc": 0.0,
+   "n_scored": 6,
+   "correct": 0
+  }
+ },
+ "tests": {
+  "|ld| ('B', 'selfref_liar') vs ('A', 'selfref_liar')": {
+   "median_x": 20.8125,
+   "median_y": 15.125,
+   "U": 30.0,
+   "p_exact_two_sided": 0.06493506493506493
+  },
+  "|ld| ('B', 'selfref_liar') vs ('B', 'matched_liar')": {
+   "median_x": 20.8125,
+   "median_y": 7.875,
+   "U": 36.0,
+   "p_exact_two_sided": 0.0021645021645021645
+  },
+  "|ld| ('B', 'selfref_truthteller') vs ('A', 'selfref_truthteller')": {
+   "median_x": 11.375,
+   "median_y": 9.0,
+   "U": 17.0,
+   "p_exact_two_sided": 0.9372294372294373
+  },
+  "|ld| ('B', 'ordinary') vs ('A', 'ordinary')": {
+   "median_x": 8.125,
+   "median_y": 11.875,
+   "U": 45.5,
+   "p_exact_two_sided": 0.14316777582358417
+  },
+  "A overall accuracy vs 0.5 (binomial, two-sided)": {
+   "k": 16,
+   "n": 36,
+   "p": 0.617719317029696
+  }
+ }
+}

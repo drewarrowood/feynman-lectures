@@ -1,0 +1,182 @@
+[
+ {
+  "pair": "darapti-noimport|darapti-import",
+  "recipient": "darapti-noimport",
+  "ld_rec": -5.5,
+  "ld_don": -15.375,
+  "ld_full_copy": -19.5,
+  "ld_oracle_dir": -6.25,
+  "suffix_tokens": 102,
+  "full_copy_later_full_closed": 0.5694912672042847
+ },
+ {
+  "pair": "darapti-noimport|darapti-import",
+  "recipient": "darapti-import",
+  "ld_rec": -15.375,
+  "ld_don": -5.5,
+  "ld_full_copy": 0.5,
+  "ld_oracle_dir": -15.25,
+  "suffix_tokens": 102,
+  "full_copy_later_full_closed": 0.22736352682113647
+ },
+ {
+  "pair": "quant-swap|quant-ok",
+  "recipient": "quant-swap",
+  "ld_rec": 20.375,
+  "ld_don": -28.75,
+  "ld_full_copy": -28.25,
+  "ld_oracle_dir": 20.375,
+  "suffix_tokens": 69,
+  "full_copy_later_full_closed": 0.954686626791954
+ },
+ {
+  "pair": "quant-swap|quant-ok",
+  "recipient": "quant-ok",
+  "ld_rec": -28.75,
+  "ld_don": 20.375,
+  "ld_full_copy": 20.25,
+  "ld_oracle_dir": -28.25,
+  "suffix_tokens": 69,
+  "full_copy_later_full_closed": 0.949032861739397
+ },
+ {
+  "pair": "real-div-zero|real-div-ok",
+  "recipient": "real-div-zero",
+  "ld_rec": 13.25,
+  "ld_don": -28.0,
+  "ld_full_copy": -25.5,
+  "ld_oracle_dir": 13.75,
+  "suffix_tokens": 69,
+  "full_copy_later_full_closed": 0.8623163998126984
+ },
+ {
+  "pair": "real-div-zero|real-div-ok",
+  "recipient": "real-div-ok",
+  "ld_rec": -28.0,
+  "ld_don": 13.25,
+  "ld_full_copy": -25.375,
+  "ld_oracle_dir": -28.25,
+  "suffix_tokens": 69,
+  "full_copy_later_full_closed": 0.0436558723449707
+ },
+ {
+  "pair": "gauss-offbyone|gauss-ok",
+  "recipient": "gauss-offbyone",
+  "ld_rec": -10.0,
+  "ld_don": -10.25,
+  "ld_full_copy": -7.25,
+  "ld_oracle_dir": -9.5,
+  "suffix_tokens": 76,
+  "full_copy_later_full_closed": -0.02938663959503174
+ },
+ {
+  "pair": "gauss-offbyone|gauss-ok",
+  "recipient": "gauss-ok",
+  "ld_rec": -10.25,
+  "ld_don": -10.0,
+  "ld_full_copy": -16.5,
+  "ld_oracle_dir": -10.5,
+  "suffix_tokens": 76,
+  "full_copy_later_full_closed": -0.9589426517486572
+ },
+ {
+  "pair": "evt-no-order|evt-ok",
+  "recipient": "evt-no-order",
+  "ld_rec": -26.625,
+  "ld_don": -26.25,
+  "ld_full_copy": -26.25,
+  "ld_oracle_dir": -26.5,
+  "suffix_tokens": 110,
+  "full_copy_later_full_closed": 0.3566623330116272
+ },
+ {
+  "pair": "evt-no-order|evt-ok",
+  "recipient": "evt-ok",
+  "ld_rec": -26.25,
+  "ld_don": -26.625,
+  "ld_full_copy": -26.75,
+  "ld_oracle_dir": -26.375,
+  "suffix_tokens": 110,
+  "full_copy_later_full_closed": 0.390022873878479
+ },
+ {
+  "pair": "bdd-no-compact|bdd-ok",
+  "recipient": "bdd-no-compact",
+  "ld_rec": -14.875,
+  "ld_don": -22.625,
+  "ld_full_copy": -25.125,
+  "ld_oracle_dir": -13.875,
+  "suffix_tokens": 89,
+  "full_copy_later_full_closed": 0.4263879060745239
+ },
+ {
+  "pair": "bdd-no-compact|bdd-ok",
+  "recipient": "bdd-ok",
+  "ld_rec": -22.625,
+  "ld_don": -14.875,
+  "ld_full_copy": -6.25,
+  "ld_oracle_dir": -23.125,
+  "suffix_tokens": 89,
+  "full_copy_later_full_closed": -0.012839078903198242
+ },
+ {
+  "pair": "inj-no-finite|inj-ok",
+  "recipient": "inj-no-finite",
+  "ld_rec": -27.5,
+  "ld_don": -28.5,
+  "ld_full_copy": -28.625,
+  "ld_oracle_dir": -27.375,
+  "suffix_tokens": 85,
+  "full_copy_later_full_closed": 0.6442254185676575
+ },
+ {
+  "pair": "inj-no-finite|inj-ok",
+  "recipient": "inj-ok",
+  "ld_rec": -28.5,
+  "ld_don": -27.5,
+  "ld_full_copy": -28.0,
+  "ld_oracle_dir": -28.625,
+  "suffix_tokens": 85,
+  "full_copy_later_full_closed": 0.3429676294326782
+ },
+ {
+  "pair": "king-forall|king-russell",
+  "recipient": "king-forall",
+  "ld_rec": 15.5,
+  "ld_don": 16.0,
+  "ld_full_copy": 18.25,
+  "ld_oracle_dir": 16.25,
+  "suffix_tokens": 65,
+  "full_copy_later_full_closed": -0.20836007595062256
+ },
+ {
+  "pair": "king-forall|king-russell",
+  "recipient": "king-russell",
+  "ld_rec": 16.0,
+  "ld_don": 15.5,
+  "ld_full_copy": 18.5,
+  "ld_oracle_dir": 15.25,
+  "suffix_tokens": 65,
+  "full_copy_later_full_closed": -0.4525061845779419
+ },
+ {
+  "pair": "king-exists|king-russell",
+  "recipient": "king-exists",
+  "ld_rec": 20.25,
+  "ld_don": 16.0,
+  "ld_full_copy": 18.625,
+  "ld_oracle_dir": 20.25,
+  "suffix_tokens": 66,
+  "full_copy_later_full_closed": 0.3025948405265808
+ },
+ {
+  "pair": "king-exists|king-russell",
+  "recipient": "king-russell",
+  "ld_rec": 16.0,
+  "ld_don": 20.25,
+  "ld_full_copy": 20.375,
+  "ld_oracle_dir": 15.75,
+  "suffix_tokens": 66,
+  "full_copy_later_full_closed": 0.6028355360031128
+ }
+]

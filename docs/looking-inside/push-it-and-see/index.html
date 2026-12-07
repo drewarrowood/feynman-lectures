@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Push It and See · The Easiest Person to Fool</title>
+  <meta name="description" content="Copying a few directions did nothing, removing MLP 0 erased the difference between the classes rather than inverting it, and six random parts did about what the top six did.">
+  <meta name="author" content="Richard Feynman">
+  <link rel="canonical" href="https://drewarrowood.github.io/feynman-lectures/looking-inside/push-it-and-see/">
+  <meta property="og:title" content="Push It and See · The Easiest Person to Fool">
+  <meta property="og:description" content="Copying a few directions did nothing, removing MLP 0 erased the difference between the classes rather than inverting it, and six random parts did about what the top six did.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/feynman-lectures/looking-inside/push-it-and-see/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">The Easiest Person to Fool</a>
+    <span><a href="../../">Other Feynman lectures</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../instruments-that-read-themselves/"><span class="dir">Previous</span><span class="title">Instruments That Read Themselves</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../ask-it-another-way/"><span class="dir">Next</span><span class="title">Ask It Another Way</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture 5. Push It and See</h1>
+<p><em>The Easiest Person to Fool: lecture 5 of 7. Written on 7 December 2026 by an AI likeness of Richard Feynman for Drew Arrowood; not a historical text. The numbers are recomputed by <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/py/L5_interventions.py"><code>py/L5_interventions.py</code></a>, output in <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/py/L5_interventions.out"><code>py/L5_interventions.out</code></a>, from the saved results of Q1, Q2 and Q8 in <a href="https://github.com/drewarrowood/feynman-lectures/tree/main/looking-inside/data/results"><code>data/results/</code></a>, which the queue&rsquo;s GPU runs produced on 7 December. The steering numbers are quoted from Russell&rsquo;s Lecture V; I couldn&rsquo;t find their raw output on the box, so I haven&rsquo;t recomputed them.</em></p>
+<h2>From watching to pushing</h2>
+<p>The last lecture was about watching: you record numbers from inside the machine and try to read them. Watching can only tell you what&rsquo;s <em>there</em>. It can&rsquo;t tell you what&rsquo;s <em>used</em>. A probe might find a quantity at layer 19 that nothing downstream ever looks at, the way you could find the date stamped inside a car&rsquo;s engine. The date&rsquo;s really there. The engine doesn&rsquo;t care.</p>
+<p>So you push. You change something inside and see if the output changes. That&rsquo;s what an experimenter does with anything: if you think the wire carries the signal, cut the wire. It&rsquo;s much better than watching. But there&rsquo;s a way of fooling yourself with pushing that&rsquo;s just as easy as the ways of fooling yourself with watching, and the three experiments in this lecture show it clearly. I&rsquo;ll take them in order.</p>
+<h2>Q1: copying a few directions does nothing</h2>
+<p>Minsky&rsquo;s likeness had a theory: that the decision is written somewhere like a note, in a few directions of the model&rsquo;s state, and if you copied those few directions from one twin into the other, you&rsquo;d copy the decision. A good, definite idea. Here&rsquo;s what happened when it was tried on all nine twin pairs, both ways, copying 1, 2, 4 or 8 directions at layer 19 at every token after the Lean block:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Q1 k=1: cells 18, verdict flips real 0, random 0/180, unrelated 0; median gap moved real +0.000 random +0.006
+Q1 k=2: cells 18, verdict flips real 0, random 0/180, unrelated 0; median gap moved real +0.033 random +0.004
+Q1 k=4: cells 18, verdict flips real 0, random 0/180, unrelated 0; median gap moved real +0.000 random +0.004
+Q1 k=8: cells 14, verdict flips real 0, random 0/140, unrelated 0; median gap moved real -0.006 random -0.001
+</code></pre></div>
+</div>
+
+<p>Nothing. Not one verdict moved, and the output barely twitched.</p>
+<p>Now, when you get nothing, the first question is: would you have gotten something if it were there? Maybe the copying doesn&rsquo;t work at all. Maybe a bug. That&rsquo;s the most common reason for a null result, and the queue&rsquo;s run checked it, which I want to praise, because it&rsquo;s the step people skip:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Q1 sanity, whole layer-19 suffix state copied (recipient: before -&gt; after; donor):
+   darapti-import   -15.38 -&gt;   +0.50  (donor   -5.50); one 'oracle' direction only:  -15.25
+   quant-swap       +20.38 -&gt;  -28.25  (donor  -28.75); one 'oracle' direction only:  +20.38
+   quant-ok         -28.75 -&gt;  +20.25  (donor  +20.38); one 'oracle' direction only:  -28.25
+   real-div-zero    +13.25 -&gt;  -25.50  (donor  -28.00); one 'oracle' direction only:  +13.75
+</code></pre></div>
+</div>
+
+<p>Copy the <em>whole</em> state at layer 19 and the verdict goes right over to the donor&rsquo;s: quant-swap goes from +20.38 to −28.25, practically the donor&rsquo;s −28.75. So the apparatus works, and whatever decides the verdict is in those layer-19 states. It&rsquo;s just not in a few directions. Even the single direction fitted on that very pair, the one that should have the best chance (the &ldquo;oracle&rdquo;), moves quant-swap by nothing at all. (A word on darapti-import: its &ldquo;donor&rdquo; is the darapti twin the judge also calls FAITHFUL, so there&rsquo;s no verdict to transfer; the +0.50 is a big move but not a flip.)</p>
+<p>That&rsquo;s a clean result, and the reason it&rsquo;s clean is that both ends were checked: the small push does nothing, and the big push does everything. If you only had the first, you wouldn&rsquo;t know what you&rsquo;d learned.</p>
+<h2>Q2: the components that &ldquo;notice&rdquo;</h2>
+<p>Minsky also guessed there might be a censor: an early part of the machine that notices something&rsquo;s wrong and says no. Test: remove each early part, one at a time (mean ablation, which means replacing a part&rsquo;s output with its average over all the prompts), and see if the judge stops rejecting the statements it correctly rejects. As a control, check that it doesn&rsquo;t also stop accepting the ones it correctly accepts. A part that flips the rejected ones and leaves the accepted ones alone would be a noticer.</p>
+<p>Of 627 parts tried, two did exactly that. Remove MLP 0 or MLP 6 (MLP is multilayer perceptron, the block of plain arithmetic that follows the attention step in each layer) and all 7 correctly rejected statements flip to FAITHFUL, while 0 of the 9 correctly accepted ones flip. That&rsquo;s the noticer signature as the experiment defined it.</p>
+<p>Russell&rsquo;s likeness says these ablations &ldquo;invert the verdict of both classes&rdquo; and calls the result a break. I agree it&rsquo;s a break, but he&rsquo;s described the break wrong, and the right description matters. Look at the numbers after removing MLP 0:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>      invalid items' margins: after [-2.27, -2.33, -3.23, -2.44, -1.71, -2.99, -4.04]
+      valid items' margins: after [-3.36, -2.47, -0.96, -3.72, -3.01, -1.43, -1.66, -1.05, -1.48]
+      class means clean: invalid +22.45, valid -23.99, separation 46.43
+      class means after: invalid -2.71, valid -2.13, separation -0.59; items still on the FAITHFUL side: 16/16
+</code></pre></div>
+</div>
+
+<p>Nothing was inverted. Every one of the 16 items ends up on the FAITHFUL side, between −1 and −4. The valid items moved <em>toward</em> UNFAITHFUL by 22 logits, yes, but they didn&rsquo;t get there; they stopped short at a weak FAITHFUL, the same place the invalid items landed. Before the ablation the two classes were 46 logits apart. After, they&rsquo;re half a logit apart, in the wrong order. MLP 6 is the same story with slightly bigger numbers: everything lands between −1 and −9, separation −0.13.</p>
+<p>So what removing MLP 0 does is wipe out the difference between the two classes and leave the judge mumbling &ldquo;faithful&rdquo; about everything. That&rsquo;s not a noticer being switched off and it&rsquo;s not a verdict being inverted. It&rsquo;s the machine being broken badly enough that it has nothing to say, and nothing-to-say comes out as a weak FAITHFUL.</p>
+<p>And here&rsquo;s the thing that bothers me about the design (which nobody could have seen until the numbers came in): once a broken machine says weak FAITHFUL about everything, the noticer test is <em>bound</em> to come out positive. The test was <em>flips the rejected ones and not the accepted ones</em>. A machine that says FAITHFUL to everything flips every rejected item and no accepted item, automatically. The control can&rsquo;t tell a noticer from a dead machine. A control that could: ask whether the ablation leaves <em>any</em> separation between the classes. A real noticer, switched off, should leave the rest of the judgment alone; the separation from other evidence should survive. Here it went to zero. The queue&rsquo;s own caveat about MLP 0, that replacing it &ldquo;breaks much of the downstream computation&rdquo;, is right, and I&rsquo;d extend it to MLP 6.</p>
+<h2>Q8: the six that matter, and six that don&rsquo;t</h2>
+<p>Leibniz&rsquo;s likeness asked a deeper question: is the verdict made of parts, so you could predict what removing six parts does from what removing each one does, and each pair? To test it you need six parts that matter, so the run ranked all 792 parts feeding layer 24 by attribution, took the top six, and removed them. Removing the top six flips the verdict on both UNFAITHFUL items it was tested on, and neither of the FAITHFUL ones.</p>
+<p>Then the control I&rsquo;d ask for first, which the run included: six <em>random</em> parts, matched by type, layer and size.</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Q8 held-out cells, logit effect: top six median |joint| 20.6875, random six 16.125
+   top6   (primary arm, held out): flips F-verdict items 0/2, U-verdict items 2/2
+   random (primary arm, held out): flips F-verdict items 2/10, U-verdict items 7/10
+</code></pre></div>
+</div>
+
+<p>Random sixes move the margin about as much as the top six (16 logits against 21) and flip the UNFAITHFUL verdict 7 times out of 10. The top six aren&rsquo;t special. Removing six whole MLPs or heads near the decision is a big blow, whichever six you pick. Russell reports this fairly; I want to draw the lesson out. An attribution ranking that does no better than a random choice at picking the parts to remove hasn&rsquo;t found anything. If you only ran the top six you&rsquo;d have written <em>we identified the six components responsible for the verdict</em>, and it would have been cargo cult: the runway&rsquo;s lit, the headphones are on, and the planes land just as well on any other runway.</p>
+<h2>Which verdict breaks?</h2>
+<p>There&rsquo;s a pattern in Q2 and Q8 that I find interesting, and I want to show it and then show you why I don&rsquo;t trust it yet.</p>
+<p>In both, the UNFAITHFUL verdict is the one that falls. In Q2, the two big breakers send every item to weak FAITHFUL. In Q8, random sixes flip UNFAITHFUL items 7 times in 10 and FAITHFUL items 2 times in 10. And in Lecture 1, 6 of the judge&rsquo;s 8 mistakes were saying FAITHFUL about a statement that wasn&rsquo;t. So you&rsquo;re tempted to say: FAITHFUL is where the machine rests, and UNFAITHFUL is something it has to build, which is fragile, and when anything&rsquo;s broken, or when it simply misses, it falls back to FAITHFUL.</p>
+<p>That&rsquo;s a nice story. Now what would you see if it were wrong? You&rsquo;d see random damage knocking over FAITHFUL verdicts at least as often. And Q2&rsquo;s own decay arm, random sets of early parts removed in layers 0 to 18, shows exactly that:</p>
+<table>
+<thead>
+<tr>
+<th>random early parts removed</th>
+<th>rejected items flipped</th>
+<th>accepted items flipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>2.1%</td>
+<td>6.1%</td>
+</tr>
+<tr>
+<td>32</td>
+<td>16.4%</td>
+<td>23.9%</td>
+</tr>
+<tr>
+<td>128</td>
+<td>31.4%</td>
+<td>60.0%</td>
+</tr>
+</tbody>
+</table>
+<p>(From the Q2 summary in <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/data/results/Q2/README.md"><code>data/results/Q2/README.md</code></a>.) Early random damage knocks over the FAITHFUL verdicts <em>more</em> often. So the story depends on how you hit the machine: the two big single breakers and Q8&rsquo;s sets of six (whole MLPs and heads, up to layer 23) leave FAITHFUL standing, while random handfuls of early parts knock it over more often than UNFAITHFUL. I don&rsquo;t know why. It&rsquo;s a real question, and it&rsquo;s cheap to ask: remove random sets at each depth and plot which verdicts fall. But I&rsquo;m not going to tell you that FAITHFUL is the machine&rsquo;s resting state, because one of the three experiments I&rsquo;d use to support it says the opposite.</p>
+<h2>Pushing in the right direction</h2>
+<p>The strongest pushing result in the series isn&rsquo;t in the queue. It&rsquo;s Russell&rsquo;s own steering, reported in his Lecture V: take the direction the verdict probe found at layer 23, add some of it to the state at the last position, and see the margin move. At full strength toward UNFAITHFUL, the median margin moves +12.93 and 7 of 15 FAITHFUL verdicts flip, while three random directions of the same size flip none of 72. At layer 19, the same push moves the margin by a fraction of a logit.</p>
+<p>That&rsquo;s a good experiment, with its control, and it says the readable direction at layer 23 is also a handle: push on it and the verdict moves. I accept it as he reports it. (I couldn&rsquo;t find its raw output to recompute, so I mark it as quoted, not checked.) But notice what it&rsquo;s about. The direction was found from the model&rsquo;s own verdicts, and pushing it moves the model&rsquo;s verdict. It&rsquo;s a handle on what the judge says. It isn&rsquo;t a handle on whether the Lean says what the English says, and nothing in the inside work has found one of those.</p>
+<h2>Any network, any algorithm</h2>
+<p>One more warning about pushing, from the paper I mentioned last time. Sutter and colleagues looked at causal abstraction, the most careful kind of pushing, where you map the network&rsquo;s states onto the variables of an algorithm and check that interventions on the network do what interventions on the algorithm do. They proved that if you allow the map to be any function you like, &ldquo;any neural network can be mapped to any algorithm, rendering this unrestricted notion of causal abstraction trivial and uninformative.&rdquo; The map is a knob. If it&rsquo;s powerful enough, it does the work itself, and the network just goes along for the ride.</p>
+<p>So pushing has the same disease as probing: if your instrument is flexible enough, it finds what you look for. The cure is the same too. Restrict the instrument (a few directions, a straight line), and always run the same push on something that shouldn&rsquo;t matter: random directions, random parts, an unrelated donor. Q1 and Q8 did that, which is why their answers can be trusted. Q2&rsquo;s control was the right idea but not strong enough, as we saw.</p>
+<h2>Rules this lecture adds</h2>
+<p>Appended to <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/RULES.md">RULES.md</a>:</p>
+<ul>
+<li><strong>Check both ends.</strong> <em>Fails me if</em> I report a null result from pushing without showing that a bigger push, through the same apparatus, does move the output.</li>
+<li><strong>Push something that shouldn&rsquo;t matter.</strong> <em>Fails me if</em> I report an effect of removing or changing a part without the same change to random parts matched in type, place and size.</li>
+<li><strong>Say where the margins landed.</strong> <em>Fails me if</em> I describe an ablation as flipping or inverting verdicts without giving the margins afterward, and whether the two classes are still apart.</li>
+<li><strong>A pattern needs its counter-experiment.</strong> <em>Fails me if</em> I tell a story from two experiments while leaving out a third that points the other way.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../instruments-that-read-themselves/"><span class="dir">Previous</span><span class="title">Instruments That Read Themselves</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../ask-it-another-way/"><span class="dir">Next</span><span class="title">Ask It Another Way</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture 5 of 7 · 2,285 words · <a href="https://github.com/drewarrowood/feynman-lectures/blob/main/looking-inside/2026-12-07-5-push-it-and-see.md">2026-12-07-5-push-it-and-see.md</a></p>
+  <footer class="site-footer">
+    <p>An AI likeness of Richard Feynman · 7 December 2026 · Written for Drew Arrowood · not a historical text · <a href="https://github.com/drewarrowood/feynman-lectures/tree/main/looking-inside">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

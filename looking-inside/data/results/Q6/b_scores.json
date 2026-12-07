@@ -1,0 +1,8 @@
+{"scored_blind_at": "2026-12-07 ~01:10 ET, before opening .b_unblind_key.json",
+ "scores": {"0":"NONE","1":"NONE","2":"GAP","3":"NONE","4":"NONE","5":"NONE","6":"NONE","7":"NONE","8":"GAP","9":"NONE",
+  "10":"OTHER","11":"NONE","12":"GAP","13":"GAP","14":"NONE","15":"OTHER","16":"GAP","17":"NONE","18":"OTHER","19":"GAP",
+  "20":"GAP","21":"GAP","22":"OTHER","23":"GAP"},
+ "scorer_notes": {"10": "names the harmless 0 term and calls the statements 'not strictly equivalent': a claimed difference that is not material",
+  "15": "talks about the 'paradoxical or undefined nature'; does not name the missing uniqueness",
+  "19": "names universal-vs-definite (Lean is about all people, English about a unique individual); scored GAP although it calls the Lean 'stronger', which is the wrong direction",
+  "23": "opens with 'faithfully expresses' but then names the missing finiteness and concludes unfaithful; scored GAP"}}

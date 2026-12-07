@@ -1,0 +1,26 @@
+|bf16 (sdpa) - fp32|  over 24 items: median 0.25, max 2.96 (gauss-offbyone)
+|bf16 (eager) - fp32| over 24 items: median 0.45, max 4.11 (gauss-ok)
+gauss-offbyone: GPU bf16 -10.00, fp32 -12.96, bf16 eager -13.75 (CPU bf16 was -25.50, README)
+
+Q3 renaming shifts against the numeric floor of 2.96 logits:
+  bad-prime-def  renamed: +1.00 +2.25 (inside: True); Lean-only:  +1.00 (inside: True); this item's own bf16-fp32 gap 0.10
+  king-forall    renamed: +1.62 -3.75 (inside: False); Lean-only: +12.38 (inside: False); this item's own bf16-fp32 gap 0.47
+  king-exists    renamed: -2.75 -3.62 (inside: False); Lean-only:  +4.88 (inside: False); this item's own bf16-fp32 gap 0.20
+  king-russell   renamed: -0.75 -1.75 (inside: True); Lean-only:  +8.62 (inside: False); this item's own bf16-fp32 gap 0.18
+re-run of originals: every difference is {0.0}
+
+one dot product of length 2,560: float64 -18.2139
+  bfloat16, adding left to right -17.7500; right to left -19.3750
+  bfloat16, 200 random orders: min -24.1250, max -13.8750, distinct values 55
+  float32 left to right -18.2139
+  bfloat16 step between neighbouring numbers near 18: 0.1250
+  float32 adding in 200 different blocked orders: 15 distinct float32 results, spread 2.67e-05; rounded to bfloat16: [-18.25]
+  float32 -18.1874981 -> bfloat16 -18.1250
+  float32 -18.1875000 -> bfloat16 -18.2500
+  float32 -18.1875019 -> bfloat16 -18.2500
+
+Q3 control (b): P,Q against R,S, both meaningless letters:
+  bad-prime-def  |P,Q - R,S| = 1.25
+  king-forall    |P,Q - R,S| = 5.38
+  king-exists    |P,Q - R,S| = 0.88
+  king-russell   |P,Q - R,S| = 1.00

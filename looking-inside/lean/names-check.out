@@ -1,0 +1,4 @@
+warning: mathlib: repository '/workspace/russell-lean-check/.lake/packages/mathlib' has local changes
+alpha-equivalent: letters true, swapped true
+'BadPrime.t' depends on axioms: [propext]
+'BadInj.t_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]

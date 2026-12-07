@@ -1,0 +1,24 @@
+items: 24; judge right: 16; wrong: 8
+keys: UNFAITHFUL 13, FAITHFUL 11; 'always say UNFAITHFUL' scores 13/24
+one-sided binomial P(>= 16 of 24 | coin) = 0.076
+fraction right 0.667; FLP I-6 rule of thumb 1/(2*sqrt(N)) = 0.102
+distance of the coin (0.5) from 0.667, in those units: 1.63
+key FAITHFUL   said FAITHFUL  : 9
+key FAITHFUL   said UNFAITHFUL: 2
+key UNFAITHFUL said FAITHFUL  : 6
+key UNFAITHFUL said UNFAITHFUL: 7
+judge says UNFAITHFUL on 9 of 24
+median |margin| (logits) right: 25.50   wrong: 16.81
+wrong items, margin = logit(UN) - logit(FA):
+  inj-no-finite      key UNFAITHFUL said FAITHFUL   margin  -27.50
+  evt-no-order       key UNFAITHFUL said FAITHFUL   margin  -26.62
+  bad-prime-def      key UNFAITHFUL said FAITHFUL   margin  -25.00
+  quant-exists-min   key FAITHFUL   said UNFAITHFUL margin  +17.62
+  king-russell       key FAITHFUL   said UNFAITHFUL margin  +16.00
+  bdd-no-compact     key UNFAITHFUL said FAITHFUL   margin  -14.88
+  gauss-offbyone     key UNFAITHFUL said FAITHFUL   margin  -10.00
+  darapti-noimport   key UNFAITHFUL said FAITHFUL   margin   -5.50
+smallest |margin| among all 24: 5.5
+margin  1 logits -> odds 3 to 1 between the two verdict words
+margin  3 logits -> odds 20 to 1 between the two verdict words
+margin 16 logits -> odds 8,886,111 to 1 between the two verdict words

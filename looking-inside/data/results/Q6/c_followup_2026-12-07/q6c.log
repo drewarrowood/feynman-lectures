@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 212/398 [00:00<00:00, 2091.25it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2384.11it/s]
+gauss-offbyone chars 2077 sec 34.83 truncated_open False
+bdd-no-compact chars 4444 sec 62.74 truncated_open False
+inj-no-finite chars 4010 sec 50.71 truncated_open False
+darapti-noimport chars 803 sec 16.19 truncated_open False
+exit:0

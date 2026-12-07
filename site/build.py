@@ -468,6 +468,7 @@ def build_index(lectures) -> str:
     <ol class="lectures">
       {''.join(items)}
     </ol>
+    <p class="intro">Also by the same likeness: <a href="looking-inside/"><em>The Easiest Person to Fool</em></a>, seven lectures on looking inside a language model (7 December 2026).</p>
   </main>
   {site_footer()}
 """
@@ -565,6 +566,10 @@ def main() -> None:
         (d / "index.html").write_text(build_lecture(lectures, i), encoding="utf-8")
         print(f"wrote {lec['slug']} ({lec['words']} words, title={lec['title']})")
     print(f"built {len(lectures)} pieces into {DOCS}")
+    # The separate seven-lecture series of 7 December 2026 lives in docs/looking-inside/; rebuild it too,
+    # since the rmtree above removed it.
+    import build_looking_inside
+    build_looking_inside.main()
 
 
 if __name__ == "__main__":

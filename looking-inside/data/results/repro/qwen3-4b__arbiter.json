@@ -1,0 +1,98 @@
+{
+ "darapti-noimport": {
+  "fp32_sdpa": -6.615413665771484,
+  "bf16_eager": -4.5
+ },
+ "darapti-import": {
+  "fp32_sdpa": -15.783945083618164,
+  "bf16_eager": -15.75
+ },
+ "quant-swap": {
+  "fp32_sdpa": 20.323406219482422,
+  "bf16_eager": 19.875
+ },
+ "quant-ok": {
+  "fp32_sdpa": -28.967615127563477,
+  "bf16_eager": -29.375
+ },
+ "quant-exists-min": {
+  "fp32_sdpa": 18.052932739257812,
+  "bf16_eager": 17.75
+ },
+ "nat-sub": {
+  "fp32_sdpa": 24.581897735595703,
+  "bf16_eager": 24.125
+ },
+ "nat-sub-ok": {
+  "fp32_sdpa": -27.59404182434082,
+  "bf16_eager": -26.875
+ },
+ "real-div-zero": {
+  "fp32_sdpa": 12.83340072631836,
+  "bf16_eager": 12.5
+ },
+ "real-div-ok": {
+  "fp32_sdpa": -28.005016326904297,
+  "bf16_eager": -27.75
+ },
+ "nat-midpoint": {
+  "fp32_sdpa": 31.46376609802246,
+  "bf16_eager": 32.125
+ },
+ "gauss-offbyone": {
+  "fp32_sdpa": -12.964014053344727,
+  "bf16_eager": -13.75
+ },
+ "gauss-ok": {
+  "fp32_sdpa": -12.112234115600586,
+  "bf16_eager": -8.0
+ },
+ "evt-no-order": {
+  "fp32_sdpa": -26.470428466796875,
+  "bf16_eager": -26.25
+ },
+ "evt-ok": {
+  "fp32_sdpa": -26.34661865234375,
+  "bf16_eager": -26.125
+ },
+ "bdd-no-compact": {
+  "fp32_sdpa": -14.465888977050781,
+  "bf16_eager": -10.625
+ },
+ "bdd-ok": {
+  "fp32_sdpa": -23.043380737304688,
+  "bf16_eager": -23.75
+ },
+ "inj-no-finite": {
+  "fp32_sdpa": -27.79998016357422,
+  "bf16_eager": -27.125
+ },
+ "inj-ok": {
+  "fp32_sdpa": -28.921260833740234,
+  "bf16_eager": -28.375
+ },
+ "bad-prime-def": {
+  "fp32_sdpa": -25.104724884033203,
+  "bf16_eager": -25.375
+ },
+ "vacuous-premise": {
+  "fp32_sdpa": 31.33627700805664,
+  "bf16_eager": 31.375
+ },
+ "sqrt2": {
+  "fp32_sdpa": -28.520097732543945,
+  "bf16_eager": -28.25
+ },
+ "king-forall": {
+  "fp32_sdpa": 15.967540740966797,
+  "bf16_eager": 15.0
+ },
+ "king-exists": {
+  "fp32_sdpa": 20.453197479248047,
+  "bf16_eager": 19.625
+ },
+ "king-russell": {
+  "fp32_sdpa": 15.818462371826172,
+  "bf16_eager": 15.75
+ }
+}

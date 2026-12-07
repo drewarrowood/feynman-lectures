@@ -1,0 +1,180 @@
+{
+ "n_items": 24,
+ "original_error": 0.3333333333333333,
+ "original_errors": 8,
+ "independent_majority_error_at_1_3": 0.25925925925925924,
+ "lean_restatements": {
+  "k": 3,
+  "per_variant_error": [
+   0.2916666666666667,
+   0.375,
+   0.4583333333333333
+  ],
+  "mean_error": 0.375,
+  "pairwise_error_phi": [
+   0.6390644422470537,
+   0.6975894322900686,
+   0.49660854465066
+  ],
+  "mean_pairwise_phi": 0.6110874730625941,
+  "P_both_wrong_mean": 0.27777777777777785,
+  "P_wrong_squared": 0.140625,
+  "majority_errors": 8,
+  "majority_error": 0.3333333333333333,
+  "ties": 0,
+  "p_binom_majority_error_le_7_27": 0.8552351241036905,
+  "unanimous_items": 17,
+  "unparsed": 0,
+  "agreement_with_original": [
+   0.9583333333333334,
+   0.7916666666666666,
+   0.875
+  ],
+  "items_changed_vs_original_any_variant": [
+   "darapti-import",
+   "quant-swap",
+   "quant-exists-min",
+   "nat-sub-ok",
+   "real-div-zero",
+   "gauss-ok",
+   "inj-no-finite"
+  ]
+ },
+ "english_paraphrases": {
+  "k": 3,
+  "per_variant_error": [
+   0.25,
+   0.25,
+   0.2916666666666667
+  ],
+  "mean_error": 0.2638888888888889,
+  "pairwise_error_phi": [
+   0.777777777777778,
+   0.899735410842437,
+   0.8997354108424372
+  ],
+  "mean_pairwise_phi": 0.8590828664875508,
+  "P_both_wrong_mean": 0.23611111111111113,
+  "P_wrong_squared": 0.06963734567901235,
+  "majority_errors": 7,
+  "majority_error": 0.2916666666666667,
+  "ties": 0,
+  "p_binom_majority_error_le_7_27": 0.731896396483958,
+  "unanimous_items": 22,
+  "unparsed": 0,
+  "agreement_with_original": [
+   0.9166666666666666,
+   0.9166666666666666,
+   0.9583333333333334
+  ],
+  "items_changed_vs_original_any_variant": [
+   "darapti-noimport",
+   "quant-exists-min",
+   "bdd-no-compact"
+  ]
+ },
+ "reask_temp0": {
+  "k": 3,
+  "per_variant_error": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "mean_error": 0.3333333333333333,
+  "pairwise_error_phi": [
+   0.9999999999999999,
+   0.9999999999999999,
+   0.9999999999999999
+  ],
+  "mean_pairwise_phi": 0.9999999999999999,
+  "P_both_wrong_mean": 0.3333333333333333,
+  "P_wrong_squared": 0.1111111111111111,
+  "majority_errors": 8,
+  "majority_error": 0.3333333333333333,
+  "ties": 0,
+  "p_binom_majority_error_le_7_27": 0.8552351241036905,
+  "unanimous_items": 24,
+  "unparsed": 0,
+  "agreement_with_original": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "items_changed_vs_original_any_variant": []
+ },
+ "reask_temp0.7": {
+  "k": 3,
+  "per_variant_error": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "mean_error": 0.3333333333333333,
+  "pairwise_error_phi": [
+   0.9999999999999999,
+   0.9999999999999999,
+   0.9999999999999999
+  ],
+  "mean_pairwise_phi": 0.9999999999999999,
+  "P_both_wrong_mean": 0.3333333333333333,
+  "P_wrong_squared": 0.1111111111111111,
+  "majority_errors": 8,
+  "majority_error": 0.3333333333333333,
+  "ties": 0,
+  "p_binom_majority_error_le_7_27": 0.8552351241036905,
+  "unanimous_items": 24,
+  "unparsed": 0,
+  "agreement_with_original": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "items_changed_vs_original_any_variant": []
+ },
+ "lean_plus_english_6": {
+  "k": 6,
+  "per_variant_error": [
+   0.2916666666666667,
+   0.375,
+   0.4583333333333333,
+   0.25,
+   0.25,
+   0.2916666666666667
+  ],
+  "mean_error": 0.3194444444444445,
+  "pairwise_error_phi": [
+   0.6390644422470537,
+   0.6975894322900686,
+   0.6880329612324521,
+   0.6880329612324521,
+   0.7983193277310927,
+   0.49660854465066,
+   0.34783279649996734,
+   0.5465943944999486,
+   0.4497120149145933,
+   0.6276459144608479,
+   0.6276459144608479,
+   0.6975894322900686,
+   0.777777777777778,
+   0.899735410842437,
+   0.8997354108424372
+  ],
+  "mean_pairwise_phi": 0.6587944490648471,
+  "P_both_wrong_mean": 0.2388888888888889,
+  "P_wrong_squared": 0.10204475308641978,
+  "majority_errors": 8,
+  "majority_error": 0.3333333333333333,
+  "ties": 1,
+  "p_binom_majority_error_le_7_27": 0.8552351241036905,
+  "unanimous_items": 15,
+  "unparsed": 0,
+  "agreement_with_original": [
+   0.9583333333333334,
+   0.7916666666666666,
+   0.875,
+   0.9166666666666666,
+   0.9166666666666666,
+   0.9583333333333334
+  ]
+ }
+}
